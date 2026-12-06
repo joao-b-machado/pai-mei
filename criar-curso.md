@@ -53,7 +53,7 @@ Preencha o cartucho a partir da entrevista e do diagnóstico:
 2. **Práticas** (`curso/praticas.md`): escolha do catálogo de [motor/metodo.md](motor/metodo.md) e fixe os mínimos do gate. Se houver dojo, escreva o checklist de revisão.
 3. **Biblioteca** (`curso/biblioteca.md`): fontes com link verificado; o que não deu para verificar fica "a verificar".
 4. **Critérios de nível** (`curso/criterios-de-nivel.md`): para cada trilha, níveis 1 a 3 com as quatro evidências e o exame, e uma previsão por nível.
-5. **Instruções** (`cartucho/instrucoes.md` preenchido): discípulo, missão e regras próprias do curso.
+5. **Instruções** (`curso/instrucoes.md` preenchido, a partir de `cartucho/curso/instrucoes.md`): discípulo, missão e regras próprias do curso.
 6. **Registros:** painel, nível, sugestões e changelog a partir dos modelos de `cartucho/`.
 
 ## 4. Aprovar

@@ -4,7 +4,7 @@
 
 O motor é markdown puro e não depende de nenhuma ferramenta específica. Qualquer IA serve se tiver, no mínimo:
 
-1. **Instruções fixas** que valem em toda conversa (o texto de `cartucho/instrucoes.md` preenchido).
+1. **Instruções fixas** que valem em toda conversa (o texto de `curso/instrucoes.md`, preenchido a partir de `cartucho/curso/instrucoes.md`).
 2. **Documentos de referência** que a IA lê quando precisa (`motor/`, `curso/`, `registro/`, `historico/`).
 3. **Um jeito de atualizar os registros.** Se a IA não grava documentos, ela entrega no fim da sessão o texto novo de cada registro, e o discípulo substitui à mão.
 

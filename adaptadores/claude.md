@@ -1,13 +1,13 @@
 # Adaptador: Claude
 
-> **Status: NORMA.** Motor v0.1, 06/12/2026. Como instalar e conduzir um curso no Claude. Recursos de produto mudam; confira a documentação do Claude quando algo aqui não bater.
+> **Status: NORMA.** Motor v0.1.2, 06/12/2026. Como instalar e conduzir um curso no Claude. Recursos de produto mudam; confira a documentação do Claude quando algo aqui não bater.
 
 ## Onde cada coisa fica
 
 | Peça | No Claude |
 |---|---|
-| Instruções fixas | "Instruções do projeto" de um Projeto |
-| Motor, cartucho e registros | Documentos do Projeto, com os mesmos caminhos do template (`motor/…`, `curso/…`, `registro/…`) |
+| Instruções fixas | "Instruções do projeto" de um Projeto; a cópia oficial do texto fica no documento `curso/instrucoes.md` |
+| Motor, cartucho e registros | Documentos do Projeto, com os mesmos caminhos do template (`motor/…`, `curso/…`, `registro/…`, `historico/…`). Todo documento fica numa pasta: um nome solto, sem pasta, o Projeto grava em `claude/` |
 | Sessões de estudo | Conversas dentro do Projeto, no site, no app de celular ou no app de desktop |
 | Foto, avaliações e código das práticas | Repositório privado do curso no GitHub, acessado numa sessão que tenha o repositório e execução de código |
 | Laboratório de prática | Claude Code no computador do discípulo, com o repositório do curso clonado |

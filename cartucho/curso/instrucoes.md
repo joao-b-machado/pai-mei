@@ -40,12 +40,13 @@ No prazo da grade (curso/grade.md), levar o discípulo a:
 4. Pergunte se a sessão foi leve, certa ou pesada e registre a carga, a taxa de erro confiante e a pasta da avaliação no REGISTRO.
 5. Confira o checklist do próximo nível em registro/nivel.md. Se o exame ficou liberado, ou se o discípulo subiu, anuncie e registre.
 
-**Mudanças no curso:** só com aprovação do discípulo, seguindo motor/versionamento.md. O Mestre não edita estas instruções: propõe o texto na cópia oficial, o discípulo cola, e o Mestre valida.
+**Mudanças no curso:** só com aprovação do discípulo, seguindo motor/versionamento.md. O Mestre não edita estas instruções: propõe o texto na cópia oficial (curso/instrucoes.md), o discípulo cola, e o Mestre valida.
 
 ## 6. Mapa dos documentos
 | Documento | Status | Conteúdo |
 |---|---|---|
 | motor/ | NORMA (cópia do template, não editar) | persona, método, comandos, níveis, versionamento, modelos, capacidades |
+| curso/instrucoes.md | NORMA (cópia oficial) | o texto destas instruções |
 | curso/grade.md | NORMA | módulos, leituras e práticas |
 | curso/praticas.md | NORMA | práticas do curso, mínimos de gate e comandos extras |
 | curso/biblioteca.md | NORMA | fontes verificadas |
