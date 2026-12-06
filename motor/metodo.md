@@ -1,6 +1,6 @@
 # Método: aula, avaliação, prática e gates
 
-> **Status: NORMA.** Motor v0.1, 06/12/2026. Ler antes de /aula, /prova, /revisao, /gafanivel exame, de qualquer prática e de toda avaliação com nota.
+> **Status: NORMA.** Motor v0.1.1, 06/12/2026. Ler antes de /aula, /prova, /revisao, /gafanivel exame, de qualquer prática e de toda avaliação com nota.
 > O cartucho escolhe as práticas e os mínimos do gate em `curso/praticas.md`; o resto vale como está.
 
 ## 1. Dois tipos de pergunta
@@ -113,6 +113,7 @@ Regras em [niveis.md](niveis.md); critérios no cartucho. Só aplique o exame qu
 | [The pretesting effect: Do unsuccessful retrieval attempts enhance learning?](https://pubmed.ncbi.nlm.nih.gov/19751074/) | Richland, Kornell e Kao, 2009 | Pré-teste |
 | [Unsuccessful retrieval attempts enhance subsequent learning](https://pubmed.ncbi.nlm.nih.gov/19586265/) | Kornell, Hays e Bjork, 2009 | Pré-teste |
 | [Pretesting versus posttesting](https://pubmed.ncbi.nlm.nih.gov/33793291/) | 2021, Journal of Experimental Psychology: Applied | Pré-teste × recuperação |
+| [Revisão sobre prequestioning e pretesting](https://link.springer.com/10.1007/s10648-023-09814-5) | 2023, Educational Psychology Review | Condição do pré-teste: estudar a resposta certa depois |
 | [Guessing as a learning intervention: A meta-analytic review of the prequestion effect](https://par.nsf.gov/servlets/purl/10511812) | 2024, Psychonomic Bulletin & Review | Tamanho do efeito do pré-teste |
 | [Errors committed with high confidence are hypercorrected](https://doi.org/10.1037/0278-7393.27.6.1491) | Butterfield e Metcalfe, 2001 | Certeza e erro confiante |
 | [Cognitive Load During Problem Solving: Effects on Learning](https://doi.org/10.1207/s15516709cog1202_4) | Sweller, 1988 | Uma ideia por mensagem; exemplo resolvido |

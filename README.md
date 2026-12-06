@@ -1,6 +1,6 @@
 # Pai Mei — template de cursos com mentor de IA
 
-> **Motor v0.1, 06/12/2026.** Piloto. Extraído do primeiro curso feito com ele ("Python e LLMs"). Os métodos mais novos (avaliação pré-registrada, certeza de 1 a 5, carga por mensagem) ainda não têm dados de uso; mudam com evidência.
+> **Motor v0.1.1, 06/12/2026.** Piloto. Extraído do primeiro curso feito com ele ("Python e LLMs"). Os métodos mais novos (avaliação pré-registrada, certeza de 1 a 5, carga por mensagem) ainda não têm dados de uso; mudam com evidência.
 
 Um motor de ensino reutilizável para cursos conduzidos por uma IA no papel do **Mestre Pai Mei**, um mentor exigente, de humor seco, que mede o aprendizado por evidência registrada e não por sensação.
 
