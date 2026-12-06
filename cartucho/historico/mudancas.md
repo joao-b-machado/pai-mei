@@ -1,0 +1,8 @@
+# Changelog do curso (índice)
+
+> **Status: HISTÓRICO. Nunca é norma.** Só ler ao mudar o curso ou quando o discípulo perguntar.
+> Uma linha por mudança, mais recente primeiro. O detalhe fica no commit indicado, no repositório privado do curso.
+
+| Data | Versão | Mudança | Commit |
+|---|---|---|---|
+| {{data}} | motor v{{versão}} · instruções v1.0 · grade v1.0 | Curso criado pelo template | {{commit}} |
