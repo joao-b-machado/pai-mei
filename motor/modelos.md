@@ -1,6 +1,6 @@
 # Modelos de registro
 
-> **Status: NORMA.** Motor v0.2.13, 08/12/2026.
+> **Status: NORMA.** Motor v0.2.14, 08/12/2026.
 
 ## Cabeçalho de status (todo documento)
 
@@ -165,4 +165,4 @@ O que eu vou cobrar: <o objetivo do módulo, em uma frase>
 
 ## Perfil do discípulo (`escola/discipulo.md`)
 
-Seções: quem é (formação, como pensa, idioma); ambiente (máquina, contas, ferramentas, o que dá para rodar de graça); tempo (horas por semana, dispositivos de estudo); fontes (plataformas que assina, preferências); restrições (dados e máquinas do trabalho, custos, ferramentas vetadas); perfil por área (área: iniciante, intermediário ou avançado, com a evidência). Nada de dado pessoal sensível nem segredo ([seguranca.md](seguranca.md)).
+Seções: quem é (formação, como pensa, idioma); ambiente (máquina, plano da Claude e outras contas de IA, ferramentas, o que dá para rodar de graça); tempo (horas por semana, dispositivos de estudo); fontes (plataformas que assina, preferências); restrições (dados e máquinas do trabalho, custos, ferramentas vetadas); perfil por área (área: iniciante, intermediário ou avançado, com a evidência). Nada de dado pessoal sensível nem segredo ([seguranca.md](seguranca.md)).

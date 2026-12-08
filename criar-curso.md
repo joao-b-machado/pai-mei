@@ -1,6 +1,6 @@
 # Criar um curso
 
-> **Status: NORMA.** Motor v0.2.5, 08/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
+> **Status: NORMA.** Motor v0.2.14, 08/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
 
 A grade nasce depois de conhecer o discípulo, nunca antes. A ordem é: preparar a escola (só na primeira vez), entrevistar, montar, aprovar, instalar. O diagnóstico é opcional e não faz parte da criação.
 
@@ -50,7 +50,7 @@ Uma pergunta por mensagem, até ter resposta para todos os itens. Na primeira ve
 | Ponto de partida | Formação, o que já domina, como pensa hoje, analogias que ajudam e que atrapalham. Daqui sai o **perfil** |
 | Trilhas | Quais áreas do curso merecem nível próprio (sem média entre elas) |
 | Tempo | Horas por semana, prazo desejado, ritmo de sessões e dispositivo (celular, computador) |
-| Ambiente | O que dá para rodar e usar de graça: máquina, contas, serviços, IAs disponíveis |
+| Ambiente | O que dá para rodar e usar de graça: máquina, contas, serviços. **Plano da Claude** (Free, Pro, Max ou de empresa) e outras contas de IA. Nunca senha nem dado de cobrança |
 | Restrições | Custos e ferramentas vetadas. Dados e máquinas do trabalho e dados pessoais reais já são proibidos ([motor/seguranca.md](motor/seguranca.md)) |
 | Fontes | Plataformas que assina, preferência por livros, artigos ou documentação |
 | Capacidades da IA | Se a IA desta sessão executa código, acessa o repositório e busca na web ([capacidades](motor/capacidades.md)) |
@@ -98,6 +98,9 @@ Os arquivos do curso:
    - **Roteiro** de cada módulo: os passos, na ordem.
    - Carga que cabe nas horas da semana; módulo pesado ganha duas semanas.
    - Armadilha e vantagem por módulo, tiradas da formação do discípulo.
+   - **"Requer"** em cada módulo: ferramenta, plano e dispositivo de que ele depende (exemplo: "Claude Code: plano Pro ou superior; computador ou app"). O Mestre nunca supõe que o discípulo tem um plano ou ferramenta que ele não declarou.
+   - **Requisito que o discípulo não tem:** o Mestre mostra três caminhos e o discípulo escolhe: (a) alternativa dentro do que ele já tem; (b) exceção paga, registrada nas práticas com prazo, custo e uso extra desligado; (c) tirar o módulo. Nunca sugere usage credits nem chave de API ([motor/seguranca.md](motor/seguranca.md)).
+   - **Discípulo só de celular:** módulo que precisa de computador (JDK local, IDE) sai marcado em "Requer", e o Mestre propõe o equivalente na nuvem quando existir.
    - "Só reconhecimento" para o que ele precisa identificar, mas não praticar.
    - Projeto final que junte as trilhas e tenha critério de aprovação.
    - **No modo iniciante**, além disso:
