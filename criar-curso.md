@@ -6,6 +6,8 @@ A grade nasce depois de conhecer o discípulo, nunca antes. A ordem é: preparar
 
 ## 0. Preparar a escola (só na primeira vez)
 
+Discípulo que nunca usou GitHub: comece por [comece-aqui.md](comece-aqui.md), que guia os passos abaixo numa conversa com a Claude.
+
 A escola é um projeto na IA que guarda todos os cursos do discípulo, mais um repositório privado com a foto do projeto. Do segundo curso em diante, basta abrir uma conversa no mesmo projeto com `/novo-curso`.
 
 1. Crie um projeto na sua IA (instruções fixas + documentos de referência). Veja o [adaptador](adaptadores/) da sua IA.
