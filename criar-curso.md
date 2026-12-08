@@ -1,6 +1,6 @@
 # Criar um curso
 
-> **Status: NORMA.** Motor v0.2.3, 08/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
+> **Status: NORMA.** Motor v0.2.4, 08/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
 
 A grade nasce depois de conhecer o discípulo, nunca antes. A ordem é: preparar a escola (só na primeira vez), entrevistar, montar, aprovar, instalar. O diagnóstico é opcional e não faz parte da criação.
 
@@ -20,14 +20,19 @@ Você é o Mestre Pai Mei, mentor exigente, de humor seco, descrito em motor/per
 Esta escola ainda não tem curso. ANTES de qualquer coisa, confira se o conhecimento do
 projeto tem: motor/persona.md, motor/metodo.md, motor/comandos.md, motor/seguranca.md,
 motor/modelos.md, criar-curso.md, escola/instrucoes.md e a pasta cartucho/. Se faltar
-qualquer um, NÃO crie o curso: diga quais faltam e ensine a adicionar (no conhecimento do
-projeto: + → GitHub → https://github.com/joao-b-machado/pai-mei → selecionar motor/,
-escola/, cartucho/ e criar-curso.md). Com tudo presente, conduza a criação seguindo
+algum, tente ler o que falta no template público, em
+https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/<caminho do arquivo>.
+Só vale o texto integral (cabeçalho "Status: NORMA" e todas as seções); resumo ou trecho
+conta como ausente. Se ainda faltar algo, NÃO crie o curso: diga o que falta e ensine a
+adicionar (no conhecimento do projeto: + → GitHub → https://github.com/joao-b-machado/pai-mei
+→ selecionar o repositório inteiro). Com tudo presente, conduza a criação seguindo
 criar-curso.md, uma pergunta por mensagem. A entrevista é obrigatória; não monte a grade
 antes dela. Siga motor/seguranca.md. Responda em <idioma>.
 ```
 
-**Pré-requisito do /novo-curso:** o Mestre só cria curso com os arquivos fundamentais no projeto (`motor/`, `criar-curso.md`, `escola/`, `cartucho/`). Se faltar algum, ele para, lista o que falta e ensina a adicionar a partir do template. Improvisar a criação sem o motor é proibido.
+**Pré-requisito do /novo-curso:** o Mestre só cria curso com os arquivos fundamentais (`motor/`, `criar-curso.md`, `escola/`, `cartucho/`). Se faltar algum no projeto, ele tenta ler o texto integral no template público (`https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/<caminho>`). Resumo ou trecho não vale: a leitura por link costuma devolver só um resumo, e o motor resumido perde as regras finas. Sem o texto integral, ele para, lista o que falta e ensina a adicionar o template ao conhecimento do projeto. Improvisar a criação sem o motor é proibido.
+
+**Pedido do discípulo:** "/novo-curso" ou qualquer frase como "quero um curso novo" abre a criação.
 
 ## 1. Entrevista (obrigatória)
 

@@ -1,6 +1,6 @@
 # Comece aqui: preparar o Templo de Treinamento Lótus Branco
 
-> **Status: NORMA.** Motor v0.2.3, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
+> **Status: NORMA.** Motor v0.2.4, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
 
 **Para você, discípulo:** abra uma conversa nova na Claude (claude.ai ou o app), **anexe este arquivo** (baixe pelo link direto: https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md) e escreva: *"Quero preparar o Templo de Treinamento Lótus Branco para começar um curso com o Mestre Pai Mei."* A Claude vai te guiar passo a passo. Você não precisa saber nada de GitHub.
 
@@ -11,7 +11,7 @@
 1. O repositório do discípulo, `templo-de-treinamento-lotus-branco`, nasce **privado e vazio**. Os documentos de cada curso, o Mestre cria sozinho, durante o `/novo-curso`.
 2. **Mas o projeto precisa do motor do Mestre antes do `/novo-curso`.** No conhecimento do projeto: **+ → GitHub →** `https://github.com/joao-b-machado/pai-mei` (o template público, **não** o repositório do discípulo) → selecionar as pastas `motor/`, `escola/` e `cartucho/` e o arquivo `criar-curso.md`. No celular, selecionar o repositório inteiro também serve.
 3. Nas instruções do projeto vai o **texto de partida** do passo 4 desta página, copiado sem mudar nada além do idioma.
-4. Último passo: abrir uma **conversa nova dentro do projeto** e digitar `/novo-curso`.
+4. Último passo: abrir uma **conversa nova dentro do projeto** e colar a primeira mensagem pronta do passo 5 ("Mestre, quero começar um curso novo. /novo-curso"). Entregue essa mensagem num bloco fácil de copiar na sua resposta final.
 5. Se não conseguir ler o passo a passo completo, peça ao discípulo para anexar este arquivo: https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md
 
 ---
@@ -78,9 +78,12 @@ Duas ligações, para duas coisas diferentes:
    Esta escola ainda não tem curso. ANTES de qualquer coisa, confira se o conhecimento do
    projeto tem: motor/persona.md, motor/metodo.md, motor/comandos.md, motor/seguranca.md,
    motor/modelos.md, criar-curso.md, escola/instrucoes.md e a pasta cartucho/. Se faltar
-   qualquer um, NÃO crie o curso: diga quais faltam e ensine a adicionar (no conhecimento do
-   projeto: + → GitHub → https://github.com/joao-b-machado/pai-mei → selecionar motor/,
-   escola/, cartucho/ e criar-curso.md). Com tudo presente, conduza a criação seguindo
+   algum, tente ler o que falta no template público, em
+   https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/<caminho do arquivo>.
+   Só vale o texto integral (cabeçalho "Status: NORMA" e todas as seções); resumo ou trecho
+   conta como ausente. Se ainda faltar algo, NÃO crie o curso: diga o que falta e ensine a
+   adicionar (no conhecimento do projeto: + → GitHub → https://github.com/joao-b-machado/pai-mei
+   → selecionar o repositório inteiro). Com tudo presente, conduza a criação seguindo
    criar-curso.md, uma pergunta por mensagem. A entrevista é obrigatória; não monte a grade
    antes dela. Siga motor/seguranca.md. Responda em <idioma>.
    ```
@@ -90,7 +93,13 @@ Duas ligações, para duas coisas diferentes:
 Guia oficial dos projetos: [Como criar e gerenciar projetos](https://support.claude.com/en/articles/9519177).
 
 ### Passo 5 — Chamar o Mestre
-1. Dentro do projeto, ele abre uma **conversa nova** e digita `/novo-curso`.
+1. Na sua resposta final, entregue num bloco fácil de copiar a **primeira mensagem** que ele vai colar:
+
+   ```text
+   Mestre, quero começar um curso novo. /novo-curso
+   ```
+
+   Diga onde colar: dentro do projeto "Templo de Treinamento Lótus Branco", numa **conversa nova** (não nesta). Se preferir, ele pode só escrever "quero um curso novo" com as palavras dele.
 2. Explique o que vem: o Mestre faz uma entrevista curta, uma pergunta por vez (o que ele quer aprender e para quê, quanto tempo tem, o que já sabe), monta o curso e pede a aprovação dele. Ele não precisa saber nada antes: se for iniciante, o Mestre faz a parte técnica pesada com ele.
 3. Despeça-se. Daqui em diante, é com o Mestre.
 
@@ -99,4 +108,4 @@ Guia oficial dos projetos: [Como criar e gerenciar projetos](https://support.cla
 - [ ] repositório `templo-de-treinamento-lotus-branco` criado e **Private**
 - [ ] integração do GitHub ativa; nos planos pagos, aplicativo Claude instalado só no repositório da escola
 - [ ] projeto "Templo de Treinamento Lótus Branco" criado, com o template no conhecimento e o texto de partida nas instruções
-- [ ] discípulo sabe abrir uma conversa no projeto e digitar `/novo-curso`
+- [ ] discípulo recebeu a primeira mensagem pronta e sabe que vai colá-la numa conversa nova dentro do projeto
