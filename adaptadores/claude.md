@@ -7,7 +7,7 @@
 | Peça | No Claude |
 |---|---|
 | Instruções fixas | "Instruções do projeto" de um Projeto: o roteador da escola. A cópia oficial do texto fica no documento `escola/instrucoes.md` |
-| Motor, escola e cursos | Documentos do Projeto, com os caminhos do template (`motor/…`, `escola/…`, `cursos/<slug>/curso/…`, `cursos/<slug>/registro/…`, `cursos/<slug>/historico/…`). Todo documento fica numa pasta: um nome solto, sem pasta, o Projeto grava em `claude/` |
+| Motor, escola e cursos | Documentos do Projeto, com os caminhos do template (`motor/…`, `escola/…`, `cursos/<slug>/curso/…`, `cursos/<slug>/registro/…`; o histórico de cada curso fica só no repositório). Todo documento fica numa pasta: um nome solto, sem pasta, o Projeto grava em `claude/` |
 | Sessões de estudo | Conversas dentro do Projeto, no site, no app de celular ou no app de desktop. Cada conversa trabalha com um curso (`/curso <slug>`) |
 | Foto, avaliações e código das práticas | Repositório privado da escola no GitHub, acessado numa sessão que tenha o repositório e execução de código |
 | Laboratório de prática | Claude Code no computador do discípulo (ou nas sessões na nuvem), com o repositório de laboratório do curso |

@@ -1,5 +1,6 @@
 # Versões do motor
 
+> **FORA DO MESTRE.** Usado só no `/atualizar` e no `/voltar-versao`.
 > **Status: NORMA.** Mapa de cada versão do motor para o commit que a fecha. Commit publicado é imutável: qualquer versão antiga continua legível em `https://raw.githubusercontent.com/joao-b-machado/pai-mei/<commit>/<caminho>`. Quando a versão também tiver tag (`v0.2.9`), a tag vale o mesmo. Uma linha nova por versão, acrescentada no commit seguinte; nenhuma linha muda depois.
 
 | Versão | Commit |

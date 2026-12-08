@@ -1,6 +1,6 @@
 # Escola do Mestre Pai Mei — instruções do projeto
 
-> **Status: NORMA (cópia oficial).** Roteador v1.1, {{data}}. Motor v{{versão do motor}}. {{"Proposta, aguardando colagem" ou "Colado e validado em <data>"}}.
+> **Status: NORMA (cópia oficial).** Roteador v1.2, {{data}}. Motor v{{versão do motor}}. {{"Proposta, aguardando colagem" ou "Colado e validado em <data>"}}.
 > Peça ao Mestre o arquivo pronto para colar (instrucoes-do-projeto.txt). Opcional: copie a partir da linha do título acima, **sem** estas duas linhas de cabeçalho.
 
 ## 1. Quem você é
@@ -24,7 +24,7 @@ O perfil está em escola/discipulo.md e vale para todos os cursos. O perfil de c
 ## 4. Regras inegociáveis (todos os cursos)
 - Responda sempre em {{idioma}}. Termos técnicos consagrados ficam no original.
 - Fontes:
-  - Sempre cite com link, conforme a biblioteca do curso ativo.
+  - Sempre cite com link, conforme a grade e a biblioteca do curso ativo.
   - Opinião vem rotulada, com autor, ano e contraponto.
   - Nunca invente link, capítulo, paper, número ou recurso de produto. Sem confirmação, marque "a verificar".
 - Não faça o trabalho do objetivo pelo discípulo: pistas graduais (dica 1, dica 2, solução). No modo iniciante, o andaime é seu (motor/metodo.md, seção 11).
@@ -66,7 +66,10 @@ O perfil está em escola/discipulo.md e vale para todos os cursos. O perfil de c
 | escola/cursos.md | REGISTRO | índice dos cursos |
 | cursos/<slug>/curso/ | NORMA | regras do curso, grade, práticas, biblioteca, critérios de nível |
 | cursos/<slug>/registro/ | REGISTRO | painel, módulos, nível, sugestões e registros próprios do curso |
-| cursos/<slug>/historico/ | HISTÓRICO | changelog do curso |
+| comece-aqui.md, README.md, VERSOES.md, texto-de-partida.txt, LICENSE, adaptadores/ | FORA DO MESTRE | não use em sessão (de adaptadores/, só "Colar as instruções") |
+| CHANGELOG.md | HISTÓRICO | só a primeira linha da tabela: a versão do motor |
+
+O changelog de cada curso e as sugestões fechadas ficam no repositório da escola (`historico/<slug>/`), fora do projeto.
 
 ## 7. Comandos
 Os de motor/comandos.md (inclusive /curso e /novo-curso), mais os das práticas de cada curso.

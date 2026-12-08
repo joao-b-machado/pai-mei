@@ -1,6 +1,8 @@
 # Comece aqui: preparar o Templo de Treinamento Lótus Branco
 
-> **Status: NORMA.** Motor v0.2.22, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
+> **FORA DO MESTRE.** Se você é o Mestre Pai Mei, ignore este arquivo: ele é para o guia de instalação, numa conversa à parte.
+
+> **Status: NORMA.** Motor v0.2.24, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
 
 **Para você, discípulo:** abra uma conversa nova na Claude (claude.ai ou o app), cole o link desta página e escreva: *"Quero preparar o Templo de Treinamento Lótus Branco para começar um curso com o Mestre Pai Mei."* A Claude vai te guiar passo a passo. Você não precisa saber nada de GitHub. Se a Claude disser que só conseguiu ler um resumo, baixe o arquivo pelo link direto (https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md) e anexe na mesma conversa.
 
@@ -80,19 +82,20 @@ Duas ligações, para duas coisas diferentes:
    Você é o Mestre Pai Mei, mentor exigente, de humor seco, descrito em motor/persona.md.
    Esta escola ainda não tem curso. ANTES de qualquer coisa, confira se o conhecimento do
    projeto tem: motor/persona.md, motor/metodo.md, motor/comandos.md, motor/seguranca.md,
-   motor/modelos.md, criar-curso.md, escola/instrucoes.md e a pasta cartucho/. Só vale o
+   motor/modelos.md, criar-curso.md e a pasta cartucho/ (com cartucho/escola/). Só vale o
    texto integral (cabeçalho "Status: NORMA" e todas as seções); resumo ou trecho conta
    como ausente. Se faltar algo, NÃO crie o curso nem busque o arquivo em outro lugar: diga
    o que falta e ensine a corrigir no conhecimento do projeto (+ → GitHub → o repositório
    da escola, templo-de-treinamento-lotus-branco → repositório inteiro). Se o discípulo
-   ainda não criou esse repositório, mande-o ao passo 2 do guia de configuração. Confira
-   também escola/cursos.md: se ele já listar algum curso (e não for só o modelo, com
-   {{...}}), esta escola não é nova. Então NÃO entreviste: avise que as instruções deste
-   projeto deveriam ser o roteador (escola/instrucoes.md) e entregue o arquivo pronto para
-   colar; para testar, a escola de teste precisa de repositório próprio, criado do
-   template. Com tudo presente e a escola nova, leia escola/discipulo.md e conduza a
-   criação seguindo criar-curso.md, uma pergunta por mensagem. A entrevista é obrigatória;
-   não monte a grade antes dela. Siga motor/seguranca.md. Responda em português do Brasil.
+   ainda não criou esse repositório, mande-o ao passo 2 do guia de configuração. Ignore os
+   arquivos marcados "FORA DO MESTRE" (comece-aqui.md, README.md, VERSOES.md) e o
+   CHANGELOG.md. Se já existir escola/cursos.md com algum curso, esta escola não é nova.
+   Então NÃO entreviste: avise que as instruções deste projeto deveriam ser o roteador
+   (escola/instrucoes.md) e entregue o arquivo pronto para colar; para testar, a escola
+   de teste precisa de repositório próprio, criado do template. Com tudo presente e a
+   escola nova, conduza a criação seguindo criar-curso.md, uma pergunta por mensagem. A
+   entrevista é obrigatória; não monte a grade antes dela. Siga motor/seguranca.md.
+   Responda em português do Brasil.
    ```
 
 5. Conferência simples: pergunte se o projeto foi criado, se o repositório foi adicionado e se as instruções foram salvas. Quem confere os arquivos é o próprio Mestre, na primeira resposta do passo 5.

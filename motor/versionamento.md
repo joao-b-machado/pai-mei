@@ -1,6 +1,6 @@
 # Versionamento e mudanças
 
-> **Status: NORMA.** Motor v0.2.23, 08/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
+> **Status: NORMA.** Motor v0.2.24, 08/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
 
 ## 1. Status dos documentos
 
@@ -34,14 +34,13 @@ escola/
   cursos.md             índice dos cursos: slug, nome, status, perfil, módulo atual
 cursos/<slug>/
   curso/                regras do curso (instrucoes.md), grade, práticas, biblioteca, critérios de nível
-  registro/             painel, módulos, nível, sugestões e os registros próprios do curso
-  historico/            changelog do curso
+  registro/             painel, módulos, nível, sugestões abertas e os registros próprios do curso
 ```
 
-No repositório da escola: `projeto/` (foto, com os mesmos caminhos), `projeto/instrucoes-coladas.md`, `avaliacoes/<slug>/…` e o arquivo de regras do agente de terminal na raiz. Repositórios de laboratório de cada curso ficam à parte, também privados.
+No repositório da escola: `projeto/` (foto, com os mesmos caminhos), `projeto/instrucoes-coladas.md`, `avaliacoes/<slug>/…`, `historico/<slug>/` (changelog do curso e sugestões fechadas, que não ficam no projeto) e o arquivo de regras do agente de terminal na raiz. Escolas anteriores à v0.2.24 podem manter o changelog em `cursos/<slug>/historico/`. Repositórios de laboratório de cada curso ficam à parte, também privados.
 
-**Motor congelado (escolas criadas a partir da v0.2.8):** o repositório da escola nasce do template com **Use this template**, privado. Na raiz ficam a cópia do template na versão do dia (`motor/`, `cartucho/`, `criar-curso.md`, `escola/` com os modelos, `adaptadores/`, `CHANGELOG.md`). Essa cópia é NORMA: ninguém edita, e a versão dela é a última linha do `CHANGELOG.md` da raiz. O conhecimento do projeto lê esse repositório, e não o template público.
-- Os arquivos da raiz em `escola/` e `cartucho/` são **modelos** (têm `{{...}}`). Os documentos reais da escola e dos cursos são os do projeto; a foto deles fica em `projeto/`.
+**Motor congelado (escolas criadas a partir da v0.2.8):** o repositório da escola nasce do template com **Use this template**, privado. Na raiz ficam a cópia do template na versão do dia (`motor/`, `cartucho/`, `criar-curso.md`, `escola/` com os modelos, `adaptadores/`, `CHANGELOG.md`). Essa cópia é NORMA: ninguém edita, e a versão dela é a primeira linha da tabela (a mais recente) do `CHANGELOG.md` da raiz. O conhecimento do projeto lê esse repositório, e não o template público.
+- Os arquivos de `cartucho/`, inclusive os modelos da escola em `cartucho/escola/`, são **modelos** (têm `{{...}}`); a partir da v0.2.24, nenhum modelo ocupa o caminho de um documento real. Os documentos reais da escola e dos cursos são os do projeto; a foto deles fica em `projeto/`.
 - Mesmo caminho em dois lugares: o documento do projeto vence o modelo da raiz, e a foto em `projeto/` nunca é fonte.
 - **Atualizar o motor** e **voltar de versão** seguem a seção 9.
 - Escolas anteriores à v0.2.8 guardam a cópia do motor em `projeto/motor/` e continuam valendo assim. Nelas, quem lê o repositório (e não o projeto) encontra os mesmos caminhos sob `projeto/`: `projeto/escola/`, `projeto/cursos/<slug>/`.
@@ -98,7 +97,7 @@ No repositório da escola: `projeto/` (foto, com os mesmos caminhos), `projeto/i
    - opcional: o discípulo copia direto de `escola/instrucoes.md`, a partir do título, sem as duas linhas de cabeçalho;
    - o discípulo apaga o texto antigo inteiro e cola o novo;
    - na conversa seguinte, o Mestre confere primeiro se colaram o documento certo (o roteador começa com "# Escola do Mestre Pai Mei"; as regras de um curso nunca vão para as instruções fixas), depois valida seção a seção contra a cópia oficial e registra a validação na mensagem do commit.
-10. Fechar o item nas sugestões (aplicada, recusada ou adiada, com motivo).
+10. Fechar o item nas sugestões (aplicada, recusada ou adiada, com motivo) e movê-lo para `historico/<slug>/sugestoes-fechadas.md`, no repositório. No projeto ficam só as abertas.
 
 ## 7. Sessão /sugestoes
 
@@ -132,7 +131,7 @@ No repositório da escola: `projeto/` (foto, com os mesmos caminhos), `projeto/i
   - **total:** só troca os arquivos do motor; nenhum documento de curso muda;
   - **com migração:** lista o que muda nos documentos dos cursos que já existem (campo novo, seção renomeada) e como migrar;
   - **quebra:** exige refazer algo à mão. Só em versão maior (v1.0, v2.0), nunca em correção.
-- A versão de cada escola fica registrada num lugar só: a última linha do `CHANGELOG.md` da raiz (escola criada pelo template) ou o cabeçalho de `projeto/motor/` (escolas anteriores). O roteador repete esse número.
+- A versão de cada escola fica registrada num lugar só: a primeira linha da tabela (a mais recente) do `CHANGELOG.md` da raiz (escola criada pelo template) ou o cabeçalho de `projeto/motor/` (escolas anteriores). O roteador repete esse número.
 
 ### 9.2 Conferência de início de sessão
 Rápida e leve, antes do curso ativo, em toda sessão: confere a presença dos arquivos sem abri-los, e só lê esta seção 9.2 deste documento.

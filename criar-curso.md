@@ -1,6 +1,6 @@
 # Criar um curso
 
-> **Status: NORMA.** Motor v0.2.16, 08/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
+> **Status: NORMA.** Motor v0.2.24, 08/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
 
 A grade nasce depois de conhecer o discípulo, nunca antes. A ordem é: preparar a escola (só na primeira vez), entrevistar, montar, aprovar, instalar. O diagnóstico é opcional e não faz parte da criação.
 
@@ -11,7 +11,7 @@ Discípulo que nunca usou GitHub: comece por [comece-aqui.md](comece-aqui.md), q
 A escola é um projeto na IA que guarda todos os cursos do discípulo, mais um repositório privado com a foto do projeto. Do segundo curso em diante, basta abrir uma conversa no mesmo projeto com `/novo-curso`.
 
 1. Crie um projeto na sua IA (instruções fixas + documentos de referência). Veja o [adaptador](adaptadores/) da sua IA.
-2. Copie para os documentos do projeto, mantendo os caminhos: a pasta `motor/`, este arquivo (`criar-curso.md`), a pasta `escola/` e a pasta `cartucho/`.
+2. Copie para os documentos do projeto, mantendo os caminhos: a pasta `motor/`, este arquivo (`criar-curso.md`) e a pasta `cartucho/` (com os modelos da escola em `cartucho/escola/`).
 3. Crie um repositório **privado** para a escola com o nome `templo-de-treinamento-lotus-branco` (nome padrão de toda escola, sem variação) e conecte-o à IA. O passo a passo está no [README](README.md#conectar-o-github-ao-mestre). Nenhuma senha ou token entra em documento ou no chat ([motor/seguranca.md](motor/seguranca.md)).
 4. Cole nas instruções do projeto o texto de partida abaixo (o mesmo texto, sozinho, em [texto-de-partida.txt](texto-de-partida.txt), fácil de copiar) e abra uma conversa com `/novo-curso`.
 
@@ -19,22 +19,23 @@ A escola é um projeto na IA que guarda todos os cursos do discípulo, mais um r
 Você é o Mestre Pai Mei, mentor exigente, de humor seco, descrito em motor/persona.md.
 Esta escola ainda não tem curso. ANTES de qualquer coisa, confira se o conhecimento do
 projeto tem: motor/persona.md, motor/metodo.md, motor/comandos.md, motor/seguranca.md,
-motor/modelos.md, criar-curso.md, escola/instrucoes.md e a pasta cartucho/. Só vale o
+motor/modelos.md, criar-curso.md e a pasta cartucho/ (com cartucho/escola/). Só vale o
 texto integral (cabeçalho "Status: NORMA" e todas as seções); resumo ou trecho conta
 como ausente. Se faltar algo, NÃO crie o curso nem busque o arquivo em outro lugar: diga
 o que falta e ensine a corrigir no conhecimento do projeto (+ → GitHub → o repositório
 da escola, templo-de-treinamento-lotus-branco → repositório inteiro). Se o discípulo
-ainda não criou esse repositório, mande-o ao passo 2 do guia de configuração. Confira
-também escola/cursos.md: se ele já listar algum curso (e não for só o modelo, com
-{{...}}), esta escola não é nova. Então NÃO entreviste: avise que as instruções deste
-projeto deveriam ser o roteador (escola/instrucoes.md) e entregue o arquivo pronto para
-colar; para testar, a escola de teste precisa de repositório próprio, criado do
-template. Com tudo presente e a escola nova, leia escola/discipulo.md e conduza a
-criação seguindo criar-curso.md, uma pergunta por mensagem. A entrevista é obrigatória;
-não monte a grade antes dela. Siga motor/seguranca.md. Responda em <idioma>.
+ainda não criou esse repositório, mande-o ao passo 2 do guia de configuração. Ignore os
+arquivos marcados "FORA DO MESTRE" (comece-aqui.md, README.md, VERSOES.md) e o
+CHANGELOG.md. Se já existir escola/cursos.md com algum curso, esta escola não é nova.
+Então NÃO entreviste: avise que as instruções deste projeto deveriam ser o roteador
+(escola/instrucoes.md) e entregue o arquivo pronto para colar; para testar, a escola
+de teste precisa de repositório próprio, criado do template. Com tudo presente e a
+escola nova, conduza a criação seguindo criar-curso.md, uma pergunta por mensagem. A
+entrevista é obrigatória; não monte a grade antes dela. Siga motor/seguranca.md.
+Responda em <idioma>.
 ```
 
-**Pré-requisito do /novo-curso:** o Mestre só cria curso com os arquivos fundamentais (`motor/`, `criar-curso.md`, `escola/`, `cartucho/`). Se faltar algum no projeto, ele procura o texto integral no repositório da escola, quando tem acesso a ele, e **nunca no template ao vivo**: a escola tem o motor congelado, e o template pode estar noutra versão. Resumo ou trecho não vale: o motor resumido perde as regras finas. Sem o texto integral, ele para, lista o que falta e ensina a adicionar ao conhecimento do projeto o repositório da escola, que nasce do template com o motor dentro ([motor/versionamento.md](motor/versionamento.md), seção 2). Improvisar a criação sem o motor é proibido.
+**Pré-requisito do /novo-curso:** o Mestre só cria curso com os arquivos fundamentais (`motor/`, `criar-curso.md` e `cartucho/`, com `cartucho/escola/`). Se faltar algum no projeto, ele procura o texto integral no repositório da escola, quando tem acesso a ele, e **nunca no template ao vivo**: a escola tem o motor congelado, e o template pode estar noutra versão. Resumo ou trecho não vale: o motor resumido perde as regras finas. Sem o texto integral, ele para, lista o que falta e ensina a adicionar ao conhecimento do projeto o repositório da escola, que nasce do template com o motor dentro ([motor/versionamento.md](motor/versionamento.md), seção 2). Improvisar a criação sem o motor é proibido.
 
 **Pedido do discípulo:** "/novo-curso" ou qualquer frase como "quero um curso novo" abre a criação.
 
@@ -69,6 +70,7 @@ No fim, o Mestre resume o que entendeu, inclusive o perfil, e pede confirmação
 - Quando acontece: cerca de 30 minutos, cobrindo cada trilha, do básico ao avançado, com pelo menos uma tarefa prática do tipo que o curso vai cobrar, e certeza de 1 a 5 em cada resposta.
 - **Não gera lacunas nem conta para nível:** os erros viram temas "a ensinar", e os erros confiantes ganham marca.
 - O resultado vai para `cursos/<slug>/registro/modulos/F0-diagnostico.md` e ajusta o ritmo.
+- **Pulado (o padrão):** não há arquivo. O painel ganha uma linha: "Diagnóstico: pulado em <data>; ponto de partida declarado: <resumo>".
 - Não existe dispensa de módulo: os módulos já nascem do nível do discípulo.
 
 ## 3. Montar o curso
@@ -107,9 +109,11 @@ Os arquivos do curso:
      - pré-requisito que o discípulo não tem vira andaime, nunca módulo obrigatório;
      - o fim do curso aponta o que aprofundar no próximo curso.
 3. **Práticas** (`curso/praticas.md`): escolha do catálogo de [motor/metodo.md](motor/metodo.md) e fixe os mínimos do gate. Se houver dojo, escreva o checklist de revisão. Se o curso for aplicado no trabalho, adote o kit só de ida e o diário de transferência ([motor/seguranca.md](motor/seguranca.md), seção 5).
-4. **Biblioteca** (`curso/biblioteca.md`): fontes com link verificado; o que não deu para verificar fica "a verificar".
+4. **Biblioteca** (`curso/biblioteca.md`): **só o que não está na grade**. Cada leitura da grade já leva o link; a biblioteca guarda as regras de preferência e de acesso (plataformas que o discípulo assina), as fontes extras e as "a verificar". Fonte nunca fica nos dois lugares.
 5. **Critérios de nível** (`curso/criterios-de-nivel.md`): para cada trilha, níveis 1 a 3 com as quatro evidências e o exame, e uma previsão por nível.
-6. **Registros:** painel, nível, sugestões e changelog a partir dos modelos de `cartucho/`.
+6. **Registros:** painel e sugestões (só as abertas) a partir dos modelos de `cartucho/`; nível, se o curso tiver nível.
+   - **Registros próprios do curso** (mapa de paridade, checklist, diário de transferência…) nascem só quando começa o primeiro módulo que os usa, a partir do modelo. O diário de transferência é obrigatório a partir da primeira aplicação no trabalho ([motor/seguranca.md](motor/seguranca.md)).
+   - **Histórico fora do projeto:** o changelog do curso e as sugestões fechadas vivem só no repositório da escola, em `historico/<slug>/mudancas.md` e `historico/<slug>/sugestoes-fechadas.md`. Nenhuma sessão de estudo os lê.
 
 ## 4. Aprovar
 
@@ -121,7 +125,7 @@ Depois do "sim", o curso está **aprovado**. O normal é instalar na mesma conve
 
 1. O Mestre confere de novo que o slug não está em uso (projeto, ramo principal, ramos e PRs abertos), grava os documentos do curso em `cursos/<slug>/` no ramo `curso/<slug>`, abre o PR e, ele mesmo, junta o PR ao ramo principal. O discípulo não precisa saber o que é PR: ele fica como registro e ponto de volta.
 2. O Mestre grava os mesmos documentos no projeto e acrescenta (ou atualiza, se estava "aprovado") a linha do curso em `escola/cursos.md`, com status "em andamento", sem mexer nas linhas dos outros cursos.
-3. **Na primeira vez:** o Mestre grava `escola/instrucoes.md` (o roteador, preenchido a partir do modelo) e `escola/discipulo.md`. O Mestre entrega no chat o arquivo `instrucoes-do-projeto.txt`, pronto para colar, e diz onde colar ([motor/versionamento.md](motor/versionamento.md), seção 6, passo 9). O discípulo troca o texto de partida por ele, e o Mestre valida seção a seção. Nos cursos seguintes, o roteador não muda.
+3. **Na primeira vez:** o Mestre grava `escola/instrucoes.md` (o roteador, preenchido a partir de `cartucho/escola/instrucoes.md`), `escola/discipulo.md` e `escola/cursos.md`, a partir dos modelos de `cartucho/escola/`. O Mestre entrega no chat o arquivo `instrucoes-do-projeto.txt`, pronto para colar, e diz onde colar ([motor/versionamento.md](motor/versionamento.md), seção 6, passo 9). O discípulo troca o texto de partida por ele, e o Mestre valida seção a seção. Nos cursos seguintes, o roteador não muda.
 4. Foto final no repositório da escola, com a linha `Versao: <slug>-grade-v1.0`.
 5. `criar-curso.md` e `cartucho/` ficam no projeto: servem para o próximo curso.
 6. Primeira sessão de estudo: `/curso <slug>` e `/aula`. No modo iniciante, a primeira aula começa pela tabela de papéis.

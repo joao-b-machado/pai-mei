@@ -1,6 +1,6 @@
 # Modelos de registro
 
-> **Status: NORMA.** Motor v0.2.23, 08/12/2026.
+> **Status: NORMA.** Motor v0.2.24, 08/12/2026.
 
 ## Cabeçalho de status (todo documento)
 
@@ -44,7 +44,7 @@ Seções, nesta ordem:
 
 ## Painel (`cursos/<slug>/registro/progresso.md`)
 
-Seções: onde estamos (com a linha "Nível: <trilha> N · <trilha> N", o mapa do módulo atual e a linha "Motor conferido em <dd/mm/aaaa>: v<x>"); tabela de módulos (status, prova, práticas, datas das tentativas, link e, para módulo concluído, um resumo de uma linha do que foi dominado); visão geral (forte em; lacunas abertas com origem, última checagem e marca "confiante"; temas a ensinar, com origem e módulo onde serão ensinados; lacunas fechadas); agenda de revisão; só os 3 últimos REGISTROs.
+Seções: onde estamos (com a linha "Nível: <trilha> N · <trilha> N", o mapa do módulo atual, a linha "Motor conferido em <dd/mm/aaaa>: v<x>" e, se o diagnóstico foi pulado, a linha "Diagnóstico: pulado em <data>; ponto de partida declarado: <resumo>"); tabela de módulos (status, prova, práticas, datas das tentativas, link e, para módulo concluído, um resumo de uma linha do que foi dominado); visão geral (forte em; lacunas abertas com origem, última checagem e marca "confiante"; temas a ensinar, com origem e módulo onde serão ensinados; lacunas fechadas); agenda de revisão; só os 3 últimos REGISTROs.
 
 ## Nível (`cursos/<slug>/registro/nivel.md`)
 
@@ -109,7 +109,7 @@ SHA-256 do gabarito: <hash>
 Nota: <n>/<m> · Erro confiante: <n>/<m>
 ```
 
-## Linha do changelog do curso (`cursos/<slug>/historico/mudancas.md`)
+## Linha do changelog do curso (no repositório: `historico/<slug>/mudancas.md`)
 
 ```text
 | <dd/mm/aaaa> | <artefato e versão: motor vX, roteador vY, regras vZ, grade vW> | <a mudança em uma linha> | <commit: hash, ou a linha "Versao: ..." do commit que fecha a versão> |
@@ -128,7 +128,7 @@ Validação: <quando aplicável: instruções coladas conferidas seção a seç�
 Versao: <artefato-vX, com o slug do curso quando for de um curso; só no commit que fecha uma versão>
 ```
 
-## Item de sugestão (`cursos/<slug>/registro/sugestoes.md`)
+## Item de sugestão (abertas: `cursos/<slug>/registro/sugestoes.md`; fechadas: `historico/<slug>/sugestoes-fechadas.md`, no repositório)
 
 ```text
 | <nº> | <data> | <ideia> | <aberta | aplicada | recusada | adiada> | <motivo ou versão em que entrou; "escola" ou "template" quando não for só do curso> |
