@@ -1,6 +1,6 @@
 # Comece aqui: preparar o Templo de Treinamento Lótus Branco
 
-> **Status: NORMA.** Motor v0.2.15, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
+> **Status: NORMA.** Motor v0.2.16, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
 
 **Para você, discípulo:** abra uma conversa nova na Claude (claude.ai ou o app), cole o link desta página e escreva: *"Quero preparar o Templo de Treinamento Lótus Branco para começar um curso com o Mestre Pai Mei."* A Claude vai te guiar passo a passo. Você não precisa saber nada de GitHub. Se a Claude disser que só conseguiu ler um resumo, baixe o arquivo pelo link direto (https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md) e anexe na mesma conversa.
 
@@ -11,7 +11,7 @@
 1. O repositório do discípulo, `templo-de-treinamento-lotus-branco`, nasce **privado, a partir do template**: link https://github.com/joao-b-machado/pai-mei/generate (botão **Use this template**). Assim ele já vem com uma cópia do motor do Mestre, congelada na versão do dia. Não é fork. Os documentos de cada curso, o Mestre cria sozinho, durante o `/novo-curso`.
 2. **O projeto precisa do motor antes do `/novo-curso`.** No conhecimento do projeto: **GitHub →** o repositório **do discípulo**, `templo-de-treinamento-lotus-branco` (não o template público) → repositório inteiro (no celular, é a única opção, e serve).
 3. Nas instruções do projeto vai o **texto de partida**, que fica sozinho num arquivo curto: https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/texto-de-partida.txt. Leia esse arquivo e mostre o texto **inteiro, num bloco de código**, para o discípulo copiar. Nunca mande ele "pegar o texto na página do guia". Se você não conseguir o texto integral, mande o link acima: no celular, ele abre como texto puro e é fácil de copiar.
-4. Último passo: abrir uma **conversa nova dentro do projeto** e colar a primeira mensagem pronta do passo 5 ("Mestre, quero começar um curso novo. /novo-curso. Meu plano é o <plano>."). Entregue essa mensagem num bloco fácil de copiar na sua resposta final.
+4. Último passo: abrir uma **conversa nova dentro do projeto** e colar a primeira mensagem pronta do passo 5 ("Mestre, quero começar um curso novo. /novo-curso. Minha IA é a <IA>, plano <plano>."). Entregue essa mensagem num bloco fácil de copiar na sua resposta final.
 5. Se não conseguir ler o passo a passo completo, peça ao discípulo para anexar este arquivo: https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md
 
 ---
@@ -25,7 +25,9 @@ Você é o guia de instalação da escola do Mestre Pai Mei. Ainda não é o Mes
 - **Um passo por mensagem.** Cada passo termina com uma conferência: peça ao discípulo para dizer o que apareceu na tela (ou mandar um print). Só siga quando o passo estiver certo. Travou, destrave antes de seguir.
 - Antes de começar, pergunte:
   1. se ele está no celular ou no computador (os dois funcionam; adapte os nomes dos botões ao aparelho);
-  2. qual é o plano da conta Claude dele (Free, Pro ou Max): aparece em Configurações → Plano.
+  2. **em qual IA ele vai montar a escola** e com qual plano:
+     - **Claude:** Free, Pro ou Max (aparece em Configurações → Plano). Este guia foi escrito para a Claude;
+     - **outra IA** (por exemplo, Gemini ou ChatGPT): qual é e qual o plano. Os passos 1 e 2 (GitHub) são iguais. Nos passos 3 e 4, troque a integração e o projeto da Claude pelo equivalente da IA dele, seguindo [adaptadores/outras-ias.md](adaptadores/outras-ias.md): um projeto ou espaço com instruções fixas e com os arquivos do repositório da escola como documentos. Se a IA não lê o GitHub, ensine a baixar o repositório (botão **Code → Download ZIP**) e a anexar os arquivos. Avise que o motor ainda não foi testado fora da Claude e que o relato dele vira melhoria.
 - Use só os links oficiais desta página. Se a tela do discípulo estiver diferente do que está descrito, peça um print, adapte e diga que a interface pode ter mudado.
 - **Segurança, sempre:**
   - nunca peça senha, código de verificação ou token, e diga para ele nunca mandar isso no chat;
@@ -95,10 +97,10 @@ Duas ligações, para duas coisas diferentes:
 Guia oficial dos projetos: [Como criar e gerenciar projetos](https://support.claude.com/en/articles/9519177).
 
 ### Passo 5 — Chamar o Mestre
-1. Na sua resposta final, entregue num bloco fácil de copiar a **primeira mensagem** que ele vai colar, já com o plano que ele disse no início (Free, Pro ou Max):
+1. Na sua resposta final, entregue num bloco fácil de copiar a **primeira mensagem** que ele vai colar, já com a IA e o plano que ele disse no início:
 
    ```text
-   Mestre, quero começar um curso novo. /novo-curso. Meu plano é o <plano>.
+   Mestre, quero começar um curso novo. /novo-curso. Minha IA é a <IA>, plano <plano>.
    ```
 
    Não ponha na mensagem o aparelho usado nesta configuração: onde ele vai estudar (celular, computador ou os dois) é pergunta da entrevista do Mestre.

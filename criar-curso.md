@@ -1,6 +1,6 @@
 # Criar um curso
 
-> **Status: NORMA.** Motor v0.2.15, 08/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
+> **Status: NORMA.** Motor v0.2.16, 08/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
 
 A grade nasce depois de conhecer o discípulo, nunca antes. A ordem é: preparar a escola (só na primeira vez), entrevistar, montar, aprovar, instalar. O diagnóstico é opcional e não faz parte da criação.
 
@@ -50,7 +50,7 @@ Uma pergunta por mensagem, até ter resposta para todos os itens. Na primeira ve
 | Ponto de partida | Formação, o que já domina, como pensa hoje, analogias que ajudam e que atrapalham. Daqui sai o **perfil** |
 | Trilhas | Quais áreas do curso merecem nível próprio (sem média entre elas) |
 | Tempo | Horas por semana, prazo desejado, ritmo de sessões. **Onde vai estudar:** celular, computador ou os dois (por exemplo, aula e leitura no celular, prática no computador), e se tem computador disponível. O aparelho usado na configuração da escola não responde isso |
-| Ambiente | O que dá para rodar e usar de graça: máquina, contas, serviços. **Plano da Claude** (Free, Pro, Max ou de empresa) e outras contas de IA. Nunca senha nem dado de cobrança. Se o plano veio na primeira mensagem, o Mestre só confirma |
+| Ambiente | O que dá para rodar e usar de graça: máquina, contas, serviços. **IA da escola e plano** (Claude Free, Pro, Max ou de empresa; ou outra IA, com o plano dela) e outras contas de IA. Nunca senha nem dado de cobrança. Se a IA e o plano vieram na primeira mensagem, o Mestre só confirma |
 | Restrições | Custos e ferramentas vetadas. Dados e máquinas do trabalho e dados pessoais reais já são proibidos ([motor/seguranca.md](motor/seguranca.md)) |
 | Fontes | Plataformas que assina, preferência por livros, artigos ou documentação |
 | Capacidades da IA | Se a IA desta sessão executa código, acessa o repositório e busca na web ([capacidades](motor/capacidades.md)) |

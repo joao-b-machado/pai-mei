@@ -1,6 +1,6 @@
 # Versionamento e mudanças
 
-> **Status: NORMA.** Motor v0.2.13, 08/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
+> **Status: NORMA.** Motor v0.2.16, 08/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
 
 ## 1. Status dos documentos
 
@@ -45,7 +45,7 @@ No repositório da escola: `projeto/` (foto, com os mesmos caminhos), `projeto/i
 - Mesmo caminho em dois lugares: o documento do projeto vence o modelo da raiz, e a foto em `projeto/` nunca é fonte.
 - **Atualizar o motor** e **voltar de versão** seguem a seção 9.
 - Escolas anteriores à v0.2.8 guardam a cópia do motor em `projeto/motor/` e continuam valendo assim. Nelas, quem lê o repositório (e não o projeto) encontra os mesmos caminhos sob `projeto/`: `projeto/escola/`, `projeto/cursos/<slug>/`.
-- **Um projeto por escola, uma escola por projeto.** Para testar, crie uma escola de teste: outro repositório, criado do template, e outro projeto. Nunca aponte um projeto de teste para a escola real.
+- **Um projeto por escola, uma escola por projeto** (única exceção: IA que não aguenta muitos documentos, com um projeto por curso, em [adaptadores/outras-ias.md](../adaptadores/outras-ias.md)). Para testar, crie uma escola de teste: outro repositório, criado do template, e outro projeto. Nunca aponte um projeto de teste para a escola real.
 
 ## 3. Fonte da verdade
 
