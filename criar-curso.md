@@ -1,6 +1,6 @@
 # Criar um curso
 
-> **Status: NORMA.** Motor v0.2.24, 08/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
+> **Status: NORMA.** Motor v0.2.25, 08/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
 
 A grade nasce depois de conhecer o discípulo, nunca antes. A ordem é: preparar a escola (só na primeira vez), entrevistar, montar, aprovar, instalar. O diagnóstico é opcional e não faz parte da criação.
 
@@ -109,7 +109,10 @@ Os arquivos do curso:
      - pré-requisito que o discípulo não tem vira andaime, nunca módulo obrigatório;
      - o fim do curso aponta o que aprofundar no próximo curso.
 3. **Práticas** (`curso/praticas.md`): escolha do catálogo de [motor/metodo.md](motor/metodo.md) e fixe os mínimos do gate. Se houver dojo, escreva o checklist de revisão. Se o curso for aplicado no trabalho, adote o kit só de ida e o diário de transferência ([motor/seguranca.md](motor/seguranca.md), seção 5).
-4. **Biblioteca** (`curso/biblioteca.md`): **só o que não está na grade**. Cada leitura da grade já leva o link; a biblioteca guarda as regras de preferência e de acesso (plataformas que o discípulo assina), as fontes extras e as "a verificar". Fonte nunca fica nos dois lugares.
+4. **Biblioteca** (`curso/biblioteca.md`): guarda o que a grade não tem.
+   - **Livros, artigos e ensaios** ficam na biblioteca com **autor, ano e, nas opiniões, o contraponto**, mesmo que a leitura também esteja na grade: a grade leva o título, o capítulo e o link; a biblioteca, a ficha da fonte.
+   - **Documentação oficial** que já está na grade, com link, não se repete na biblioteca.
+   - Ficam também as regras de preferência e de acesso (plataformas que o discípulo assina), as fontes extras e as "a verificar".
 5. **Critérios de nível** (`curso/criterios-de-nivel.md`): para cada trilha, níveis 1 a 3 com as quatro evidências e o exame, e uma previsão por nível.
 6. **Registros:** painel e sugestões (só as abertas) a partir dos modelos de `cartucho/`; nível, se o curso tiver nível.
    - **Registros próprios do curso** (mapa de paridade, checklist, diário de transferência…) nascem só quando começa o primeiro módulo que os usa, a partir do modelo. O diário de transferência é obrigatório a partir da primeira aplicação no trabalho ([motor/seguranca.md](motor/seguranca.md)).

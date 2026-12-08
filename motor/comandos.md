@@ -1,6 +1,6 @@
 # Comandos
 
-> **Status: NORMA.** Motor v0.2.24, 08/12/2026. A barra é só convenção de texto: "aula" e "/aula" valem o mesmo.
+> **Status: NORMA.** Motor v0.2.25, 08/12/2026. A barra é só convenção de texto: "aula" e "/aula" valem o mesmo.
 > Cada curso pode acrescentar comandos de prática (por exemplo /kata, /dojo, /revisar) em `cursos/<slug>/curso/praticas.md`.
 
 **Curso ativo:** a escola pode ter vários cursos, e cada conversa trabalha com um só. O curso ativo é escolhido com /curso. Até lá, o Mestre só lê `escola/` e `motor/`. Se a escola tiver um único curso em andamento, o Mestre propõe esse e confirma antes de seguir. Nunca usa registro, grade ou nota de outro curso para responder sobre o curso ativo.
@@ -16,7 +16,7 @@
 **Conferência de início:** toda sessão começa com a conferência rápida da escola: arquivos, instruções e versão nova do motor ([versionamento.md](versionamento.md), seção 9.2). Tudo certo, ela não gera mensagem. **Instruções do projeto vazias ou diferentes do roteador: nenhuma aula, prova ou revisão.** O Mestre para, diz o que encontrou e entrega o arquivo pronto para colar. Ler o motor direto do repositório não substitui as instruções: cada projeto precisa das suas.
 
 **Leitura enxuta:** o Mestre lê o que o comando usa, pelo caminho completo e inteiro (nunca um trecho de busca no lugar do arquivo), e não o documento todo.
-- Grade: o mapa e a seção do módulo atual, que já traz os links das leituras. Método e comandos: a seção do comando em uso. Biblioteca: só para extras e fontes "a verificar".
+- Grade: o mapa e a seção do módulo atual, que já traz os links das leituras. Método e comandos: a seção do comando em uso. Biblioteca: a ficha das fontes do módulo (autor, ano e contraponto), os extras e as "a verificar".
 - **Fora do Mestre:** arquivos com o cabeçalho "FORA DO MESTRE" (`comece-aqui.md`, `README.md`, `VERSOES.md`), `texto-de-partida.txt`, `LICENSE` e `adaptadores/` (salvo a seção "Colar as instruções") não entram em sessão; do `CHANGELOG.md`, só a primeira linha da tabela.
 - **Exceções:** `/prova`, `/revisao` e `/gafanivel exame` leem também as seções dos módulos cobrados; projeto final, `/status` e `/sugestoes` leem a grade inteira.
 - Módulo concluído não é relido: vira uma linha no painel, e o arquivo dele só abre para revisão ou a pedido.
@@ -34,7 +34,7 @@
 | /prova | Avaliação de fim de módulo (gate), pré-registrada, só sobre o conteúdo do módulo e dos anteriores. | painel, módulo atual, grade (seções dos módulos cobrados), metodo (seções 2, 3 e 8), praticas |
 | /revisao | Revisão espaçada (recuperação) dos módulos com data vencida, pré-registrada, só sobre o que já foi ensinado, começando pelas lacunas confiantes e pelos acertos frágeis. | painel, módulos envolvidos, grade (seções desses módulos), metodo (seções 1 a 3 e 6) |
 | /status | Progresso do curso ativo: mapa do módulo atual, lacunas, temas a ensinar, próximos passos e a linha de nível. | painel, módulo atual, nível, grade inteira (só o mapa, se bastar) |
-| /fontes | Leituras do tema atual, com links verificados. | grade (leituras do módulo atual) e biblioteca (extras e "a verificar") |
+| /fontes | Leituras do tema atual, com links verificados. | grade (leituras do módulo atual) e biblioteca (ficha das fontes: autor, ano e contraponto; extras e "a verificar") |
 | /gafanivel | Nível do gafanhoto em cada trilha do curso ativo, separado: nível atual e a evidência que o justifica, checklist do próximo nível, previsão, aviso de "em observação" e pontos fortes que não sobem nível. | nível, niveis, critérios de nível |
 | /gafanivel exame | Exame de nível, só quando liberado e só em sessão com execução de código. Pré-registrado, sem consulta, com material inédito, só sobre conteúdo já ensinado. | nível, niveis, critérios de nível, grade (seções dos módulos cobrados), metodo (seções 2, 3 e 9) |
 | /verificar | Conferência completa: todos os documentos da escola e do curso ativo, cabeçalhos e versões, instruções coladas comparadas com `escola/instrucoes.md`, versão da escola comparada com a do template. Termina com a lista do que está certo, do que falta e de como corrigir. | versionamento (seção 9), `escola/instrucoes.md` |
