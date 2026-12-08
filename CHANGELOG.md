@@ -4,6 +4,7 @@ Versões do template. Cada curso declara a versão do motor que usa.
 
 | Versão | Data | Mudança |
 |---|---|---|
+| v0.2.7 | 08/12/2026 | **Curso novo nunca sobrescreve curso antigo** (`criar-curso.md`, `motor/comandos.md`): o Mestre confere `escola/cursos.md` e `cursos/` antes de gravar; slug já usado → para e propõe outro ou `/curso <slug>`; nos arquivos da escola, só acrescenta. `comece-aqui.md`: o template entra inteiro no projeto (no celular, não dá para escolher pastas) |
 | v0.2.6 | 08/12/2026 | `comece-aqui.md` (passo 4): o template entra no conhecimento já na tela de criação do projeto (**Contexto → Adicionar contexto → GitHub**), inclusive no app do celular; o campo "No que você quer trabalhar?" fica em branco. Ideia de um discípulo testando pelo celular. Nenhuma mudança em `motor/` |
 | v0.2.5 | 08/12/2026 | `texto-de-partida.txt`: o texto de partida sozinho, curto, para a Claude do discípulo ler inteiro e mostrar num bloco de copiar (no teste, ela só mandou "pegar o texto na página do guia"). `comece-aqui.md`: pular a criação da conta quando o discípulo já tem uma. Nenhuma mudança em `motor/` |
 | v0.2.4 | 08/12/2026 | Arquivo fundamental ausente: o Mestre tenta ler o texto integral no template público (raw) antes de parar; resumo não vale. "Quero um curso novo" em palavras também abre o `/novo-curso`. O guia `comece-aqui.md` termina entregando a primeira mensagem pronta para a conversa nova do projeto |

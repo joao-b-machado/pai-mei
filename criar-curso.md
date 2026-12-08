@@ -67,7 +67,16 @@ No fim, o Mestre resume o que entendeu, inclusive o perfil, e pede confirmação
 
 ## 3. Montar o curso
 
-Escolha o slug do curso (curto, minúsculo, sem espaço: `llms`, `excel`, `violao`) e preencha o cartucho em `cursos/<slug>/` a partir da entrevista:
+Escolha o slug do curso (curto, minúsculo, sem espaço: `llms`, `excel`, `violao`) e preencha o cartucho em `cursos/<slug>/` a partir da entrevista.
+
+**Curso novo nunca sobrescreve curso antigo.** Antes de gravar qualquer arquivo:
+- confira `escola/cursos.md` e as pastas `cursos/` no projeto e no repositório da escola;
+- slug já usado (por qualquer curso, ativo, pausado ou concluído) → pare, diga qual curso tem esse slug e proponha outro (`llms-2`, `llms-avancado`) ou retomar o antigo com `/curso <slug>`;
+- na dúvida, se não der para ver o índice ou as pastas, pergunte ao discípulo e não grave nada;
+- nos arquivos da escola, só acrescente: uma linha nova em `escola/cursos.md`; `escola/discipulo.md` e o roteador só mudam com aprovação e pelo `/sugestoes`;
+- nunca apague nem reescreva arquivo de outro curso, registro ou avaliação.
+
+Os arquivos do curso:
 
 1. **Regras do curso** (`curso/instrucoes.md`): perfil, objetivo, missão, papéis (no modo iniciante) e regras próprias do curso.
 2. **Grade** (`curso/grade.md`):
@@ -93,7 +102,7 @@ O Mestre apresenta a grade em resumo (perfil, trilhas, módulos, semanas, projet
 
 ## 5. Instalar
 
-1. O Mestre grava os documentos do curso no projeto, em `cursos/<slug>/`, e acrescenta a linha do curso em `escola/cursos.md`.
+1. O Mestre confere de novo que `cursos/<slug>/` não existe, grava os documentos do curso nessa pasta e acrescenta a linha do curso em `escola/cursos.md`, sem mexer nas linhas dos outros cursos.
 2. **Na primeira vez:** o Mestre grava `escola/instrucoes.md` (o roteador, preenchido a partir do modelo) e `escola/discipulo.md`. O Mestre entrega no chat o arquivo `instrucoes-do-projeto.txt`, pronto para colar, e diz onde colar ([motor/versionamento.md](motor/versionamento.md), seção 6, passo 9). O discípulo troca o texto de partida por ele, e o Mestre valida seção a seção. Nos cursos seguintes, o roteador não muda.
 3. Primeira foto do curso no repositório da escola, com a linha `Versao: <slug>-grade-v1.0`.
 4. `criar-curso.md` e `cartucho/` ficam no projeto: servem para o próximo curso.

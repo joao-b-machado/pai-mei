@@ -9,7 +9,7 @@
 ## ⚠️ O essencial (se você, Claude, só conseguir ler um resumo desta página, guarde isto)
 
 1. O repositório do discípulo, `templo-de-treinamento-lotus-branco`, nasce **privado e vazio**. Os documentos de cada curso, o Mestre cria sozinho, durante o `/novo-curso`.
-2. **Mas o projeto precisa do motor do Mestre antes do `/novo-curso`.** No conhecimento do projeto: **+ → GitHub →** `https://github.com/joao-b-machado/pai-mei` (o template público, **não** o repositório do discípulo) → selecionar as pastas `motor/`, `escola/` e `cartucho/` e o arquivo `criar-curso.md`. No celular, selecionar o repositório inteiro também serve.
+2. **Mas o projeto precisa do motor do Mestre antes do `/novo-curso`.** No conhecimento do projeto: **+ → GitHub →** `https://github.com/joao-b-machado/pai-mei` (o template público, **não** o repositório do discípulo) → adicionar o repositório inteiro (no celular, é a única opção, e serve).
 3. Nas instruções do projeto vai o **texto de partida**, que fica sozinho num arquivo curto: https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/texto-de-partida.txt. Leia esse arquivo e mostre o texto **inteiro, num bloco de código**, para o discípulo copiar. Nunca mande ele "pegar o texto na página do guia". Se você não conseguir o texto integral, mande o link acima: no celular, ele abre como texto puro e é fácil de copiar.
 4. Último passo: abrir uma **conversa nova dentro do projeto** e colar a primeira mensagem pronta do passo 5 ("Mestre, quero começar um curso novo. /novo-curso"). Entregue essa mensagem num bloco fácil de copiar na sua resposta final.
 5. Se não conseguir ler o passo a passo completo, peça ao discípulo para anexar este arquivo: https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md
@@ -63,12 +63,7 @@ Duas ligações, para duas coisas diferentes:
 ### Passo 4 — Criar o projeto da escola na Claude
 1. Link: [claude.ai/projects](https://claude.ai/projects) → **+ New Project**. No app do celular: aba de projetos → **Novo projeto**.
 2. Nome: **Templo de Treinamento Lótus Branco**. O campo "No que você quer trabalhar?" pode ficar em branco: as instruções entram no item 4.
-3. **Conhecimento do projeto (obrigatório antes do `/novo-curso`):** os documentos do curso, o Mestre cria sozinho; o motor dele, não. O jeito mais curto é já na tela de criação: em **Contexto → Adicionar contexto → GitHub**, cole `https://github.com/joao-b-machado/pai-mei` (o template público do Mestre). Se o repositório aparecer sugerido logo abaixo, basta tocar no **+** dele. Projeto já criado: **+** da área de conhecimento → **GitHub** → mesma URL. Selecione:
-   - a pasta `motor/`;
-   - a pasta `escola/`;
-   - a pasta `cartucho/`;
-   - o arquivo `criar-curso.md`;
-   - o arquivo `adaptadores/claude.md`.
+3. **Conhecimento do projeto (obrigatório antes do `/novo-curso`):** os documentos do curso, o Mestre cria sozinho; o motor dele, não. O jeito mais curto é já na tela de criação: em **Contexto → Adicionar contexto → GitHub**, cole `https://github.com/joao-b-machado/pai-mei` (o template público do Mestre). Se o repositório aparecer sugerido logo abaixo, basta tocar no **+** dele. Projeto já criado: **+** da área de conhecimento → **GitHub** → mesma URL. Adicione o **repositório inteiro**: no celular, é a única opção, e é o que o Mestre precisa (`motor/`, `escola/`, `cartucho/`, `criar-curso.md` e `adaptadores/claude.md`).
 
    **Não** adicione o repositório da escola aqui: o Mestre cuida dele.
 4. **Instruções do projeto:** clique em **Set project instructions**, cole o texto de partida e clique em **Save instructions**. O texto oficial está em https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/texto-de-partida.txt (já em português do Brasil; para outro idioma, troque só a última frase). Mostre o texto inteiro num bloco de código, pronto para copiar. É este:
