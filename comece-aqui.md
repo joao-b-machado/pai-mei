@@ -1,6 +1,6 @@
 # Comece aqui: preparar o Templo de Treinamento Lótus Branco
 
-> **Status: NORMA.** Motor v0.2.17, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
+> **Status: NORMA.** Motor v0.2.18, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
 
 **Para você, discípulo:** abra uma conversa nova na Claude (claude.ai ou o app), cole o link desta página e escreva: *"Quero preparar o Templo de Treinamento Lótus Branco para começar um curso com o Mestre Pai Mei."* A Claude vai te guiar passo a passo. Você não precisa saber nada de GitHub. Se a Claude disser que só conseguiu ler um resumo, baixe o arquivo pelo link direto (https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md) e anexe na mesma conversa.
 
@@ -63,7 +63,10 @@ Duas ligações, para duas coisas diferentes:
    - instale o aplicativo Claude no GitHub: [github.com/apps/claude/installations/new](https://github.com/apps/claude/installations/new). Escolha **Only select repositories** e marque **só** `templo-de-treinamento-lotus-branco`;
    - guia oficial: [Claude Code na web, início rápido](https://code.claude.com/docs/en/web-quickstart).
    - **No plano Free**, explique sem drama: o curso funciona, mas o Mestre não grava sozinho no repositório. Quando precisar, ele entrega o texto e o discípulo cola à mão. O repositório fica pronto para quando ele quiser um plano pago.
-3. 🔒 Conferência (planos pagos): em [github.com/settings/installations](https://github.com/settings/installations) → **Configure** ao lado do aplicativo Claude, peça que ele diga **o que está marcado em Repository access**: tem de ser **Only select repositories**, só com `templo-de-treinamento-lotus-branco`. "All repositories" é erro: mostre como trocar.
+3. 🔒 Conferência (planos pagos): em [github.com/settings/installations](https://github.com/settings/installations) → **Configure** ao lado do aplicativo Claude, peça que ele diga **o que está marcado em Repository access**: o recomendado é **Only select repositories**, com `templo-de-treinamento-lotus-branco`.
+   - **Explique a diferença em duas frases:** em **Only select repositories**, a Claude só enxerga e grava nos repositórios marcados; em **All repositories**, ela enxerga e pode gravar em todos os repositórios da conta, inclusive nos que forem criados depois.
+   - **Mais repositórios depois:** dá para marcar outros a qualquer momento na mesma tela (**Configure → Select repositories → Save**), por exemplo o laboratório de um curso. Não é preciso abrir tudo agora.
+   - **Se ele escolher All repositories:** é escolha dele, e o guia aceita. Avise uma vez, com clareza: nenhum repositório da conta pode ter código, dado ou segredo do trabalho, nem dado pessoal real ([motor/seguranca.md](motor/seguranca.md)); se algum tiver, o certo é Only select. Peça que ele confirme que entendeu e siga.
 
 ### Passo 4 — Criar o projeto da escola na Claude
 1. Link: [claude.ai/projects](https://claude.ai/projects) → **+ New Project**. No app do celular: aba de projetos → **Novo projeto**.
