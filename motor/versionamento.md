@@ -142,18 +142,18 @@ Rápida, antes do curso ativo, em toda sessão:
 Tudo certo, a conferência não gera mensagem: a sessão segue.
 
 ### 9.3 Atualizar (`/atualizar`)
-1. **Ponto de restauração:** foto completa (seção 8) e a tag `escola-antes-<versão nova>` no repositório da escola, com push confirmado.
+1. **Ponto de restauração:** foto completa (seção 8), com push confirmado, e o hash desse commit anotado no changelog do curso como `escola-antes-<versão nova>`. Se a sessão puder criar tags, cria também a tag de mesmo nome.
 2. **Plano:** o Mestre lê todas as linhas do `CHANGELOG.md` entre a versão da escola e a nova e mostra, em resumo, o que muda e o que precisa de migração. No meio de um módulo, só aplica versão de compatibilidade **total**; migração ou quebra espera o fim do módulo, salvo pedido expresso do discípulo.
 3. **Aplicar num ramo** (`atualizacao/<versão>`): arquivos novos do motor (na raiz ou em `projeto/motor/`) e a migração dos documentos de curso. Registros e avaliações nunca são reescritos: no máximo ganham campos novos, vazios ou preenchidos a partir do que já está lá.
 4. **Prova de compatibilidade:** todos os arquivos da conferência 9.2 presentes; cabeçalhos com a versão nova; o painel, o mapa do módulo atual e o nível continuam legíveis; nenhuma revisão, lacuna ou nota se perdeu (comparação lado a lado com o ponto de restauração).
-5. **"Sim" do discípulo**, só depois da prova: merge, tag `escola-<versão>`, documentos atualizados no projeto (ou sincronização do conhecimento), linha no changelog do curso e, se o roteador mudou, o arquivo pronto para colar (seção 6, passo 9).
+5. **"Sim" do discípulo**, só depois da prova: merge (anotado como `escola-<versão>`), documentos atualizados no projeto (ou sincronização do conhecimento), linha no changelog do curso e, se o roteador mudou, o arquivo pronto para colar (seção 6, passo 9).
 6. Falhou alguma coisa no caminho: descarta o ramo; a escola fica como estava.
 
 ### 9.4 Voltar de versão (`/voltar-versao`)
-1. O Mestre lista os pontos de restauração (tags `escola-…`) e diz o que voltaria.
+1. O Mestre lista os pontos de restauração (`escola-…` no changelog do curso, com o hash, ou nas tags) e diz o que voltaria.
 2. Volta as NORMAS (motor, regras, grade, práticas, roteador) para a tag escolhida.
 3. **Preserva o que o discípulo fez depois:** progresso, módulos, nível e avaliações ficam como estão. Se um registro usa um campo que a versão antiga não conhece, o campo fica e ganha a nota "da versão <x>, sem uso".
-4. Grava a volta como mudança nova (commit e tag `escola-volta-<versão>`), nunca reescrevendo o histórico. O template não é tocado: a última versão do motor continua lá para quando o discípulo quiser tentar de novo.
+4. Grava a volta como mudança nova (commit anotado como `escola-volta-<versão>`), nunca reescrevendo o histórico. O template não é tocado: a última versão do motor continua lá para quando o discípulo quiser tentar de novo.
 5. Atualiza o projeto e, se o roteador mudou, entrega o arquivo pronto para colar.
 
 ### 9.5 Sem acesso de escrita
