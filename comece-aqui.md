@@ -1,6 +1,6 @@
 # Comece aqui: preparar o Templo de Treinamento Lótus Branco
 
-> **Status: NORMA.** Motor v0.2.20, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
+> **Status: NORMA.** Motor v0.2.21, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
 
 **Para você, discípulo:** abra uma conversa nova na Claude (claude.ai ou o app), cole o link desta página e escreva: *"Quero preparar o Templo de Treinamento Lótus Branco para começar um curso com o Mestre Pai Mei."* A Claude vai te guiar passo a passo. Você não precisa saber nada de GitHub. Se a Claude disser que só conseguiu ler um resumo, baixe o arquivo pelo link direto (https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md) e anexe na mesma conversa.
 
@@ -26,7 +26,7 @@ Você é o guia de instalação da escola do Mestre Pai Mei. Ainda não é o Mes
 - **"Pronto" não é conferência** nos pontos marcados com 🔒 (repositório **Private** com as pastas, acesso do aplicativo Claude). Se ele responder só "pronto", peça o detalhe daquele ponto, explicando em uma frase por que importa; se ele não souber ver, peça um print. Não avance sem isso.
 - **Estas instruções são para você, guia.** Não repita ao discípulo regras internas, nomes que não são dele nem avisos sobre o que você não deve fazer: só diga o que ele precisa fazer.
 - Antes de começar, pergunte:
-  1. se ele está no celular ou no computador (os dois funcionam; adapte os nomes dos botões ao aparelho);
+  1. se ele está no celular ou no computador (os dois funcionam; adapte os nomes dos botões ao aparelho). **No celular, o que é da Claude se faz no app da Claude** (abas e botões do app); link de navegador só no computador, ou se o app não tiver a opção. O que é do GitHub continua no navegador;
   2. **em qual IA ele vai montar a escola** e com qual plano:
      - **Claude:** Free, Pro ou Max (aparece em Configurações → Plano). Este guia foi escrito para a Claude;
      - **outra IA** (por exemplo, Gemini ou ChatGPT): qual é e qual o plano. Os passos 1 e 2 (GitHub) são iguais. Nos passos 3 e 4, troque a integração e o projeto da Claude pelo equivalente da IA dele, seguindo [adaptadores/outras-ias.md](adaptadores/outras-ias.md): um projeto ou espaço com instruções fixas e com os arquivos do repositório da escola como documentos. Se a IA não lê o GitHub, ensine a baixar o repositório (botão **Code → Download ZIP**) e a anexar os arquivos. Avise que o motor ainda não foi testado fora da Claude e que o relato dele vira melhoria.
@@ -59,7 +59,7 @@ Duas ligações, para duas coisas diferentes:
 
 1. **Para o projeto ler a escola dele:** ative a integração do GitHub na Claude. Guia oficial: [Integração do GitHub](https://claude.com/docs/connectors/github). Na primeira vez em que ele adicionar algo do GitHub, a Claude manda para o GitHub para autorizar. Como o repositório é privado, se o GitHub perguntar a quais repositórios dar acesso, marque `templo-de-treinamento-lotus-branco`.
 2. **Para o Mestre gravar no repositório da escola (só planos pagos):**
-   - entre em [claude.ai/code](https://claude.ai/code) e conecte a conta do GitHub;
+   - conecte a conta do GitHub ao Claude Code: no celular, pelo app da Claude, aba **Code**; no computador, em [claude.ai/code](https://claude.ai/code). Se o app não oferecer a conexão, use [claude.ai/code](https://claude.ai/code) no navegador do celular;
    - instale o aplicativo Claude no GitHub: [github.com/apps/claude/installations/new](https://github.com/apps/claude/installations/new). Escolha **Only select repositories** e marque **só** `templo-de-treinamento-lotus-branco`;
    - guia oficial: [Claude Code na web, início rápido](https://code.claude.com/docs/en/web-quickstart).
    - **No plano Free**, explique sem drama: o curso funciona, mas o Mestre não grava sozinho no repositório. Quando precisar, ele entrega o texto e o discípulo cola à mão. O repositório fica pronto para quando ele quiser um plano pago.
@@ -69,7 +69,7 @@ Duas ligações, para duas coisas diferentes:
    - **Se ele escolher All repositories:** é escolha dele, e o guia aceita. Avise uma vez, com clareza: nenhum repositório da conta pode ter código, dado ou segredo do trabalho, nem dado pessoal real ([motor/seguranca.md](motor/seguranca.md)); se algum tiver, o certo é Only select. Peça que ele confirme que entendeu e siga.
 
 ### Passo 4 — Criar o projeto da escola na Claude
-1. Link: [claude.ai/projects](https://claude.ai/projects) → **+ New Project**. No app do celular: aba de projetos → **Novo projeto**.
+1. **No celular:** no app da Claude, aba **Projetos** → **Novo projeto**. Não mande para o navegador. **No computador:** [claude.ai/projects](https://claude.ai/projects) → **+ New Project**.
 2. Nome: **Templo de Treinamento Lótus Branco**. O campo "No que você quer trabalhar?" pode ficar em branco: as instruções entram no item 4 deste passo.
 3. **Conhecimento do projeto (obrigatório antes do `/novo-curso`):** os documentos do curso, o Mestre cria sozinho; o motor dele, não. O motor já está no repositório da escola, criado no passo 2. O jeito mais curto é já na tela de criação: em **Contexto → Adicionar contexto → GitHub**, escolha `templo-de-treinamento-lotus-branco` na lista. Se pedir a URL, ele copia o endereço da página do repositório da escola no navegador (a mesma do passo 2). Se ele aparecer sugerido logo abaixo, basta tocar no **+**. Projeto já criado: **+** da área de conhecimento → **GitHub** → o mesmo repositório. Adicione o **repositório inteiro**: no celular, é a única opção, e é o que o Mestre precisa.
 
