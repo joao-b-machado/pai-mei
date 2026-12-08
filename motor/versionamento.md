@@ -126,7 +126,7 @@ No repositório da escola: `projeto/` (foto, com os mesmos caminhos), `projeto/i
 **Princípio:** o que funciona não quebra. O template nunca reescreve uma versão publicada; a escola só muda de versão com o "sim" do discípulo; toda mudança de versão tem ponto de restauração; progresso e avaliações nunca se perdem.
 
 ### 9.1 Versões do template
-- Cada versão do motor é uma **tag imutável** no template (`v0.2.9`). Correção sempre sai como versão nova; tag publicada não se move nem se apaga. Qualquer versão antiga continua legível em `https://raw.githubusercontent.com/joao-b-machado/pai-mei/<tag>/<caminho>`.
+- Cada versão do motor aponta para um **commit imutável**, listado em `VERSOES.md` na raiz do template; quando houver tag (`v0.2.9`), ela vale o mesmo. Correção sempre sai como versão nova; versão publicada não se move nem se apaga. Qualquer versão antiga continua legível em `https://raw.githubusercontent.com/joao-b-machado/pai-mei/<commit ou tag>/<caminho>`.
 - Cada linha do `CHANGELOG.md` do template diz a **compatibilidade**:
   - **total:** só troca os arquivos do motor; nenhum documento de curso muda;
   - **com migração:** lista o que muda nos documentos dos cursos que já existem (campo novo, seção renomeada) e como migrar;

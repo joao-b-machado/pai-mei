@@ -1,0 +1,16 @@
+# Versões do motor
+
+> **Status: NORMA.** Mapa de cada versão do motor para o commit que a fecha. Commit publicado é imutável: qualquer versão antiga continua legível em `https://raw.githubusercontent.com/joao-b-machado/pai-mei/<commit>/<caminho>`. Quando a versão também tiver tag (`v0.2.9`), a tag vale o mesmo. Uma linha nova por versão, acrescentada no commit seguinte; nenhuma linha muda depois.
+
+| Versão | Commit |
+|---|---|
+| v0.2.9 | `221a05340a0229ddc5211c72b81efa5be5ba09ab` |
+| v0.2.8 | `200fae6ebfb6f911185b648ddc77311c5aaeeb05` |
+| v0.2.7 | `63c9c4a490f5288650fadb6f7642561c76fc65ba` |
+| v0.2.6 | `cdb8836681a50479daa3e4910f7f3da46c149746` |
+| v0.2.5 | `117d4fbd7930e0112071235b4ee95b2cbbc122f7` |
+| v0.2.4 | `ac7c777828126f9503176b10b72ac65ec20ff491` |
+| v0.2.3 | `262e8d5bb22604a020e280d5579709cec469286b` |
+| v0.2.2 | `44261890520605831078c325159fc41a358608c5` |
+| v0.2.1 | `878fc518314ddceec940a415c8703289e46227ba` |
+| v0.2.0 | `809a7350d7716bbe6f3850fe0832fd21504aa6f2` |
