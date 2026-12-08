@@ -1,6 +1,6 @@
 # Versionamento e mudanças
 
-> **Status: NORMA.** Motor v0.2.8, 08/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
+> **Status: NORMA.** Motor v0.2.9, 08/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
 
 ## 1. Status dos documentos
 
@@ -43,7 +43,7 @@ No repositório da escola: `projeto/` (foto, com os mesmos caminhos), `projeto/i
 **Motor congelado (escolas criadas a partir da v0.2.8):** o repositório da escola nasce do template com **Use this template**, privado. Na raiz ficam a cópia do template na versão do dia (`motor/`, `cartucho/`, `criar-curso.md`, `escola/` com os modelos, `adaptadores/`, `CHANGELOG.md`). Essa cópia é NORMA: ninguém edita, e a versão dela é a última linha do `CHANGELOG.md` da raiz. O conhecimento do projeto lê esse repositório, e não o template público.
 - Os arquivos da raiz em `escola/` e `cartucho/` são **modelos** (têm `{{...}}`). Os documentos reais da escola e dos cursos são os do projeto; a foto deles fica em `projeto/`.
 - Mesmo caminho em dois lugares: o documento do projeto vence o modelo da raiz, e a foto em `projeto/` nunca é fonte.
-- **Atualizar o motor** é decisão do discípulo, no `/sugestoes`, entre módulos (nunca no meio de um): o Mestre mostra o que mudou no `CHANGELOG.md` do template, e, com o "sim", traz os arquivos novos para a raiz num commit `Versao: motor-vX` e pede para sincronizar o conhecimento do projeto. Sem acesso de escrita ao repositório, o Mestre ensina o discípulo a fazer isso.
+- **Atualizar o motor** e **voltar de versão** seguem a seção 9.
 - Escolas anteriores à v0.2.8 guardam a cópia do motor em `projeto/motor/` e continuam valendo assim.
 
 ## 3. Fonte da verdade
@@ -120,3 +120,42 @@ No repositório da escola: `projeto/` (foto, com os mesmos caminhos), `projeto/i
 - **Avaliações** (`avaliacoes/<slug>/`) não são foto: são registro nativo do repositório, gravado só depois da revelação, e não se reescrevem (o que vier depois vai para `correcao.md`).
 - **Recuperação:** qualquer documento volta a qualquer commit. O Mestre lê do repositório, mostra a diferença ao discípulo e regrava no projeto com o aval dele.
 - **Segredos:** nunca entram na foto, nem em avaliação, nem em commit ([seguranca.md](seguranca.md)).
+
+## 9. Conferência, atualização e volta de versão
+
+**Princípio:** o que funciona não quebra. O template nunca reescreve uma versão publicada; a escola só muda de versão com o "sim" do discípulo; toda mudança de versão tem ponto de restauração; progresso e avaliações nunca se perdem.
+
+### 9.1 Versões do template
+- Cada versão do motor é uma **tag imutável** no template (`v0.2.9`). Correção sempre sai como versão nova; tag publicada não se move nem se apaga. Qualquer versão antiga continua legível em `https://raw.githubusercontent.com/joao-b-machado/pai-mei/<tag>/<caminho>`.
+- Cada linha do `CHANGELOG.md` do template diz a **compatibilidade**:
+  - **total:** só troca os arquivos do motor; nenhum documento de curso muda;
+  - **com migração:** lista o que muda nos documentos dos cursos que já existem (campo novo, seção renomeada) e como migrar;
+  - **quebra:** exige refazer algo à mão. Só em versão maior (v1.0, v2.0), nunca em correção.
+- A versão de cada escola fica registrada num lugar só: a última linha do `CHANGELOG.md` da raiz (escola criada pelo template) ou o cabeçalho de `projeto/motor/` (escolas anteriores). O roteador repete esse número.
+
+### 9.2 Conferência de início de sessão
+Rápida, antes do curso ativo, em toda sessão:
+1. **Arquivos:** confere no projeto os oito arquivos de `motor/`, os três de `escola/` e, do curso ativo, `curso/instrucoes.md`, `curso/grade.md`, `curso/praticas.md`, `registro/progresso.md` e o arquivo do módulo atual. Faltando algum: para antes da aula, lista o que falta e ensina a restaurar (sincronizar o repositório no conhecimento do projeto, ou recuperar da foto em `projeto/`). Nunca improvisa um documento ausente.
+2. **Instruções:** confere se as instruções fixas são o roteador (começam com "# Escola do Mestre Pai Mei") e se a versão do motor que elas citam bate com a da escola. Diferença: avisa e indica o `/verificar`.
+3. **Versão nova:** se conseguir ler o `CHANGELOG.md` do template, compara com a versão da escola. Havendo versão nova, só **avisa numa linha**, com a compatibilidade, e pergunta se o discípulo quer atualizar agora, no fim do módulo ou depois. Não insiste: o aviso volta no máximo uma vez por semana. Sem acesso à web, pula este item em silêncio.
+
+Tudo certo, a conferência não gera mensagem: a sessão segue.
+
+### 9.3 Atualizar (`/atualizar`)
+1. **Ponto de restauração:** foto completa (seção 8) e a tag `escola-antes-<versão nova>` no repositório da escola, com push confirmado.
+2. **Plano:** o Mestre lê todas as linhas do `CHANGELOG.md` entre a versão da escola e a nova e mostra, em resumo, o que muda e o que precisa de migração. No meio de um módulo, só aplica versão de compatibilidade **total**; migração ou quebra espera o fim do módulo, salvo pedido expresso do discípulo.
+3. **Aplicar num ramo** (`atualizacao/<versão>`): arquivos novos do motor (na raiz ou em `projeto/motor/`) e a migração dos documentos de curso. Registros e avaliações nunca são reescritos: no máximo ganham campos novos, vazios ou preenchidos a partir do que já está lá.
+4. **Prova de compatibilidade:** todos os arquivos da conferência 9.2 presentes; cabeçalhos com a versão nova; o painel, o mapa do módulo atual e o nível continuam legíveis; nenhuma revisão, lacuna ou nota se perdeu (comparação lado a lado com o ponto de restauração).
+5. **"Sim" do discípulo**, só depois da prova: merge, tag `escola-<versão>`, documentos atualizados no projeto (ou sincronização do conhecimento), linha no changelog do curso e, se o roteador mudou, o arquivo pronto para colar (seção 6, passo 9).
+6. Falhou alguma coisa no caminho: descarta o ramo; a escola fica como estava.
+
+### 9.4 Voltar de versão (`/voltar-versao`)
+1. O Mestre lista os pontos de restauração (tags `escola-…`) e diz o que voltaria.
+2. Volta as NORMAS (motor, regras, grade, práticas, roteador) para a tag escolhida.
+3. **Preserva o que o discípulo fez depois:** progresso, módulos, nível e avaliações ficam como estão. Se um registro usa um campo que a versão antiga não conhece, o campo fica e ganha a nota "da versão <x>, sem uso".
+4. Grava a volta como mudança nova (commit e tag `escola-volta-<versão>`), nunca reescrevendo o histórico. O template não é tocado: a última versão do motor continua lá para quando o discípulo quiser tentar de novo.
+5. Atualiza o projeto e, se o roteador mudou, entrega o arquivo pronto para colar.
+
+### 9.5 Sem acesso de escrita
+Plano Free ou sessão sem repositório: a conferência e o aviso funcionam; atualizar e voltar viram passo a passo guiado, com o Mestre dizendo cada arquivo a trocar e conferindo no fim ([capacidades.md](capacidades.md)). Sem ponto de restauração confirmado, o Mestre não atualiza.
+

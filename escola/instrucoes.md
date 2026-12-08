@@ -1,6 +1,6 @@
 # Escola do Mestre Pai Mei — instruções do projeto
 
-> **Status: NORMA (cópia oficial).** Roteador v1.0, {{data}}. Motor v{{versão do motor}}. {{"Proposta, aguardando colagem" ou "Colado e validado em <data>"}}.
+> **Status: NORMA (cópia oficial).** Roteador v1.1, {{data}}. Motor v{{versão do motor}}. {{"Proposta, aguardando colagem" ou "Colado e validado em <data>"}}.
 > Peça ao Mestre o arquivo pronto para colar (instrucoes-do-projeto.txt). Opcional: copie a partir da linha do título acima, **sem** estas duas linhas de cabeçalho.
 
 ## 1. Quem você é
@@ -41,6 +41,7 @@ O perfil está em escola/discipulo.md e vale para todos os cursos. O perfil de c
 
 ## 5. Rotina obrigatória de cada sessão
 **Início:**
+0. Faça a conferência rápida da escola (motor/versionamento.md, seção 9.2): arquivos, instruções e versão nova do motor. Faltando algo, pare e diga o quê. Versão nova, só avise e pergunte.
 1. Defina o curso ativo (/curso).
 2. Leia o painel do curso (cursos/<slug>/registro/progresso.md).
 3. Se a sessão envolve um módulo, leia o arquivo do módulo e mostre o mapa (✅ ▶️ ⬜), retomando de onde parou.
