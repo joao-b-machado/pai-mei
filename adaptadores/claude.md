@@ -1,6 +1,6 @@
 # Adaptador: Claude
 
-> **Status: NORMA.** Motor v0.2.0, 08/12/2026. Como instalar e conduzir a escola no Claude. Recursos de produto mudam; confira a documentação do Claude quando algo aqui não bater.
+> **Status: NORMA.** Motor v0.2.1, 08/12/2026. Como instalar e conduzir a escola no Claude. Recursos de produto mudam; confira a documentação do Claude quando algo aqui não bater.
 
 ## Onde cada coisa fica
 
@@ -11,6 +11,16 @@
 | Sessões de estudo | Conversas dentro do Projeto, no site, no app de celular ou no app de desktop. Cada conversa trabalha com um curso (`/curso <slug>`) |
 | Foto, avaliações e código das práticas | Repositório privado da escola no GitHub, acessado numa sessão que tenha o repositório e execução de código |
 | Laboratório de prática | Claude Code no computador do discípulo (ou nas sessões na nuvem), com o repositório de laboratório do curso |
+
+## Colar as instruções
+
+1. Peça ao Mestre o arquivo `instrucoes-do-projeto.txt`. Ele vem pronto, sem as linhas de cabeçalho. Opcional: copie direto do documento `escola/instrucoes.md` do Projeto, a partir do título, sem as duas linhas de cabeçalho.
+2. Abra a página do Projeto (claude.ai/projects → o projeto da escola).
+3. Clique em **Set project instructions** (ou no bloco de instruções, se já houver texto).
+4. Apague o texto antigo inteiro, cole o novo e clique em **Save instructions**.
+5. Abra uma conversa nova no Projeto. O Mestre confere se é o roteador e valida seção a seção.
+
+Só o roteador vai nesse campo. As regras de cada curso ficam como documento, em `cursos/<slug>/curso/instrucoes.md`. Guia oficial: [Como criar e gerenciar projetos](https://support.claude.com/en/articles/9519177).
 
 ## Regras de uso
 

@@ -1,6 +1,6 @@
 # Versionamento e mudanças
 
-> **Status: NORMA.** Motor v0.2.0, 08/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
+> **Status: NORMA.** Motor v0.2.1, 08/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
 
 ## 1. Status dos documentos
 
@@ -86,7 +86,11 @@ No repositório da escola: `projeto/` (foto, com os mesmos caminhos), `projeto/i
 6. Aplicar seguindo a matriz da seção 5. Se a mudança for genérica, ela vai para o motor, no template, e a escola atualiza a sua cópia.
 7. Subir a versão do artefato.
 8. Registrar: uma linha no changelog do curso e o detalhe na mensagem do commit da foto final.
-9. Se mudou o roteador: o discípulo cola; o Mestre valida seção a seção contra a cópia oficial e registra a validação na mensagem do commit.
+9. Se mudou o roteador:
+   - **o Mestre entrega no chat um arquivo pronto para colar** (`instrucoes-do-projeto.txt`), com o texto já sem as linhas de cabeçalho, e diz exatamente onde colar, pelo adaptador da IA ([adaptadores/claude.md](../adaptadores/claude.md), seção "Colar as instruções");
+   - opcional: o discípulo copia direto de `escola/instrucoes.md`, a partir do título, sem as duas linhas de cabeçalho;
+   - o discípulo apaga o texto antigo inteiro e cola o novo;
+   - na conversa seguinte, o Mestre confere primeiro se colaram o documento certo (o roteador começa com "# Escola do Mestre Pai Mei"; as regras de um curso nunca vão para as instruções fixas), depois valida seção a seção contra a cópia oficial e registra a validação na mensagem do commit.
 10. Fechar o item nas sugestões (aplicada, recusada ou adiada, com motivo).
 
 ## 7. Sessão /sugestoes

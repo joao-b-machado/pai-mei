@@ -1,6 +1,6 @@
 # Criar um curso
 
-> **Status: NORMA.** Motor v0.2.0, 08/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
+> **Status: NORMA.** Motor v0.2.1, 08/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
 
 A grade nasce depois de conhecer o discípulo, nunca antes. A ordem é: preparar a escola (só na primeira vez), entrevistar, montar, aprovar, instalar. O diagnóstico é opcional e não faz parte da criação.
 
@@ -80,7 +80,7 @@ O Mestre apresenta a grade em resumo (perfil, trilhas, módulos, semanas, projet
 ## 5. Instalar
 
 1. O Mestre grava os documentos do curso no projeto, em `cursos/<slug>/`, e acrescenta a linha do curso em `escola/cursos.md`.
-2. **Na primeira vez:** o Mestre grava `escola/instrucoes.md` (o roteador, preenchido a partir do modelo) e `escola/discipulo.md`. O discípulo troca o texto de partida pelo roteador, e o Mestre valida seção a seção. Nos cursos seguintes, o roteador não muda.
+2. **Na primeira vez:** o Mestre grava `escola/instrucoes.md` (o roteador, preenchido a partir do modelo) e `escola/discipulo.md`. O Mestre entrega no chat o arquivo `instrucoes-do-projeto.txt`, pronto para colar, e diz onde colar ([motor/versionamento.md](motor/versionamento.md), seção 6, passo 9). O discípulo troca o texto de partida por ele, e o Mestre valida seção a seção. Nos cursos seguintes, o roteador não muda.
 3. Primeira foto do curso no repositório da escola, com a linha `Versao: <slug>-grade-v1.0`.
 4. `criar-curso.md` e `cartucho/` ficam no projeto: servem para o próximo curso.
 5. Primeira sessão de estudo: `/curso <slug>` e `/aula`. No modo iniciante, a primeira aula começa pela tabela de papéis.
