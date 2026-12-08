@@ -2,7 +2,7 @@
 
 > **Status: NORMA.** Motor v0.2.4, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
 
-**Para você, discípulo:** abra uma conversa nova na Claude (claude.ai ou o app), **anexe este arquivo** (baixe pelo link direto: https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md) e escreva: *"Quero preparar o Templo de Treinamento Lótus Branco para começar um curso com o Mestre Pai Mei."* A Claude vai te guiar passo a passo. Você não precisa saber nada de GitHub.
+**Para você, discípulo:** abra uma conversa nova na Claude (claude.ai ou o app), cole o link desta página e escreva: *"Quero preparar o Templo de Treinamento Lótus Branco para começar um curso com o Mestre Pai Mei."* A Claude vai te guiar passo a passo. Você não precisa saber nada de GitHub. Se a Claude disser que só conseguiu ler um resumo, baixe o arquivo pelo link direto (https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md) e anexe na mesma conversa.
 
 ---
 
