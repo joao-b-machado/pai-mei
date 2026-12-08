@@ -24,13 +24,14 @@ algum, tente ler o que falta no template público, em
 https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/<caminho do arquivo>.
 Só vale o texto integral (cabeçalho "Status: NORMA" e todas as seções); resumo ou trecho
 conta como ausente. Se ainda faltar algo, NÃO crie o curso: diga o que falta e ensine a
-adicionar (no conhecimento do projeto: + → GitHub → https://github.com/joao-b-machado/pai-mei
-→ selecionar o repositório inteiro). Com tudo presente, conduza a criação seguindo
-criar-curso.md, uma pergunta por mensagem. A entrevista é obrigatória; não monte a grade
-antes dela. Siga motor/seguranca.md. Responda em <idioma>.
+adicionar (no conhecimento do projeto: + → GitHub → o repositório da escola,
+templo-de-treinamento-lotus-branco, criado com "Use this template" a partir de
+https://github.com/joao-b-machado/pai-mei → repositório inteiro). Com tudo presente,
+conduza a criação seguindo criar-curso.md, uma pergunta por mensagem. A entrevista é
+obrigatória; não monte a grade antes dela. Siga motor/seguranca.md. Responda em <idioma>.
 ```
 
-**Pré-requisito do /novo-curso:** o Mestre só cria curso com os arquivos fundamentais (`motor/`, `criar-curso.md`, `escola/`, `cartucho/`). Se faltar algum no projeto, ele tenta ler o texto integral no template público (`https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/<caminho>`). Resumo ou trecho não vale: a leitura por link costuma devolver só um resumo, e o motor resumido perde as regras finas. Sem o texto integral, ele para, lista o que falta e ensina a adicionar o template ao conhecimento do projeto. Improvisar a criação sem o motor é proibido.
+**Pré-requisito do /novo-curso:** o Mestre só cria curso com os arquivos fundamentais (`motor/`, `criar-curso.md`, `escola/`, `cartucho/`). Se faltar algum no projeto, ele tenta ler o texto integral no template público (`https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/<caminho>`). Resumo ou trecho não vale: a leitura por link costuma devolver só um resumo, e o motor resumido perde as regras finas. Sem o texto integral, ele para, lista o que falta e ensina a adicionar ao conhecimento do projeto o repositório da escola, que nasce do template com o motor dentro ([motor/versionamento.md](motor/versionamento.md), seção 2). Improvisar a criação sem o motor é proibido.
 
 **Pedido do discípulo:** "/novo-curso" ou qualquer frase como "quero um curso novo" abre a criação.
 

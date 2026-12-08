@@ -1,6 +1,6 @@
 # Versionamento e mudanças
 
-> **Status: NORMA.** Motor v0.2.1, 08/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
+> **Status: NORMA.** Motor v0.2.8, 08/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
 
 ## 1. Status dos documentos
 
@@ -39,6 +39,12 @@ cursos/<slug>/
 ```
 
 No repositório da escola: `projeto/` (foto, com os mesmos caminhos), `projeto/instrucoes-coladas.md`, `avaliacoes/<slug>/…` e o arquivo de regras do agente de terminal na raiz. Repositórios de laboratório de cada curso ficam à parte, também privados.
+
+**Motor congelado (escolas criadas a partir da v0.2.8):** o repositório da escola nasce do template com **Use this template**, privado. Na raiz ficam a cópia do template na versão do dia (`motor/`, `cartucho/`, `criar-curso.md`, `escola/` com os modelos, `adaptadores/`, `CHANGELOG.md`). Essa cópia é NORMA: ninguém edita, e a versão dela é a última linha do `CHANGELOG.md` da raiz. O conhecimento do projeto lê esse repositório, e não o template público.
+- Os arquivos da raiz em `escola/` e `cartucho/` são **modelos** (têm `{{...}}`). Os documentos reais da escola e dos cursos são os do projeto; a foto deles fica em `projeto/`.
+- Mesmo caminho em dois lugares: o documento do projeto vence o modelo da raiz, e a foto em `projeto/` nunca é fonte.
+- **Atualizar o motor** é decisão do discípulo, no `/sugestoes`, entre módulos (nunca no meio de um): o Mestre mostra o que mudou no `CHANGELOG.md` do template, e, com o "sim", traz os arquivos novos para a raiz num commit `Versao: motor-vX` e pede para sincronizar o conhecimento do projeto. Sem acesso de escrita ao repositório, o Mestre ensina o discípulo a fazer isso.
+- Escolas anteriores à v0.2.8 guardam a cópia do motor em `projeto/motor/` e continuam valendo assim.
 
 ## 3. Fonte da verdade
 

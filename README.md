@@ -52,7 +52,7 @@ CHANGELOG.md            versões do motor
 **Discípulo novo, que nunca usou GitHub:** abra uma conversa na Claude, anexe [comece-aqui.md](comece-aqui.md) (ou cole o link dele) e peça para preparar o Templo. A Claude guia a conta no GitHub, o repositório privado, a ligação com a Claude e o projeto, até o `/novo-curso`.
 
 
-1. Crie um projeto na sua IA e um repositório **privado** para a escola, sempre com o nome `templo-de-treinamento-lotus-branco`. Não faça fork deste template: fork de repositório público é público. Crie um repositório privado novo e copie os arquivos.
+1. Crie o repositório **privado** da escola com **Use this template** ([direto](https://github.com/joao-b-machado/pai-mei/generate); [guia oficial](https://docs.github.com/pt/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)), sempre com o nome `templo-de-treinamento-lotus-branco`. Ele nasce com uma cópia congelada do motor. Não faça fork: fork de repositório público é público. Depois, crie o projeto na sua IA e adicione o repositório da escola ao conhecimento.
 2. Conecte o repositório ao Mestre (seção abaixo).
 3. Siga [criar-curso.md](criar-curso.md): a IA conduz a entrevista, monta a grade e grava o primeiro curso.
 4. Para mais cursos, abra uma conversa no mesmo projeto com `/novo-curso`. Para estudar, `/curso <slug>` e `/aula`.

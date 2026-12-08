@@ -1,6 +1,6 @@
 # Comece aqui: preparar o Templo de Treinamento Lótus Branco
 
-> **Status: NORMA.** Motor v0.2.5, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
+> **Status: NORMA.** Motor v0.2.8, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
 
 **Para você, discípulo:** abra uma conversa nova na Claude (claude.ai ou o app), cole o link desta página e escreva: *"Quero preparar o Templo de Treinamento Lótus Branco para começar um curso com o Mestre Pai Mei."* A Claude vai te guiar passo a passo. Você não precisa saber nada de GitHub. Se a Claude disser que só conseguiu ler um resumo, baixe o arquivo pelo link direto (https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md) e anexe na mesma conversa.
 
@@ -8,8 +8,8 @@
 
 ## ⚠️ O essencial (se você, Claude, só conseguir ler um resumo desta página, guarde isto)
 
-1. O repositório do discípulo, `templo-de-treinamento-lotus-branco`, nasce **privado e vazio**. Os documentos de cada curso, o Mestre cria sozinho, durante o `/novo-curso`.
-2. **Mas o projeto precisa do motor do Mestre antes do `/novo-curso`.** No conhecimento do projeto: **+ → GitHub →** `https://github.com/joao-b-machado/pai-mei` (o template público, **não** o repositório do discípulo) → adicionar o repositório inteiro (no celular, é a única opção, e serve).
+1. O repositório do discípulo, `templo-de-treinamento-lotus-branco`, nasce **privado, a partir do template**: link https://github.com/joao-b-machado/pai-mei/generate (botão **Use this template**). Assim ele já vem com uma cópia do motor do Mestre, congelada na versão do dia. Não é fork. Os documentos de cada curso, o Mestre cria sozinho, durante o `/novo-curso`.
+2. **O projeto precisa do motor antes do `/novo-curso`.** No conhecimento do projeto: **GitHub →** o repositório **do discípulo**, `templo-de-treinamento-lotus-branco` (não o template público) → repositório inteiro (no celular, é a única opção, e serve).
 3. Nas instruções do projeto vai o **texto de partida**, que fica sozinho num arquivo curto: https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/texto-de-partida.txt. Leia esse arquivo e mostre o texto **inteiro, num bloco de código**, para o discípulo copiar. Nunca mande ele "pegar o texto na página do guia". Se você não conseguir o texto integral, mande o link acima: no celular, ele abre como texto puro e é fácil de copiar.
 4. Último passo: abrir uma **conversa nova dentro do projeto** e colar a primeira mensagem pronta do passo 5 ("Mestre, quero começar um curso novo. /novo-curso"). Entregue essa mensagem num bloco fácil de copiar na sua resposta final.
 5. Se não conseguir ler o passo a passo completo, peça ao discípulo para anexar este arquivo: https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md
@@ -39,20 +39,21 @@ Você é o guia de instalação da escola do Mestre Pai Mei. Ainda não é o Mes
 3. Recomende ativar a verificação em duas etapas (2FA): [guia oficial](https://docs.github.com/pt/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
 4. Conferência: ele consegue entrar em [github.com](https://github.com) e vê o nome de usuário no canto da tela.
 
-### Passo 2 — Criar o repositório da escola (privado)
-1. Link: [github.com/new](https://github.com/new).
-2. Preenchimento:
+### Passo 2 — Criar o repositório da escola a partir do template (privado)
+1. Explique: o Mestre tem um modelo pronto (o template). O discípulo cria a escola dele como uma cópia desse modelo, com o motor do Mestre dentro. A cópia é dele, fica privada e não muda sozinha quando o template mudar.
+2. Link: [github.com/joao-b-machado/pai-mei/generate](https://github.com/joao-b-machado/pai-mei/generate) (é o botão **Use this template → Create a new repository** do template). **No celular, abra no navegador** (Safari ou Chrome), não no app do GitHub: o app não tem esse botão. Se o site oferecer abrir no app, recuse.
+3. Preenchimento:
+   - **Include all branches:** deixe **desmarcado**;
    - **Owner:** a conta dele;
    - **Repository name:** `templo-de-treinamento-lotus-branco`, exatamente assim. É o nome padrão de toda escola, e cada conta tem a sua;
-   - **Visibility:** marque **Private**. Explique: privado quer dizer que só ele (e quem ele autorizar) vê o curso, as notas e as provas. Público, qualquer pessoa na internet veria;
-   - marque **Add a README file**, só para o repositório nascer com um primeiro arquivo. Fora isso, ele fica vazio: o Mestre cria o resto.
-3. Clique em **Create repository**.
-4. Conferência: na página do repositório, ao lado do nome, aparece a etiqueta **Private**. Se aparecer **Public**, mostre como corrigir: Settings → General → Danger Zone → Change repository visibility → Private ([guia oficial](https://docs.github.com/pt/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility)).
+   - **Visibility:** marque **Private**. Explique: privado quer dizer que só ele (e quem ele autorizar) vê o curso, as notas e as provas. Público, qualquer pessoa na internet veria.
+4. Clique em **Create repository**.
+5. Conferência: ao lado do nome aparece a etiqueta **Private**, e a lista de arquivos mostra as pastas `motor/`, `escola/` e `cartucho/`. Se aparecer **Public**, mostre como corrigir: Settings → General → Danger Zone → Change repository visibility → Private ([guia oficial](https://docs.github.com/pt/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility)). Guia oficial do botão: [criar um repositório a partir de um template](https://docs.github.com/pt/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
 
 ### Passo 3 — Ligar a Claude dele ao GitHub
 Duas ligações, para duas coisas diferentes:
 
-1. **Para o Mestre ler o template (todos os planos):** ative a integração do GitHub na Claude. Guia oficial: [Integração do GitHub](https://claude.com/docs/connectors/github). Na primeira vez em que ele usar "Add from GitHub", a Claude manda para o GitHub para autorizar.
+1. **Para o projeto ler a escola dele:** ative a integração do GitHub na Claude. Guia oficial: [Integração do GitHub](https://claude.com/docs/connectors/github). Na primeira vez em que ele adicionar algo do GitHub, a Claude manda para o GitHub para autorizar. Como o repositório é privado, se o GitHub perguntar a quais repositórios dar acesso, marque `templo-de-treinamento-lotus-branco`.
 2. **Para o Mestre gravar no repositório da escola (só planos pagos):**
    - entre em [claude.ai/code](https://claude.ai/code) e conecte a conta do GitHub;
    - instale o aplicativo Claude no GitHub: [github.com/apps/claude/installations/new](https://github.com/apps/claude/installations/new). Escolha **Only select repositories** e marque **só** `templo-de-treinamento-lotus-branco`;
@@ -63,9 +64,9 @@ Duas ligações, para duas coisas diferentes:
 ### Passo 4 — Criar o projeto da escola na Claude
 1. Link: [claude.ai/projects](https://claude.ai/projects) → **+ New Project**. No app do celular: aba de projetos → **Novo projeto**.
 2. Nome: **Templo de Treinamento Lótus Branco**. O campo "No que você quer trabalhar?" pode ficar em branco: as instruções entram no item 4.
-3. **Conhecimento do projeto (obrigatório antes do `/novo-curso`):** os documentos do curso, o Mestre cria sozinho; o motor dele, não. O jeito mais curto é já na tela de criação: em **Contexto → Adicionar contexto → GitHub**, cole `https://github.com/joao-b-machado/pai-mei` (o template público do Mestre). Se o repositório aparecer sugerido logo abaixo, basta tocar no **+** dele. Projeto já criado: **+** da área de conhecimento → **GitHub** → mesma URL. Adicione o **repositório inteiro**: no celular, é a única opção, e é o que o Mestre precisa (`motor/`, `escola/`, `cartucho/`, `criar-curso.md` e `adaptadores/claude.md`).
+3. **Conhecimento do projeto (obrigatório antes do `/novo-curso`):** os documentos do curso, o Mestre cria sozinho; o motor dele, não. O motor já está no repositório da escola, criado no passo 2. O jeito mais curto é já na tela de criação: em **Contexto → Adicionar contexto → GitHub**, escolha `templo-de-treinamento-lotus-branco` (ou cole `https://github.com/<usuário dele>/templo-de-treinamento-lotus-branco`). Se ele aparecer sugerido logo abaixo, basta tocar no **+**. Projeto já criado: **+** da área de conhecimento → **GitHub** → o mesmo repositório. Adicione o **repositório inteiro**: no celular, é a única opção, e é o que o Mestre precisa.
 
-   **Não** adicione o repositório da escola aqui: o Mestre cuida dele.
+   **Não** adicione o template público `joao-b-machado/pai-mei`: o motor congelado da escola é o que vale, e dois motores no mesmo projeto confundem o Mestre. Também não peça para sincronizar o GitHub de novo depois: atualizar o motor é decisão do discípulo, com o Mestre, no `/sugestoes`.
 4. **Instruções do projeto:** clique em **Set project instructions**, cole o texto de partida e clique em **Save instructions**. O texto oficial está em https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/texto-de-partida.txt (já em português do Brasil; para outro idioma, troque só a última frase). Mostre o texto inteiro num bloco de código, pronto para copiar. É este:
 
    ```text
@@ -77,10 +78,11 @@ Duas ligações, para duas coisas diferentes:
    https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/<caminho do arquivo>.
    Só vale o texto integral (cabeçalho "Status: NORMA" e todas as seções); resumo ou trecho
    conta como ausente. Se ainda faltar algo, NÃO crie o curso: diga o que falta e ensine a
-   adicionar (no conhecimento do projeto: + → GitHub → https://github.com/joao-b-machado/pai-mei
-   → selecionar o repositório inteiro). Com tudo presente, conduza a criação seguindo
-   criar-curso.md, uma pergunta por mensagem. A entrevista é obrigatória; não monte a grade
-   antes dela. Siga motor/seguranca.md. Responda em português do Brasil.
+   adicionar (no conhecimento do projeto: + → GitHub → o repositório da escola,
+   templo-de-treinamento-lotus-branco, criado com "Use this template" a partir de
+   https://github.com/joao-b-machado/pai-mei → repositório inteiro). Com tudo presente,
+   conduza a criação seguindo criar-curso.md, uma pergunta por mensagem. A entrevista é
+   obrigatória; não monte a grade antes dela. Siga motor/seguranca.md. Responda em português do Brasil.
    ```
 
 5. Conferência: o projeto mostra os arquivos do template no conhecimento e as instruções salvas.
@@ -100,7 +102,7 @@ Guia oficial dos projetos: [Como criar e gerenciar projetos](https://support.cla
 
 ### Resumo para a Claude conferir no fim
 - [ ] conta no GitHub criada, com 2FA recomendado
-- [ ] repositório `templo-de-treinamento-lotus-branco` criado e **Private**
+- [ ] repositório `templo-de-treinamento-lotus-branco` criado a partir do template, **Private**, com `motor/` dentro
 - [ ] integração do GitHub ativa; nos planos pagos, aplicativo Claude instalado só no repositório da escola
-- [ ] projeto "Templo de Treinamento Lótus Branco" criado, com o template no conhecimento e o texto de partida nas instruções
+- [ ] projeto "Templo de Treinamento Lótus Branco" criado, com o repositório da escola no conhecimento e o texto de partida nas instruções
 - [ ] discípulo recebeu a primeira mensagem pronta e sabe que vai colá-la numa conversa nova dentro do projeto
