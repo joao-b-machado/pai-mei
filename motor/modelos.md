@@ -1,6 +1,6 @@
 # Modelos de registro
 
-> **Status: NORMA.** Motor v0.2.14, 08/12/2026.
+> **Status: NORMA.** Motor v0.2.15, 08/12/2026.
 
 ## Cabeçalho de status (todo documento)
 
@@ -141,7 +141,7 @@ Versao: <artefato-vX, com o slug do curso quando for de um curso; só no commit 
 ✅ 1. <passo> (<dd/mm>)
 ✅ 2. <passo> (<dd/mm>)
 ▶️ 3. <passo> — paramos em: <ponto exato>
-⬜ 4. <passo>
+⬜ 4. <passo> (computador)
 ⬜ 5. Prova
 ```
 
@@ -165,4 +165,4 @@ O que eu vou cobrar: <o objetivo do módulo, em uma frase>
 
 ## Perfil do discípulo (`escola/discipulo.md`)
 
-Seções: quem é (formação, como pensa, idioma); ambiente (máquina, plano da Claude e outras contas de IA, ferramentas, o que dá para rodar de graça); tempo (horas por semana, dispositivos de estudo); fontes (plataformas que assina, preferências); restrições (dados e máquinas do trabalho, custos, ferramentas vetadas); perfil por área (área: iniciante, intermediário ou avançado, com a evidência). Nada de dado pessoal sensível nem segredo ([seguranca.md](seguranca.md)).
+Seções: quem é (formação, como pensa, idioma); ambiente (máquina, plano da Claude e outras contas de IA, ferramentas, o que dá para rodar de graça); tempo (horas por semana; onde estuda: celular, computador ou os dois, e se tem computador disponível); fontes (plataformas que assina, preferências); restrições (dados e máquinas do trabalho, custos, ferramentas vetadas); perfil por área (área: iniciante, intermediário ou avançado, com a evidência). Nada de dado pessoal sensível nem segredo ([seguranca.md](seguranca.md)).

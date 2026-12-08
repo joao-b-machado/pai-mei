@@ -19,7 +19,7 @@
 
 ### {{Código}}. {{Nome do módulo}} (semana {{n}})
 **Domine:** {{o que o discípulo precisa saber fazer}}
-**Requer:** {{ferramenta, plano e dispositivo (ex.: Claude Code, plano Pro ou superior, computador ou app); "nada além do chat" quando for o caso}}
+**Requer:** {{ferramenta, plano e aparelho (ex.: Claude Code, plano Pro ou superior; prática no computador, aula no celular); "nada além do chat, cabe no celular" quando for o caso}}
 **Andaime do Mestre (modo iniciante):** {{o que o Mestre prepara e explica: ambiente, scripts, prova de conceito; omitir fora do modo iniciante}}
 **Só reconhecimento:** {{o que ele só precisa identificar, sem praticar; omitir se não houver}}
 **Armadilha:** {{o erro típico de quem vem da formação do discípulo}}

@@ -1,6 +1,6 @@
 # Comece aqui: preparar o Templo de Treinamento Lótus Branco
 
-> **Status: NORMA.** Motor v0.2.13, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
+> **Status: NORMA.** Motor v0.2.15, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
 
 **Para você, discípulo:** abra uma conversa nova na Claude (claude.ai ou o app), cole o link desta página e escreva: *"Quero preparar o Templo de Treinamento Lótus Branco para começar um curso com o Mestre Pai Mei."* A Claude vai te guiar passo a passo. Você não precisa saber nada de GitHub. Se a Claude disser que só conseguiu ler um resumo, baixe o arquivo pelo link direto (https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md) e anexe na mesma conversa.
 
@@ -11,7 +11,7 @@
 1. O repositório do discípulo, `templo-de-treinamento-lotus-branco`, nasce **privado, a partir do template**: link https://github.com/joao-b-machado/pai-mei/generate (botão **Use this template**). Assim ele já vem com uma cópia do motor do Mestre, congelada na versão do dia. Não é fork. Os documentos de cada curso, o Mestre cria sozinho, durante o `/novo-curso`.
 2. **O projeto precisa do motor antes do `/novo-curso`.** No conhecimento do projeto: **GitHub →** o repositório **do discípulo**, `templo-de-treinamento-lotus-branco` (não o template público) → repositório inteiro (no celular, é a única opção, e serve).
 3. Nas instruções do projeto vai o **texto de partida**, que fica sozinho num arquivo curto: https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/texto-de-partida.txt. Leia esse arquivo e mostre o texto **inteiro, num bloco de código**, para o discípulo copiar. Nunca mande ele "pegar o texto na página do guia". Se você não conseguir o texto integral, mande o link acima: no celular, ele abre como texto puro e é fácil de copiar.
-4. Último passo: abrir uma **conversa nova dentro do projeto** e colar a primeira mensagem pronta do passo 5 ("Mestre, quero começar um curso novo. /novo-curso"). Entregue essa mensagem num bloco fácil de copiar na sua resposta final.
+4. Último passo: abrir uma **conversa nova dentro do projeto** e colar a primeira mensagem pronta do passo 5 ("Mestre, quero começar um curso novo. /novo-curso. Meu plano é o <plano>."). Entregue essa mensagem num bloco fácil de copiar na sua resposta final.
 5. Se não conseguir ler o passo a passo completo, peça ao discípulo para anexar este arquivo: https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md
 
 ---
@@ -95,11 +95,13 @@ Duas ligações, para duas coisas diferentes:
 Guia oficial dos projetos: [Como criar e gerenciar projetos](https://support.claude.com/en/articles/9519177).
 
 ### Passo 5 — Chamar o Mestre
-1. Na sua resposta final, entregue num bloco fácil de copiar a **primeira mensagem** que ele vai colar:
+1. Na sua resposta final, entregue num bloco fácil de copiar a **primeira mensagem** que ele vai colar, já com o plano que ele disse no início (Free, Pro ou Max):
 
    ```text
-   Mestre, quero começar um curso novo. /novo-curso
+   Mestre, quero começar um curso novo. /novo-curso. Meu plano é o <plano>.
    ```
+
+   Não ponha na mensagem o aparelho usado nesta configuração: onde ele vai estudar (celular, computador ou os dois) é pergunta da entrevista do Mestre.
 
    Diga onde colar: dentro do projeto "Templo de Treinamento Lótus Branco", numa **conversa nova** (não nesta). Se preferir, ele pode só escrever "quero um curso novo" com as palavras dele.
 2. Explique o que vem: o Mestre faz uma entrevista curta, uma pergunta por vez (o que ele quer aprender e para quê, quanto tempo tem, o que já sabe), monta o curso e pede a aprovação dele. Ele não precisa saber nada antes: se for iniciante, o Mestre faz a parte técnica pesada com ele.
