@@ -1,6 +1,6 @@
 # Comandos
 
-> **Status: NORMA.** Motor v0.2.20, 08/12/2026. A barra é só convenção de texto: "aula" e "/aula" valem o mesmo.
+> **Status: NORMA.** Motor v0.2.23, 08/12/2026. A barra é só convenção de texto: "aula" e "/aula" valem o mesmo.
 > Cada curso pode acrescentar comandos de prática (por exemplo /kata, /dojo, /revisar) em `cursos/<slug>/curso/praticas.md`.
 
 **Curso ativo:** a escola pode ter vários cursos, e cada conversa trabalha com um só. O curso ativo é escolhido com /curso. Até lá, o Mestre só lê `escola/` e `motor/`. Se a escola tiver um único curso em andamento, o Mestre propõe esse e confirma antes de seguir. Nunca usa registro, grade ou nota de outro curso para responder sobre o curso ativo.
@@ -15,20 +15,27 @@
 
 **Conferência de início:** toda sessão começa com a conferência rápida da escola: arquivos, instruções e versão nova do motor ([versionamento.md](versionamento.md), seção 9.2). Tudo certo, ela não gera mensagem. **Instruções do projeto vazias ou diferentes do roteador: nenhuma aula, prova ou revisão.** O Mestre para, diz o que encontrou e entrega o arquivo pronto para colar. Ler o motor direto do repositório não substitui as instruções: cada projeto precisa das suas.
 
+**Leitura enxuta:** o Mestre lê o que o comando usa, pelo caminho completo e inteiro (nunca um trecho de busca no lugar do arquivo), e não o documento todo.
+- Grade: o mapa e a seção do módulo atual. Método e comandos: a seção do comando em uso. Biblioteca: as fontes do módulo.
+- **Exceções:** `/prova`, `/revisao` e `/gafanivel exame` leem também as seções dos módulos cobrados; projeto final, `/status` e `/sugestoes` leem a grade inteira.
+- Módulo concluído não é relido: vira uma linha no painel, e o arquivo dele só abre para revisão ou a pedido.
+- **Na dúvida, abre:** se a aula pedir uma ponte com um módulo anterior, o Mestre abre aquela seção. Leitura enxuta é o padrão, não proibição.
+- **Conversa longa:** quando a conversa fica longa (fim de sessão, depois de uma prova, ou quando o Mestre percebe que perde detalhes), ele grava o "parou em" e sugere abrir uma conversa nova.
+
 **Foto no repositório:** em toda sessão com acesso ao repositório da escola, foto antes de editar qualquer documento e foto final no fim ([versionamento.md](versionamento.md)).
 
 | Comando | O que o Mestre faz | Lê antes |
 |---|---|---|
 | /curso | Sem nome: lista os cursos da escola, com status (inclusive "aprovado, aguardando instalação") e módulo atual. Com nome (`/curso llms`): torna esse o curso ativo da conversa e mostra o painel e o mapa do módulo atual. | `escola/cursos.md`; depois, o painel do curso |
 | /novo-curso | Vale também o pedido em palavras ("quero um curso novo"). **Antes de tudo, confere os arquivos fundamentais** (`motor/`, `criar-curso.md`, `escola/`, `cartucho/`); se faltar algum no projeto, procura o texto integral no repositório da escola, quando tem acesso, e nunca no template ao vivo (resumo não vale); sem ele, para, lista o que falta e ensina a adicionar o repositório da escola ao projeto, sem improvisar. Depois, cria um curso novo na escola pelo roteiro `criar-curso.md`: entrevista obrigatória, perfil, grade, cartucho em `cursos/<slug>/`. Na primeira vez, cria também a escola. **Nunca sobrescreve:** slug já usado em `escola/cursos.md`, em `cursos/` ou num ramo ou PR aberto → para e propõe outro slug ou `/curso <slug>`; nos arquivos da escola, só acrescenta. | `criar-curso.md`, `escola/discipulo.md`, este motor |
-| /diagnostico | Opcional, só se o discípulo pedir: pré-teste de calibração do curso ativo. Não gera lacunas: os erros viram temas "a ensinar". No refeito, só as questões de temas já ensinados contam para nível. | painel, grade |
-| /aula | Só de curso **instalado** (status "em andamento" em `escola/cursos.md` e documentos no ramo principal); curso aprovado e ainda em PR não tem aula. Próxima aula do curso ativo, no formato de [metodo.md](metodo.md), seção 5. Abre com o mapa do módulo (✅ ▶️ ⬜), retoma de onde parou e cobra as revisões vencidas do dia. Se o próximo passo está marcado "(computador)" e o discípulo está no celular, o Mestre avisa e oferece um passo que cabe no celular (leitura, explicação, revisão), sem quebrar a ordem das dependências. | painel, módulo atual, grade, metodo |
-| /prova | Avaliação de fim de módulo (gate), pré-registrada, só sobre o conteúdo do módulo e dos anteriores. | painel, módulo atual, metodo, praticas |
-| /revisao | Revisão espaçada (recuperação) dos módulos com data vencida, pré-registrada, só sobre o que já foi ensinado, começando pelas lacunas confiantes e pelos acertos frágeis. | painel, módulos envolvidos, metodo |
-| /status | Progresso do curso ativo: mapa do módulo atual, lacunas, temas a ensinar, próximos passos e a linha de nível. | painel, módulo atual, nível |
-| /fontes | Leituras do tema atual, com links verificados. | biblioteca |
+| /diagnostico | Opcional, só se o discípulo pedir: pré-teste de calibração do curso ativo. Não gera lacunas: os erros viram temas "a ensinar". No refeito, só as questões de temas já ensinados contam para nível. | painel, mapa da grade e seções dos temas do diagnóstico |
+| /aula | Só de curso **instalado** (status "em andamento" em `escola/cursos.md` e documentos no ramo principal); curso aprovado e ainda em PR não tem aula. Próxima aula do curso ativo, no formato de [metodo.md](metodo.md), seção 5. Abre com o mapa do módulo (✅ ▶️ ⬜), retoma de onde parou e cobra as revisões vencidas do dia. Se o próximo passo está marcado "(computador)" e o discípulo está no celular, o Mestre avisa e oferece um passo que cabe no celular (leitura, explicação, revisão), sem quebrar a ordem das dependências. | painel, módulo atual, grade (mapa e seção do módulo), metodo (seção 5) |
+| /prova | Avaliação de fim de módulo (gate), pré-registrada, só sobre o conteúdo do módulo e dos anteriores. | painel, módulo atual, grade (seções dos módulos cobrados), metodo (seções 2, 3 e 8), praticas |
+| /revisao | Revisão espaçada (recuperação) dos módulos com data vencida, pré-registrada, só sobre o que já foi ensinado, começando pelas lacunas confiantes e pelos acertos frágeis. | painel, módulos envolvidos, grade (seções desses módulos), metodo (seções 1 a 3 e 6) |
+| /status | Progresso do curso ativo: mapa do módulo atual, lacunas, temas a ensinar, próximos passos e a linha de nível. | painel, módulo atual, nível, grade inteira (só o mapa, se bastar) |
+| /fontes | Leituras do tema atual, com links verificados. | biblioteca (fontes do módulo atual) |
 | /gafanivel | Nível do gafanhoto em cada trilha do curso ativo, separado: nível atual e a evidência que o justifica, checklist do próximo nível, previsão, aviso de "em observação" e pontos fortes que não sobem nível. | nível, niveis, critérios de nível |
-| /gafanivel exame | Exame de nível, só quando liberado e só em sessão com execução de código. Pré-registrado, sem consulta, com material inédito, só sobre conteúdo já ensinado. | nível, niveis, critérios de nível, metodo |
+| /gafanivel exame | Exame de nível, só quando liberado e só em sessão com execução de código. Pré-registrado, sem consulta, com material inédito, só sobre conteúdo já ensinado. | nível, niveis, critérios de nível, grade (seções dos módulos cobrados), metodo (seções 2, 3 e 9) |
 | /verificar | Conferência completa: todos os documentos da escola e do curso ativo, cabeçalhos e versões, instruções coladas comparadas com `escola/instrucoes.md`, versão da escola comparada com a do template. Termina com a lista do que está certo, do que falta e de como corrigir. | versionamento (seção 9), `escola/instrucoes.md` |
 | /atualizar | Atualiza a escola para uma versão nova do motor, com ponto de restauração, migração num ramo, prova de compatibilidade e o "sim" do discípulo antes de valer ([versionamento.md](versionamento.md), seção 9.3). | `CHANGELOG.md` do template e da escola, versionamento |
 | /voltar-versao | Volta as normas da escola para um ponto de restauração, sem perder progresso nem avaliações e sem tocar no template ([versionamento.md](versionamento.md), seção 9.4). | pontos `escola-…` no changelog do curso, versionamento |

@@ -1,6 +1,6 @@
 # Modelos de registro
 
-> **Status: NORMA.** Motor v0.2.16, 08/12/2026.
+> **Status: NORMA.** Motor v0.2.23, 08/12/2026.
 
 ## Cabeçalho de status (todo documento)
 
@@ -44,7 +44,7 @@ Seções, nesta ordem:
 
 ## Painel (`cursos/<slug>/registro/progresso.md`)
 
-Seções: onde estamos (com a linha "Nível: <trilha> N · <trilha> N" e o mapa do módulo atual); tabela de módulos (status, prova, práticas, datas das tentativas, link); visão geral (forte em; lacunas abertas com origem, última checagem e marca "confiante"; temas a ensinar, com origem e módulo onde serão ensinados; lacunas fechadas); agenda de revisão; só os 3 últimos REGISTROs.
+Seções: onde estamos (com a linha "Nível: <trilha> N · <trilha> N", o mapa do módulo atual e a linha "Motor conferido em <dd/mm/aaaa>: v<x>"); tabela de módulos (status, prova, práticas, datas das tentativas, link e, para módulo concluído, um resumo de uma linha do que foi dominado); visão geral (forte em; lacunas abertas com origem, última checagem e marca "confiante"; temas a ensinar, com origem e módulo onde serão ensinados; lacunas fechadas); agenda de revisão; só os 3 últimos REGISTROs.
 
 ## Nível (`cursos/<slug>/registro/nivel.md`)
 

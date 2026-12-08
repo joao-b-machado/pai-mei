@@ -1,6 +1,6 @@
 # Versionamento e mudanças
 
-> **Status: NORMA.** Motor v0.2.16, 08/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
+> **Status: NORMA.** Motor v0.2.23, 08/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
 
 ## 1. Status dos documentos
 
@@ -135,13 +135,13 @@ No repositório da escola: `projeto/` (foto, com os mesmos caminhos), `projeto/i
 - A versão de cada escola fica registrada num lugar só: a última linha do `CHANGELOG.md` da raiz (escola criada pelo template) ou o cabeçalho de `projeto/motor/` (escolas anteriores). O roteador repete esse número.
 
 ### 9.2 Conferência de início de sessão
-Rápida, antes do curso ativo, em toda sessão:
+Rápida e leve, antes do curso ativo, em toda sessão: confere a presença dos arquivos sem abri-los, e só lê esta seção 9.2 deste documento.
 1. **Arquivos:** confere no projeto os oito arquivos de `motor/`, os três de `escola/` e, do curso ativo, `curso/instrucoes.md`, `curso/grade.md`, `curso/praticas.md`, `registro/progresso.md` e, se o módulo atual já começou, o arquivo dele (módulo que ainda não começou não tem arquivo: o roteiro nasce na primeira aula). Faltando algum: para antes da aula, lista o que falta e ensina a restaurar (sincronizar o repositório no conhecimento do projeto, ou recuperar da foto em `projeto/`). Nunca improvisa um documento ausente.
 2. **Instruções:** confere se as instruções fixas são o roteador (começam com "# Escola do Mestre Pai Mei") e se a versão do motor que elas citam bate com a da escola.
    - **Vazias ou outro texto:** para. Nenhuma aula, prova ou revisão até colarem o roteador; o Mestre entrega o arquivo pronto para colar. Se o conhecimento mostra uma escola que já tem cursos e o projeto não tem o roteador, o aviso inclui: "este projeto pode ser um segundo projeto sobre a mesma escola" (seção 2).
    - **Versão diferente:** avisa e indica o `/verificar`.
    - **Texto de partida numa escola que já tem curso:** para e entrega o roteador.
-3. **Versão nova:** se conseguir ler o `CHANGELOG.md` do template, compara com a versão da escola. Havendo versão nova, só **avisa numa linha**, com a compatibilidade, e pergunta se o discípulo quer atualizar agora, no fim do módulo ou depois. Não insiste: o aviso volta no máximo uma vez por semana. Sem acesso à web, pula este item em silêncio.
+3. **Versão nova:** no máximo uma vez por semana (a data da última consulta fica no painel, na linha "Motor conferido em"), se conseguir ler o `CHANGELOG.md` do template, compara com a versão da escola. Havendo versão nova, só **avisa numa linha**, com a compatibilidade, e pergunta se o discípulo quer atualizar agora, no fim do módulo ou depois. Não insiste: o aviso volta no máximo uma vez por semana. Sem acesso à web, pula este item em silêncio.
 
 Tudo certo, a conferência não gera mensagem: a sessão segue.
 
