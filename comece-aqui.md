@@ -61,9 +61,9 @@ Duas ligações, para duas coisas diferentes:
 3. Conferência: na lista em [github.com/settings/installations](https://github.com/settings/installations), o aplicativo Claude aparece com acesso só ao repositório da escola (planos pagos).
 
 ### Passo 4 — Criar o projeto da escola na Claude
-1. Link: [claude.ai/projects](https://claude.ai/projects) → **+ New Project**.
-2. Nome: **Templo de Treinamento Lótus Branco**.
-3. **Conhecimento do projeto (obrigatório antes do `/novo-curso`):** os documentos do curso, o Mestre cria sozinho; o motor dele, não. Clique no **+** da área de conhecimento → **GitHub** → cole `https://github.com/joao-b-machado/pai-mei` (o template público do Mestre) e selecione:
+1. Link: [claude.ai/projects](https://claude.ai/projects) → **+ New Project**. No app do celular: aba de projetos → **Novo projeto**.
+2. Nome: **Templo de Treinamento Lótus Branco**. O campo "No que você quer trabalhar?" pode ficar em branco: as instruções entram no item 4.
+3. **Conhecimento do projeto (obrigatório antes do `/novo-curso`):** os documentos do curso, o Mestre cria sozinho; o motor dele, não. O jeito mais curto é já na tela de criação: em **Contexto → Adicionar contexto → GitHub**, cole `https://github.com/joao-b-machado/pai-mei` (o template público do Mestre). Se o repositório aparecer sugerido logo abaixo, basta tocar no **+** dele. Projeto já criado: **+** da área de conhecimento → **GitHub** → mesma URL. Selecione:
    - a pasta `motor/`;
    - a pasta `escola/`;
    - a pasta `cartucho/`;
