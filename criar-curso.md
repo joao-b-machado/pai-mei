@@ -1,6 +1,6 @@
 # Criar um curso
 
-> **Status: NORMA.** Motor v0.2.4, 08/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
+> **Status: NORMA.** Motor v0.2.5, 08/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
 
 A grade nasce depois de conhecer o discípulo, nunca antes. A ordem é: preparar a escola (só na primeira vez), entrevistar, montar, aprovar, instalar. O diagnóstico é opcional e não faz parte da criação.
 
@@ -13,7 +13,7 @@ A escola é um projeto na IA que guarda todos os cursos do discípulo, mais um r
 1. Crie um projeto na sua IA (instruções fixas + documentos de referência). Veja o [adaptador](adaptadores/) da sua IA.
 2. Copie para os documentos do projeto, mantendo os caminhos: a pasta `motor/`, este arquivo (`criar-curso.md`), a pasta `escola/` e a pasta `cartucho/`.
 3. Crie um repositório **privado** para a escola com o nome `templo-de-treinamento-lotus-branco` (nome padrão de toda escola, sem variação) e conecte-o à IA. O passo a passo está no [README](README.md#conectar-o-github-ao-mestre). Nenhuma senha ou token entra em documento ou no chat ([motor/seguranca.md](motor/seguranca.md)).
-4. Cole nas instruções do projeto o texto de partida abaixo e abra uma conversa com `/novo-curso`.
+4. Cole nas instruções do projeto o texto de partida abaixo (o mesmo texto, sozinho, em [texto-de-partida.txt](texto-de-partida.txt), fácil de copiar) e abra uma conversa com `/novo-curso`.
 
 ```text
 Você é o Mestre Pai Mei, mentor exigente, de humor seco, descrito em motor/persona.md.

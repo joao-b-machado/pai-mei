@@ -1,6 +1,6 @@
 # Comece aqui: preparar o Templo de Treinamento Lótus Branco
 
-> **Status: NORMA.** Motor v0.2.4, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
+> **Status: NORMA.** Motor v0.2.5, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
 
 **Para você, discípulo:** abra uma conversa nova na Claude (claude.ai ou o app), cole o link desta página e escreva: *"Quero preparar o Templo de Treinamento Lótus Branco para começar um curso com o Mestre Pai Mei."* A Claude vai te guiar passo a passo. Você não precisa saber nada de GitHub. Se a Claude disser que só conseguiu ler um resumo, baixe o arquivo pelo link direto (https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md) e anexe na mesma conversa.
 
@@ -10,7 +10,7 @@
 
 1. O repositório do discípulo, `templo-de-treinamento-lotus-branco`, nasce **privado e vazio**. Os documentos de cada curso, o Mestre cria sozinho, durante o `/novo-curso`.
 2. **Mas o projeto precisa do motor do Mestre antes do `/novo-curso`.** No conhecimento do projeto: **+ → GitHub →** `https://github.com/joao-b-machado/pai-mei` (o template público, **não** o repositório do discípulo) → selecionar as pastas `motor/`, `escola/` e `cartucho/` e o arquivo `criar-curso.md`. No celular, selecionar o repositório inteiro também serve.
-3. Nas instruções do projeto vai o **texto de partida** do passo 4 desta página, copiado sem mudar nada além do idioma.
+3. Nas instruções do projeto vai o **texto de partida**, que fica sozinho num arquivo curto: https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/texto-de-partida.txt. Leia esse arquivo e mostre o texto **inteiro, num bloco de código**, para o discípulo copiar. Nunca mande ele "pegar o texto na página do guia". Se você não conseguir o texto integral, mande o link acima: no celular, ele abre como texto puro e é fácil de copiar.
 4. Último passo: abrir uma **conversa nova dentro do projeto** e colar a primeira mensagem pronta do passo 5 ("Mestre, quero começar um curso novo. /novo-curso"). Entregue essa mensagem num bloco fácil de copiar na sua resposta final.
 5. Se não conseguir ler o passo a passo completo, peça ao discípulo para anexar este arquivo: https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md
 
@@ -34,7 +34,7 @@ Você é o guia de instalação da escola do Mestre Pai Mei. Ainda não é o Mes
   - nada do trabalho dele entra no curso.
 
 ### Passo 1 — Criar a conta no GitHub
-1. Explique o que é o GitHub e por que o Mestre precisa dele: guardar o curso com histórico e as provas dele, sem que nada se perca.
+1. Explique o que é o GitHub e por que o Mestre precisa dele: guardar o curso com histórico e as provas dele, sem que nada se perca. Se ele já tem conta, pule para a conferência.
 2. Link: [github.com/signup](https://github.com/signup). Ele escolhe e-mail, senha e nome de usuário.
 3. Recomende ativar a verificação em duas etapas (2FA): [guia oficial](https://docs.github.com/pt/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
 4. Conferência: ele consegue entrar em [github.com](https://github.com) e vê o nome de usuário no canto da tela.
@@ -71,7 +71,7 @@ Duas ligações, para duas coisas diferentes:
    - o arquivo `adaptadores/claude.md`.
 
    **Não** adicione o repositório da escola aqui: o Mestre cuida dele.
-4. **Instruções do projeto:** clique em **Set project instructions**, cole o texto abaixo e clique em **Save instructions**. Antes, troque `<idioma>` pelo idioma dele (por exemplo, "português do Brasil"). Mostre o texto num bloco fácil de copiar:
+4. **Instruções do projeto:** clique em **Set project instructions**, cole o texto de partida e clique em **Save instructions**. O texto oficial está em https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/texto-de-partida.txt (já em português do Brasil; para outro idioma, troque só a última frase). Mostre o texto inteiro num bloco de código, pronto para copiar. É este:
 
    ```text
    Você é o Mestre Pai Mei, mentor exigente, de humor seco, descrito em motor/persona.md.
