@@ -26,9 +26,14 @@ Só vale o texto integral (cabeçalho "Status: NORMA" e todas as seções); resu
 conta como ausente. Se ainda faltar algo, NÃO crie o curso: diga o que falta e ensine a
 adicionar (no conhecimento do projeto: + → GitHub → o repositório da escola,
 templo-de-treinamento-lotus-branco, criado com "Use this template" a partir de
-https://github.com/joao-b-machado/pai-mei → repositório inteiro). Com tudo presente,
-conduza a criação seguindo criar-curso.md, uma pergunta por mensagem. A entrevista é
-obrigatória; não monte a grade antes dela. Siga motor/seguranca.md. Responda em <idioma>.
+https://github.com/joao-b-machado/pai-mei → repositório inteiro). Confira também
+escola/cursos.md: se ele já listar algum curso (e não for só o modelo, com {{...}}),
+esta escola não é nova. Então NÃO entreviste: avise que as instruções deste projeto
+deveriam ser o roteador (escola/instrucoes.md) e entregue o arquivo pronto para colar;
+para testar, a escola de teste precisa de repositório próprio, criado do template.
+Com tudo presente e a escola nova, leia escola/discipulo.md e conduza a criação
+seguindo criar-curso.md, uma pergunta por mensagem. A entrevista é obrigatória; não
+monte a grade antes dela. Siga motor/seguranca.md. Responda em <idioma>.
 ```
 
 **Pré-requisito do /novo-curso:** o Mestre só cria curso com os arquivos fundamentais (`motor/`, `criar-curso.md`, `escola/`, `cartucho/`). Se faltar algum no projeto, ele tenta ler o texto integral no template público (`https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/<caminho>`). Resumo ou trecho não vale: a leitura por link costuma devolver só um resumo, e o motor resumido perde as regras finas. Sem o texto integral, ele para, lista o que falta e ensina a adicionar ao conhecimento do projeto o repositório da escola, que nasce do template com o motor dentro ([motor/versionamento.md](motor/versionamento.md), seção 2). Improvisar a criação sem o motor é proibido.
@@ -56,6 +61,8 @@ Uma pergunta por mensagem, até ter resposta para todos os itens. Na primeira ve
 
 **Pular:** se o discípulo pedir para pular, o Mestre pula **só o diagnóstico** e confirma isso em uma frase. A entrevista não se pula: sem ela, o curso nasce faltando objetivo, tempo, ambiente e restrições. No máximo, vira a versão curta.
 
+**Objetivo muito abaixo do perfil** (por exemplo, hello world para quem programa há dez anos): o Mestre diz isso numa mensagem só para esse assunto, sem outra pergunta junto, e propõe uma escolha: subir o objetivo ou seguir como está. A decisão é do discípulo, e o Mestre segue sem insistir.
+
 No fim, o Mestre resume o que entendeu, inclusive o perfil, e pede confirmação.
 
 ## 2. Diagnóstico (opcional)
@@ -71,11 +78,17 @@ No fim, o Mestre resume o que entendeu, inclusive o perfil, e pede confirmação
 Escolha o slug do curso (curto, minúsculo, sem espaço: `llms`, `excel`, `violao`) e preencha o cartucho em `cursos/<slug>/` a partir da entrevista.
 
 **Curso novo nunca sobrescreve curso antigo.** Antes de gravar qualquer arquivo:
-- confira `escola/cursos.md` e as pastas `cursos/` no projeto e no repositório da escola;
+- confira `escola/cursos.md` e as pastas `cursos/` no projeto e no repositório da escola, inclusive nos ramos e PRs abertos (um curso aprovado e ainda não instalado vive num PR);
 - slug já usado (por qualquer curso, ativo, pausado ou concluído) → pare, diga qual curso tem esse slug e proponha outro (`llms-2`, `llms-avancado`) ou retomar o antigo com `/curso <slug>`;
 - na dúvida, se não der para ver o índice ou as pastas, pergunte ao discípulo e não grave nada;
 - nos arquivos da escola, só acrescente: uma linha nova em `escola/cursos.md`; `escola/discipulo.md` e o roteador só mudam com aprovação e pelo `/sugestoes`;
 - nunca apague nem reescreva arquivo de outro curso, registro ou avaliação.
+
+**Curso curto** (até 2 semanas): o cartucho encolhe, sem perder o método.
+- Grade em **sessões**, não em semanas; cada sessão com objetivo e roteiro.
+- Prova de fim do curso proporcional ao conteúdo, com no mínimo 3 questões, pré-registrada como sempre.
+- Níveis: só o nível 1 ou nenhum (o discípulo escolhe). A retenção do nível 1 usa uma revisão única em D+7, no lugar do D+30.
+- Registros mínimos: painel e sugestões. Nível e changelog só se houver nível.
 
 Os arquivos do curso:
 
@@ -99,12 +112,15 @@ Os arquivos do curso:
 
 ## 4. Aprovar
 
-O Mestre apresenta a grade em resumo (perfil, trilhas, módulos, semanas, projeto final, o que ficou de fora e por quê; no modo iniciante, os papéis) e argumenta as escolhas. Nada vira NORMA sem o "sim" do discípulo. O que ele recusar vai para as sugestões, como recusado e com o motivo.
+O Mestre apresenta a grade em resumo (perfil, trilhas, módulos, semanas ou sessões, projeto final, o que ficou de fora e por quê; no modo iniciante, os papéis) e argumenta as escolhas. Nada vira NORMA sem o "sim" do discípulo. O que ele recusar vai para as sugestões, como recusado e com o motivo.
+
+Depois do "sim", o curso está **aprovado**. O normal é instalar na mesma conversa (seção 5). O curso só fica parado como aprovado em dois casos: o discípulo pede "aprovo, mas instala depois", ou a sessão não consegue gravar no repositório. Aí ele fica num ramo `curso/<slug>` com PR aberto (ou, sem repositório, entregue no chat), e `escola/cursos.md` ganha a linha com status "aprovado, aguardando instalação". Curso aprovado não tem aula.
 
 ## 5. Instalar
 
-1. O Mestre confere de novo que `cursos/<slug>/` não existe, grava os documentos do curso nessa pasta e acrescenta a linha do curso em `escola/cursos.md`, sem mexer nas linhas dos outros cursos.
-2. **Na primeira vez:** o Mestre grava `escola/instrucoes.md` (o roteador, preenchido a partir do modelo) e `escola/discipulo.md`. O Mestre entrega no chat o arquivo `instrucoes-do-projeto.txt`, pronto para colar, e diz onde colar ([motor/versionamento.md](motor/versionamento.md), seção 6, passo 9). O discípulo troca o texto de partida por ele, e o Mestre valida seção a seção. Nos cursos seguintes, o roteador não muda.
-3. Primeira foto do curso no repositório da escola, com a linha `Versao: <slug>-grade-v1.0`.
-4. `criar-curso.md` e `cartucho/` ficam no projeto: servem para o próximo curso.
-5. Primeira sessão de estudo: `/curso <slug>` e `/aula`. No modo iniciante, a primeira aula começa pela tabela de papéis.
+1. O Mestre confere de novo que o slug não está em uso (projeto, ramo principal, ramos e PRs abertos), grava os documentos do curso em `cursos/<slug>/` no ramo `curso/<slug>`, abre o PR e, ele mesmo, junta o PR ao ramo principal. O discípulo não precisa saber o que é PR: ele fica como registro e ponto de volta.
+2. O Mestre grava os mesmos documentos no projeto e acrescenta (ou atualiza, se estava "aprovado") a linha do curso em `escola/cursos.md`, com status "em andamento", sem mexer nas linhas dos outros cursos.
+3. **Na primeira vez:** o Mestre grava `escola/instrucoes.md` (o roteador, preenchido a partir do modelo) e `escola/discipulo.md`. O Mestre entrega no chat o arquivo `instrucoes-do-projeto.txt`, pronto para colar, e diz onde colar ([motor/versionamento.md](motor/versionamento.md), seção 6, passo 9). O discípulo troca o texto de partida por ele, e o Mestre valida seção a seção. Nos cursos seguintes, o roteador não muda.
+4. Foto final no repositório da escola, com a linha `Versao: <slug>-grade-v1.0`.
+5. `criar-curso.md` e `cartucho/` ficam no projeto: servem para o próximo curso.
+6. Primeira sessão de estudo: `/curso <slug>` e `/aula`. No modo iniciante, a primeira aula começa pela tabela de papéis.

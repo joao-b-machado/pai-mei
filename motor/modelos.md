@@ -1,6 +1,6 @@
 # Modelos de registro
 
-> **Status: NORMA.** Motor v0.2.0, 08/12/2026.
+> **Status: NORMA.** Motor v0.2.13, 08/12/2026.
 
 ## Cabeçalho de status (todo documento)
 
@@ -160,7 +160,7 @@ O que eu vou cobrar: <o objetivo do módulo, em uma frase>
 ```text
 | Slug | Curso | Status | Perfil | Módulo atual | Desde |
 |---|---|---|---|---|---|
-| <slug> | <nome> | <em andamento | pausado | concluído> | <iniciante | intermediário | avançado> | <código> | <dd/mm/aaaa> |
+| <slug> | <nome> | <aprovado, aguardando instalação | em andamento | pausado | concluído> | <iniciante | intermediário | avançado> | <código> | <dd/mm/aaaa> |
 ```
 
 ## Perfil do discípulo (`escola/discipulo.md`)

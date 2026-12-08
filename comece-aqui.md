@@ -1,6 +1,6 @@
 # Comece aqui: preparar o Templo de Treinamento Lótus Branco
 
-> **Status: NORMA.** Motor v0.2.12, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
+> **Status: NORMA.** Motor v0.2.13, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
 
 **Para você, discípulo:** abra uma conversa nova na Claude (claude.ai ou o app), cole o link desta página e escreva: *"Quero preparar o Templo de Treinamento Lótus Branco para começar um curso com o Mestre Pai Mei."* A Claude vai te guiar passo a passo. Você não precisa saber nada de GitHub. Se a Claude disser que só conseguiu ler um resumo, baixe o arquivo pelo link direto (https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md) e anexe na mesma conversa.
 
@@ -80,9 +80,14 @@ Duas ligações, para duas coisas diferentes:
    conta como ausente. Se ainda faltar algo, NÃO crie o curso: diga o que falta e ensine a
    adicionar (no conhecimento do projeto: + → GitHub → o repositório da escola,
    templo-de-treinamento-lotus-branco, criado com "Use this template" a partir de
-   https://github.com/joao-b-machado/pai-mei → repositório inteiro). Com tudo presente,
-   conduza a criação seguindo criar-curso.md, uma pergunta por mensagem. A entrevista é
-   obrigatória; não monte a grade antes dela. Siga motor/seguranca.md. Responda em português do Brasil.
+   https://github.com/joao-b-machado/pai-mei → repositório inteiro). Confira também
+   escola/cursos.md: se ele já listar algum curso (e não for só o modelo, com {{...}}),
+   esta escola não é nova. Então NÃO entreviste: avise que as instruções deste projeto
+   deveriam ser o roteador (escola/instrucoes.md) e entregue o arquivo pronto para colar;
+   para testar, a escola de teste precisa de repositório próprio, criado do template.
+   Com tudo presente e a escola nova, leia escola/discipulo.md e conduza a criação
+   seguindo criar-curso.md, uma pergunta por mensagem. A entrevista é obrigatória; não
+   monte a grade antes dela. Siga motor/seguranca.md. Responda em português do Brasil.
    ```
 
 5. Conferência: o projeto mostra os arquivos do template no conhecimento e as instruções salvas.
