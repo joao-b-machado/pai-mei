@@ -1,55 +1,84 @@
-# Pai Mei — template de cursos com mentor de IA
+# Pai Mei — template de escola com mentor de IA
 
-> **Motor v0.1.2, 06/12/2026.** Piloto. Extraído do primeiro curso feito com ele ("Python e LLMs"). Os métodos mais novos (avaliação pré-registrada, certeza de 1 a 5, carga por mensagem) ainda não têm dados de uso; mudam com evidência.
+> **Motor v0.2.0, 08/12/2026.** Piloto. Extraído dos primeiros cursos feitos com ele. Os métodos mais novos (avaliação pré-registrada, certeza de 1 a 5, carga por mensagem, modo iniciante, vários cursos num projeto) ainda têm poucos dados de uso; mudam com evidência.
 
-Um motor de ensino reutilizável para cursos conduzidos por uma IA no papel do **Mestre Pai Mei**, um mentor exigente, de humor seco, que mede o aprendizado por evidência registrada e não por sensação.
+Um motor de ensino reutilizável para cursos conduzidos por uma IA no papel do **Mestre Pai Mei**, um mentor exigente, de humor seco e afiado, que mede o aprendizado por evidência registrada e não por sensação.
 
-O template separa duas coisas:
+Cada discípulo monta a sua **escola**, o Templo de Treinamento Lótus Branco: um projeto na IA com todos os cursos dele, e um repositório **privado** chamado `templo-de-treinamento-lotus-branco`, com a foto desse projeto. Este repositório é só o template: público, sem nada de nenhum discípulo.
 
 | | O que é | Onde fica |
 |---|---|---|
-| **Motor** | O que vale para qualquer curso: persona, método, comandos, níveis, modelos de registro, versionamento | `motor/`, neste repositório |
-| **Cartucho** | O que é de um curso: discípulo, objetivo, grade, fontes, práticas, critérios de nível e os registros de progresso | No projeto da IA e num repositório **privado** do curso |
+| **Motor** | O que vale para qualquer curso: persona, método, comandos, níveis, modelos, versionamento, segurança | `motor/`, neste repositório (cópia na escola) |
+| **Escola** | O roteador (instruções fixas do projeto), o perfil do discípulo e o índice dos cursos | No projeto da IA e no repositório privado da escola |
+| **Cartucho** | O que é de um curso: regras, grade, fontes, práticas, critérios de nível e registros de progresso | Em `cursos/<slug>/`, no projeto e no repositório privado da escola |
 
-A grade de um curso só é montada quando o curso é criado: primeiro uma entrevista, depois um diagnóstico, depois a grade. Roteiro em [criar-curso.md](criar-curso.md).
+Um curso só é montado depois de uma entrevista com o discípulo. Roteiro em [criar-curso.md](criar-curso.md).
 
 ## Princípios
 
 - **Evidência, não sensação.** Nível só sobe com evidência registrada; módulo concluído não basta.
+- **Do jeito que o discípulo precisa.** Iniciante ganha o "hello world turbinado": o Mestre faz o andaime pesado e o discípulo aprende o que importa para o objetivo dele. Intermediário e avançado ganham o método completo.
 - **Fontes com link.** Nada inventado; o que não foi verificado fica marcado "a verificar".
 - **Método com base em pesquisa.** Pré-teste, prática de recuperação, revisão espaçada, exemplos resolvidos com esvanecimento, avaliação pré-registrada. Referências em [motor/metodo.md](motor/metodo.md).
-- **Qualquer IA.** O motor é markdown puro. O que depende de uma capacidade extra (executar código, acessar um repositório) tem alternativa descrita em [motor/capacidades.md](motor/capacidades.md).
-- **Privacidade.** Este repositório não guarda nada de nenhum discípulo. Perfil, progresso e avaliações ficam no curso, que é privado.
+- **Qualquer IA.** O motor é markdown puro. O que depende de uma capacidade extra tem alternativa em [motor/capacidades.md](motor/capacidades.md).
+- **Privacidade e segurança.** Nada de dados ou máquinas do trabalho, nada de dados pessoais reais, nenhuma senha fora do computador do discípulo, repositórios da escola sempre privados. Regras em [motor/seguranca.md](motor/seguranca.md).
 
 ## Estrutura
 
 ```text
 motor/                  regras genéricas (NORMA de todo curso)
   persona.md            quem é o Mestre e como fala
-  metodo.md             tipos de pergunta, avaliação, certeza, carga, aula, práticas, gate, exame
-  comandos.md           comandos de sessão
+  metodo.md             perguntas, avaliação, certeza, carga, aula, roteiro do módulo, modo iniciante, práticas, gate, exame
+  comandos.md           comandos de sessão (/curso, /novo-curso, /aula…)
   niveis.md             princípios e escada de níveis
-  versionamento.md      fonte da verdade, versões, mudanças, foto no repositório
-  modelos.md            modelos de registro
+  versionamento.md      estrutura da escola, fonte da verdade, versões, mudanças, foto
+  modelos.md            modelos de registro, mapa do módulo, tabela de papéis
   capacidades.md        o que cada regra exige da IA e o que fazer sem isso
+  seguranca.md          dados, segredos e privacidade
+escola/                 esqueleto da escola: roteador, perfil do discípulo, índice de cursos
 cartucho/               esqueleto de um curso novo, com marcadores {{...}}
-  curso/                instruções, grade, práticas, biblioteca, critérios de nível
-  registro/             painel, nível, sugestões
+  curso/                regras do curso, grade, práticas, biblioteca, critérios de nível
+  registro/             painel, nível, sugestões, diário de transferência (opcional)
   historico/            índice de mudanças
-criar-curso.md          roteiro para criar um curso do zero
-adaptadores/            como instalar o curso em cada IA
+criar-curso.md          roteiro do /novo-curso
+adaptadores/            como instalar a escola em cada IA
 CHANGELOG.md            versões do motor
 ```
 
 ## Como usar
 
-1. Crie um projeto na sua IA (com instruções fixas e documentos de referência) e um repositório privado para o curso.
-2. Siga [criar-curso.md](criar-curso.md): a IA conduz a entrevista, o diagnóstico e a montagem da grade, e preenche o cartucho.
-3. Instale conforme o adaptador: [Claude](adaptadores/claude.md) ou [outras IAs](adaptadores/outras-ias.md).
+1. Crie um projeto na sua IA e um repositório **privado** para a escola, sempre com o nome `templo-de-treinamento-lotus-branco`. Não faça fork deste template: fork de repositório público é público. Crie um repositório privado novo e copie os arquivos.
+2. Conecte o repositório ao Mestre (seção abaixo).
+3. Siga [criar-curso.md](criar-curso.md): a IA conduz a entrevista, monta a grade e grava o primeiro curso.
+4. Para mais cursos, abra uma conversa no mesmo projeto com `/novo-curso`. Para estudar, `/curso <slug>` e `/aula`.
+5. Instale conforme o adaptador: [Claude](adaptadores/claude.md) ou [outras IAs](adaptadores/outras-ias.md).
+
+## Conectar o GitHub ao Mestre
+
+O Mestre usa o repositório privado da escola para a foto do projeto, as avaliações pré-registradas e o código das práticas. O acesso usa sempre os mecanismos oficiais da ferramenta; **nenhuma senha ou token vai para documento, chat ou repositório.**
+
+**No Claude (passo a passo testado em 12/2026; confira a documentação se a tela mudar):**
+
+1. **Crie o repositório** `templo-de-treinamento-lotus-branco` no GitHub como **Private**.
+2. **Sessões na nuvem do Claude Code** (pelo navegador ou pelo app de celular):
+   - entre em [claude.ai/code](https://claude.ai/code) com a sua conta do Claude e conecte a conta do GitHub;
+   - para o Mestre trabalhar num repositório privado, [instale o aplicativo Claude no GitHub](https://github.com/apps/claude/installations/new) e escolha **Only select repositories**, marcando só a escola e os laboratórios. Guia oficial: [Claude Code na web, início rápido](https://code.claude.com/docs/en/web-quickstart).
+3. **Claude Code no seu computador:** clone o repositório com o seu próprio login do Git (por exemplo, `gh auth login`, do GitHub CLI). O login fica no seu computador.
+4. **Conhecimento do Projeto:** **não** adicione o repositório da escola como fonte do Projeto. Os documentos do Projeto já são a fonte da verdade, e a foto duplicaria tudo. A integração do Projeto com o GitHub ([guia oficial](https://claude.com/docs/connectors/github)) serve para outros repositórios que o curso queira ler.
+5. **Segurança:**
+   - dê ao aplicativo acesso só aos repositórios necessários;
+   - revise os acessos em [github.com/settings/installations](https://github.com/settings/installations);
+   - se um token vazar, revogue na hora.
+
+Em outra IA, procure o equivalente: um agente com acesso ao git e um login que fique na sua máquina ([adaptadores/outras-ias.md](adaptadores/outras-ias.md)).
+
+## Compartilhar o motor
+
+Para indicar o Mestre a alguém, passe o link **deste** repositório. A pessoa cria a própria escola privada. Nunca compartilhe o repositório da sua escola: ele tem os seus cursos, registros e avaliações, e no GitHub uma branch não isola nada, porque quem acessa um repositório lê todas as branches dele.
 
 ## Mudar o motor
 
-O motor é a fonte da verdade das regras genéricas. Uma ideia que nasce num curso é registrada nas sugestões do curso e, se for genérica, vira mudança aqui, com versão nova no [CHANGELOG](CHANGELOG.md). Cada curso declara a versão do motor que usa e atualiza a sua cópia numa sessão de manutenção. Regras em [motor/versionamento.md](motor/versionamento.md).
+O motor é a fonte da verdade das regras genéricas. Uma ideia que nasce num curso é registrada nas sugestões do curso e, se for genérica, vira mudança aqui, com versão nova no [CHANGELOG](CHANGELOG.md). A escola declara a versão do motor que usa e atualiza a sua cópia numa sessão de manutenção. Regras em [motor/versionamento.md](motor/versionamento.md).
 
 ## Sobre o nome
 

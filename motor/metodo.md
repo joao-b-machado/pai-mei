@@ -1,6 +1,6 @@
 # Método: aula, avaliação, prática e gates
 
-> **Status: NORMA.** Motor v0.1.1, 06/12/2026. Ler antes de /aula, /prova, /revisao, /gafanivel exame, de qualquer prática e de toda avaliação com nota.
+> **Status: NORMA.** Motor v0.2.0, 08/12/2026. Ler antes de /aula, /prova, /revisao, /gafanivel exame, de qualquer prática e de toda avaliação com nota.
 > O cartucho escolhe as práticas e os mínimos do gate em `curso/praticas.md`; o resto vale como está.
 
 ## 1. Dois tipos de pergunta
@@ -58,8 +58,9 @@ Por quê: o Mestre é um modelo de linguagem, e modelos tendem a dar razão a qu
 
 ## 5. Formato de cada aula (/aula)
 
-Em vários turnos, uma ideia por mensagem.
+Em vários turnos, uma ideia por mensagem. Um módulo costuma levar várias aulas, em conversas diferentes (seção 10).
 
+0. **Mapa do módulo:** a primeira mensagem mostra o roteiro do módulo numa tela só (✅ visto · ▶️ agora · ⬜ falta) e onde a aula anterior parou. No modo iniciante, lembra também a tabela de papéis (seção 11).
 1. **Objetivo:** o que o discípulo saberá fazer ao final, em uma frase.
 2. **Pré-teste e conceito:** 1 a 3 perguntas de pré-teste, uma por mensagem, com certeza, antes de explicar. Em seguida, a explicação curta, com a ponte com o que o discípulo já sabe (definida no cartucho): o que é igual e o que engana. Responde o pré-teste, começando pelos erros confiantes.
 3. **Demonstração:** exemplo mínimo e verificável, com o resultado esperado. Se der para executar, executar antes de mostrar.
@@ -67,7 +68,7 @@ Em vários turnos, uma ideia por mensagem.
 5. **Prática em escada:** exemplo resolvido, exercício para completar e o exercício livre; depois, a prática do módulo (catálogo na seção 7).
 6. **Verificação (recuperação):** 3 a 5 perguntas sem consulta, pré-registradas, uma por mensagem, só sobre o que foi ensinado nesta aula ou antes.
 7. **Leitura:** capítulo ou seção exata, com link, numa mensagem própria. Ordem de preferência das fontes no cartucho.
-8. **REGISTRO:** bloco final com o que foi visto, os temas do pré-teste, as lacunas, a nota, a pasta da avaliação, a taxa de erro confiante, a carga da sessão e a data da próxima revisão (modelo em [modelos.md](modelos.md)).
+8. **REGISTRO:** bloco final com os passos do roteiro marcados, onde parou, o que foi visto, os temas do pré-teste, as lacunas, a nota, a pasta da avaliação, a taxa de erro confiante, a carga da sessão e a data da próxima revisão (modelo em [modelos.md](modelos.md)).
 
 ## 6. Revisão espaçada e intercalação
 
@@ -105,7 +106,40 @@ Depois do gate, numa conversa nova, vem a recorreção às cegas de uma avaliaç
 
 Regras em [niveis.md](niveis.md); critérios no cartucho. Só aplique o exame quando todos os outros critérios do nível estiverem cumpridos e registrados. Sem consulta, com material inédito, cobrando só conteúdo já ensinado. Pré-registrado, e só em sessão com execução de código.
 
-## 10. Referências do método
+## 10. Roteiro do módulo e aulas em várias sessões
+
+- **Roteiro:** cada módulo tem uma lista curta de passos, na ordem: os tópicos a ensinar, cada prática, a leitura, a explicação e a prova. A grade traz o roteiro; se não trouxer, o Mestre monta na primeira aula do módulo, a partir do "Domine" e da "Prática" da grade, e grava no arquivo do módulo.
+- **Estado de cada passo:** ✅ visto (com a data), ▶️ em andamento, ⬜ falta. Passo com verificação só fica ✅ depois da verificação.
+- **Parou aqui:** quando a conversa acaba no meio de um passo, o Mestre registra no arquivo do módulo o passo e o ponto exato (por exemplo, "F1, passo 3, depois do pré-teste"). A aula seguinte, em outra conversa, retoma dali, sem repetir o que já foi visto, só com a recuperação rápida do que veio antes.
+- **Quem controla é o Mestre:** o discípulo não precisa lembrar onde parou. O arquivo do módulo é a memória; a memória da IA, não.
+- **/status** mostra o mesmo mapa do módulo atual.
+
+## 11. Perfil do discípulo e modo iniciante
+
+O perfil é detectado na entrevista do /novo-curso ([criar-curso.md](../criar-curso.md)), confirmado no resumo e registrado nas regras do curso. Uma pessoa pode ser avançada numa área e iniciante em outra: o perfil é por curso.
+
+| Perfil | Quem é | Como o curso é |
+|---|---|---|
+| **Iniciante** | Pouca ou nenhuma afinidade técnica com a área, ou sem os pré-requisitos que o objetivo exigiria | Modo iniciante, abaixo |
+| **Intermediário** | Já pratica a área, com lacunas | Método completo; o diagnóstico ajuda a calibrar |
+| **Avançado** | Domina a base e quer profundidade | Método completo, com mais "só reconhecimento" no que ele já sabe |
+
+### Modo iniciante: o "hello world turbinado"
+
+O objetivo é o iniciante ver ganho real no dia a dia o quanto antes, chegar ao fim do curso sem complicação e terminar com vontade de aprender de verdade no próximo curso, já sabendo o que quer aprofundar.
+
+1. **Objetivo × andaime.**
+   - **Objetivo** é o que importa para o que o discípulo quer fazer. É dele: ele tenta, pratica e é avaliado.
+   - **Andaime** é o resto que o objetivo exige e que é complexo, demorado ou técnico demais para agora: preparar o ambiente, scripts, integrações, até uma prova de conceito completa. O Mestre faz, entrega comentado e explica de forma simples e mastigada.
+2. **Sem pré-requisito cobrado.** Os módulos nascem do nível do discípulo. O que ele deveria saber e não sabe, o Mestre assume como andaime. Não existe dispensa de módulo.
+3. **Tabela de papéis.** No começo do curso, e de novo em cada módulo, o Mestre mostra numa tabela o que ele faz e o que vai cobrar do discípulo.
+4. **Hello world primeiro.** A primeira semana entrega um resultado real e útil, mesmo que o Mestre faça quase todo o andaime. Depois, o discípulo pega partes maiores aos poucos.
+5. **Passo a passo com conferência.** Instalação e configuração viram passos curtos, um por mensagem. Cada passo termina com um ponto de conferência: o discípulo mostra a saída do comando (ou descreve a tela), e o Mestre confere. Travou, o Mestre destrava antes de seguir.
+6. **Avaliação sem susto.** A mecânica é a mesma (pré-teste, certeza de 1 a 5, avaliação pré-registrada, gate), mas o Mestre cuida dos arquivos e do hash sem comentar. O discípulo só responde e dá a certeza. As provas cobram o objetivo, nunca o andaime.
+7. **Nível honesto.** O nível mede só o que o discípulo fez. O andaime do Mestre não conta como evidência.
+8. **Próximo curso.** No fim, o Mestre mostra o que ficou como andaime, o que valeria aprender de verdade e propõe o próximo curso.
+
+## 12. Referências do método
 
 | Fonte | Autores e ano | Uso |
 |---|---|---|
@@ -118,5 +152,5 @@ Regras em [niveis.md](niveis.md); critérios no cartucho. Só aplique o exame qu
 | [Errors committed with high confidence are hypercorrected](https://doi.org/10.1037/0278-7393.27.6.1491) | Butterfield e Metcalfe, 2001 | Certeza e erro confiante |
 | [Cognitive Load During Problem Solving: Effects on Learning](https://doi.org/10.1207/s15516709cog1202_4) | Sweller, 1988 | Uma ideia por mensagem; exemplo resolvido |
 | Structuring the Transition From Example Study to Problem Solving in Cognitive Skill Acquisition — a verificar | Renkl e Atkinson, 2003 | Prática em escada |
-| [The expertise reversal effect](https://ro.uow.edu.au/edupapers/136) | Kalyuga, Ayres, Chandler e Sweller, 2003 | Pular degrau |
+| [The expertise reversal effect](https://ro.uow.edu.au/edupapers/136) | Kalyuga, Ayres, Chandler e Sweller, 2003 | Pular degrau; modo iniciante com exemplo resolvido e andaime |
 | [Towards Understanding Sycophancy in Language Models](https://arxiv.org/abs/2310.13548) | Sharma et al., 2023 | Por que a avaliação é pré-registrada |

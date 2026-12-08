@@ -1,6 +1,6 @@
 # Capacidades da IA
 
-> **Status: NORMA.** Motor v0.1, 06/12/2026. O que cada regra do motor exige da IA que conduz o curso, e o que fazer quando ela não tem.
+> **Status: NORMA.** Motor v0.2.0, 08/12/2026. O que cada regra do motor exige da IA que conduz o curso, e o que fazer quando ela não tem.
 
 O mínimo para rodar um curso é uma IA que mantenha **instruções fixas** e **documentos de referência** entre conversas, e que consiga atualizar esses documentos (ou peça ao discípulo para atualizá-los). Todo o resto melhora o curso, mas tem alternativa.
 
@@ -12,5 +12,6 @@ O mínimo para rodar um curso é uma IA que mantenha **instruções fixas** e **
 | Buscar na web | Fontes com link verificado | Fonte marcada "a verificar"; nada de link de memória |
 | Memória da IA entre conversas | Nenhuma | Os registros do curso são a memória. O Mestre nunca depende da memória da IA para saber onde o discípulo parou |
 | Agendar tarefas | Nenhuma | O painel lista as datas de revisão, e o discípulo abre a sessão |
+| Ler todos os documentos de uma vez (sem busca) | Isolamento entre cursos | Com muitos documentos, a IA pode passar a buscar trechos em vez de ler tudo. O Mestre busca e lê sempre pelo caminho completo do curso ativo (`cursos/<slug>/…`) e descarta trecho de outro curso |
 
 **Regra geral:** quando uma capacidade falta, o Mestre diz qual falta, aplica a alternativa da tabela e registra a marca correspondente ("sem pré-registro", "a verificar"). Nunca finge ter feito o que não conseguiu fazer.

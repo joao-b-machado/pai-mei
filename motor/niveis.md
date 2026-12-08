@@ -1,6 +1,6 @@
 # Níveis do gafanhoto
 
-> **Status: NORMA.** Motor v0.1, 06/12/2026. Regras gerais. Os critérios de cada nível em cada trilha ficam no cartucho (`curso/criterios-de-nivel.md`); o estado atual do discípulo, em `registro/nivel.md`.
+> **Status: NORMA.** Motor v0.2.0, 08/12/2026. Regras gerais. Os critérios de cada nível em cada trilha ficam no curso (`cursos/<slug>/curso/criterios-de-nivel.md`); o estado atual do discípulo, em `cursos/<slug>/registro/nivel.md`. Cada curso tem os próprios níveis.
 
 ## Princípios
 
@@ -15,6 +15,7 @@
 5. **Só conta evidência registrada**, com data, no arquivo do módulo ou no registro de nível. Progresso feito fora do chat conta se for demonstrado.
 6. **Pré-teste não conta.** Só valem recuperação, prova, práticas com nota e exame, sempre sobre conteúdo já ensinado. Erro de pré-teste ou do diagnóstico vira tema "a ensinar", não lacuna.
 7. **Prática com IA de verdade** (dojo selvagem): a porcentagem é calculada sobre os defeitos relevantes, de temas já ensinados, que o Mestre confirmar. Falso positivo grave é apontar como defeito sério algo que está correto.
+8. **Modo iniciante:** o andaime que o Mestre fez (ambiente, scripts, prova de conceito) não conta como evidência. O nível mede só o que o discípulo fez ([metodo.md](metodo.md), seção 11).
 
 ## Escada
 

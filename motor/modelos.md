@@ -1,6 +1,6 @@
 # Modelos de registro
 
-> **Status: NORMA.** Motor v0.1, 06/12/2026.
+> **Status: NORMA.** Motor v0.2.0, 08/12/2026.
 
 ## Cabeçalho de status (todo documento)
 
@@ -12,7 +12,9 @@
 
 ```text
 REGISTRO — <dd/mm/aaaa>
+Curso: <slug>
 Módulo: <código — nome>
+Roteiro: <passos marcados ✅ nesta sessão> · Parou em: <passo e ponto exato, ou "módulo em dia">
 Visto: <tópicos>
 Pré-teste: <temas perguntados antes de ensinar; sem nota>
 Lacunas: <erros em conteúdo já ensinado; "(confiante)" quando a certeza foi 4 ou 5>
@@ -24,26 +26,27 @@ Nível: <só quando algo mudou: exame liberado, subida, "em observação">
 Próxima revisão: <datas>
 ```
 
-## Arquivo de módulo (`registro/modulos/<código>-<nome>.md`)
+## Arquivo de módulo (`cursos/<slug>/registro/modulos/<código>-<nome>.md`)
 
 Seções, nesta ordem:
 
 1. Cabeçalho: status do documento (REGISTRO), status do módulo, data de início, tentativas de gate, link da conversa, mudanças de método que entraram com o módulo em andamento (com data).
-2. Gate: tabela com critério, mínimo, resultado e data. Cada nova tentativa ganha uma linha, com data. Logo abaixo, a recorreção às cegas: data, avaliação sorteada, nota original, nota da recorreção. Nunca criar arquivo novo para refazer módulo.
-3. Leitura: o que foi lido e o que falta.
-4. Sessões: uma subseção por sessão, com data, o que foi visto, o pré-teste, as correções dadas, a pasta da avaliação, a taxa de erro confiante e a carga.
-5. Práticas: resultado de cada prática; no dojo selvagem, a IA usada, os defeitos relevantes de temas já ensinados, os encontrados, os falsos positivos graves e a porcentagem.
-6. Onde acertou.
-7. Onde errou / precisa reforçar (só lacunas; marca "confiante" quando for o caso).
-8. A ensinar (erros de pré-teste, sem nota; marca "confiante" quando for o caso).
-9. Recuperações pendentes (checkboxes), incluindo os acertos frágeis.
-10. Revisões espaçadas: D+1, D+7, D+30, com data e resultado.
+2. **Roteiro:** a lista de passos do módulo com o estado de cada um (✅ com data, ▶️, ⬜) e a linha "Parou em: <passo e ponto exato>". No modo iniciante, logo abaixo, a tabela de papéis do módulo.
+3. Gate: tabela com critério, mínimo, resultado e data. Cada nova tentativa ganha uma linha, com data. Logo abaixo, a recorreção às cegas: data, avaliação sorteada, nota original, nota da recorreção. Nunca criar arquivo novo para refazer módulo.
+4. Leitura: o que foi lido e o que falta.
+5. Sessões: uma subseção por sessão, com data, o que foi visto, o pré-teste, as correções dadas, a pasta da avaliação, a taxa de erro confiante e a carga.
+6. Práticas: resultado de cada prática; no dojo selvagem, a IA usada, os defeitos relevantes de temas já ensinados, os encontrados, os falsos positivos graves e a porcentagem.
+7. Onde acertou.
+8. Onde errou / precisa reforçar (só lacunas; marca "confiante" quando for o caso).
+9. A ensinar (erros de pré-teste, sem nota; marca "confiante" quando for o caso).
+10. Recuperações pendentes (checkboxes), incluindo os acertos frágeis.
+11. Revisões espaçadas: D+1, D+7, D+30, com data e resultado.
 
-## Painel (`registro/progresso.md`)
+## Painel (`cursos/<slug>/registro/progresso.md`)
 
-Seções: onde estamos (com a linha "Nível: <trilha> N · <trilha> N"); tabela de módulos (status, prova, práticas, datas das tentativas, link); visão geral (forte em; lacunas abertas com origem, última checagem e marca "confiante"; temas a ensinar, com origem e módulo onde serão ensinados; lacunas fechadas); agenda de revisão; só os 3 últimos REGISTROs.
+Seções: onde estamos (com a linha "Nível: <trilha> N · <trilha> N" e o mapa do módulo atual); tabela de módulos (status, prova, práticas, datas das tentativas, link); visão geral (forte em; lacunas abertas com origem, última checagem e marca "confiante"; temas a ensinar, com origem e módulo onde serão ensinados; lacunas fechadas); agenda de revisão; só os 3 últimos REGISTROs.
 
-## Nível (`registro/nivel.md`)
+## Nível (`cursos/<slug>/registro/nivel.md`)
 
 Seções: para cada trilha, nível atual (desde quando e qual evidência justificou), checklist do próximo nível (critério, status ✅/❌/⏳, evidência e data), previsão, "em observação" quando houver; pontos fortes que não sobem nível; histórico de subidas e exames.
 
@@ -56,7 +59,7 @@ Por quê: <critérios cumpridos, com a evidência>
 Próximo: <o que falta para o nível seguinte>
 ```
 
-## Avaliação pré-registrada (repositório: `avaliacoes/<módulo>/<aaaa-mm-dd>-<tipo>/`)
+## Avaliação pré-registrada (repositório: `avaliacoes/<slug>/<módulo>/<aaaa-mm-dd>-<tipo>/`)
 
 Tipos: `verificacao`, `d1`, `d7`, `d30`, `prova`, `dojo`, `selvagem`, `explicacao`, `diagnostico`, `exame`, mais os que o cartucho criar. Módulo em minúsculas. No dojo, cada defeito plantado é um item (D1, D2…); no dojo selvagem, o gabarito é a lista de defeitos relevantes do Mestre.
 
@@ -106,10 +109,10 @@ SHA-256 do gabarito: <hash>
 Nota: <n>/<m> · Erro confiante: <n>/<m>
 ```
 
-## Linha do changelog do curso (`historico/mudancas.md`)
+## Linha do changelog do curso (`cursos/<slug>/historico/mudancas.md`)
 
 ```text
-| <dd/mm/aaaa> | <artefato e versão: motor vX, instruções vY, grade vZ> | <a mudança em uma linha> | <commit: hash, ou a linha "Versao: ..." do commit que fecha a versão> |
+| <dd/mm/aaaa> | <artefato e versão: motor vX, roteador vY, regras vZ, grade vW> | <a mudança em uma linha> | <commit: hash, ou a linha "Versao: ..." do commit que fecha a versão> |
 ```
 
 ## Mensagem do commit de foto
@@ -122,11 +125,44 @@ Por quê: <motivo, quem pediu, número da sugestão>
 Documentos tocados: <lista>
 Validação: <quando aplicável: instruções coladas conferidas seção a seção>
 
-Versao: <instrucoes-vX ou grade-vY; só no commit que fecha uma versão>
+Versao: <artefato-vX, com o slug do curso quando for de um curso; só no commit que fecha uma versão>
 ```
 
-## Item de sugestão (`registro/sugestoes.md`)
+## Item de sugestão (`cursos/<slug>/registro/sugestoes.md`)
 
 ```text
-| <nº> | <data> | <ideia> | <aberta | aplicada | recusada | adiada> | <motivo ou versão em que entrou> |
+| <nº> | <data> | <ideia> | <aberta | aplicada | recusada | adiada> | <motivo ou versão em que entrou; "escola" ou "template" quando não for só do curso> |
 ```
+
+## Mapa do módulo (no chat, no início de cada /aula e no /status)
+
+```text
+🗺️ <curso> · <código — nome do módulo> · aula <n>
+✅ 1. <passo> (<dd/mm>)
+✅ 2. <passo> (<dd/mm>)
+▶️ 3. <passo> — paramos em: <ponto exato>
+⬜ 4. <passo>
+⬜ 5. Prova
+```
+
+## Tabela de papéis (modo iniciante)
+
+```text
+| O Mestre faz (andaime) | Você faz (objetivo) |
+|---|---|
+| <ex.: prepara o ambiente, passo a passo> | <ex.: roda cada passo e mostra a saída> |
+| <ex.: escreve o script comentado> | <ex.: muda o script para o seu caso e explica o que mudou> |
+O que eu vou cobrar: <o objetivo do módulo, em uma frase>
+```
+
+## Índice de cursos (`escola/cursos.md`)
+
+```text
+| Slug | Curso | Status | Perfil | Módulo atual | Desde |
+|---|---|---|---|---|---|
+| <slug> | <nome> | <em andamento | pausado | concluído> | <iniciante | intermediário | avançado> | <código> | <dd/mm/aaaa> |
+```
+
+## Perfil do discípulo (`escola/discipulo.md`)
+
+Seções: quem é (formação, como pensa, idioma); ambiente (máquina, contas, ferramentas, o que dá para rodar de graça); tempo (horas por semana, dispositivos de estudo); fontes (plataformas que assina, preferências); restrições (dados e máquinas do trabalho, custos, ferramentas vetadas); perfil por área (área: iniciante, intermediário ou avançado, com a evidência). Nada de dado pessoal sensível nem segredo ([seguranca.md](seguranca.md)).

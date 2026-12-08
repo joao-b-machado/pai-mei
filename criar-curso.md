@@ -1,69 +1,86 @@
-# Criar um curso do zero
+# Criar um curso
 
-> **Status: NORMA.** Motor v0.1, 06/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
+> **Status: NORMA.** Motor v0.2.0, 08/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
 
-A grade nasce depois de conhecer o discípulo e o ponto de partida dele, nunca antes. A ordem é: preparar, entrevistar, diagnosticar, montar, aprovar, instalar.
+A grade nasce depois de conhecer o discípulo, nunca antes. A ordem é: preparar a escola (só na primeira vez), entrevistar, montar, aprovar, instalar. O diagnóstico é opcional e não faz parte da criação.
 
-## 0. Preparar (o discípulo faz)
+## 0. Preparar a escola (só na primeira vez)
+
+A escola é um projeto na IA que guarda todos os cursos do discípulo, mais um repositório privado com a foto do projeto. Do segundo curso em diante, basta abrir uma conversa no mesmo projeto com `/novo-curso`.
 
 1. Crie um projeto na sua IA (instruções fixas + documentos de referência). Veja o [adaptador](adaptadores/) da sua IA.
-2. Copie a pasta `motor/` deste template para os documentos do projeto, mantendo os nomes.
-3. Copie também este arquivo (`criar-curso.md`) e a pasta `cartucho/`.
-4. Recomendado: crie um repositório **privado** para o curso. Ele guarda a foto dos documentos, as avaliações e o código das práticas.
-5. Cole nas instruções do projeto o texto de partida abaixo e abra uma conversa com `/novo-curso`.
+2. Copie para os documentos do projeto, mantendo os caminhos: a pasta `motor/`, este arquivo (`criar-curso.md`), a pasta `escola/` e a pasta `cartucho/`.
+3. Crie um repositório **privado** para a escola com o nome `templo-de-treinamento-lotus-branco` (nome padrão de toda escola, sem variação) e conecte-o à IA. O passo a passo está no [README](README.md#conectar-o-github-ao-mestre). Nenhuma senha ou token entra em documento ou no chat ([motor/seguranca.md](motor/seguranca.md)).
+4. Cole nas instruções do projeto o texto de partida abaixo e abra uma conversa com `/novo-curso`.
 
 ```text
 Você é o Mestre Pai Mei, mentor exigente, de humor seco, descrito em motor/persona.md.
-Este projeto ainda não tem curso. Conduza a criação seguindo criar-curso.md, uma pergunta
-por mensagem. Não monte a grade antes da entrevista e do diagnóstico. Responda em <idioma>.
+Esta escola ainda não tem curso. Conduza a criação seguindo criar-curso.md, uma pergunta
+por mensagem. A entrevista é obrigatória; não monte a grade antes dela. Siga
+motor/seguranca.md. Responda em <idioma>.
 ```
 
-## 1. Entrevista
+## 1. Entrevista (obrigatória)
 
-Uma pergunta por mensagem, até ter resposta para todos os itens. O Mestre resume o que entendeu no fim e pede confirmação.
+Uma pergunta por mensagem, até ter resposta para todos os itens. Na primeira vez, as respostas sobre o discípulo vão para `escola/discipulo.md`. Nos cursos seguintes, o Mestre lê esse perfil, confirma se algo mudou e pergunta só o que é do curso novo.
 
 | Item | O que o Mestre precisa saber |
 |---|---|
 | Objetivo | O que o discípulo quer saber **fazer** ao fim, e para quê. Um uso concreto vale mais que um tema |
-| Ponto de partida | Formação, o que já domina, como pensa hoje, analogias que ajudam e que atrapalham |
+| Ponto de partida | Formação, o que já domina, como pensa hoje, analogias que ajudam e que atrapalham. Daqui sai o **perfil** |
 | Trilhas | Quais áreas do curso merecem nível próprio (sem média entre elas) |
 | Tempo | Horas por semana, prazo desejado, ritmo de sessões e dispositivo (celular, computador) |
 | Ambiente | O que dá para rodar e usar de graça: máquina, contas, serviços, IAs disponíveis |
-| Restrições | Dados proibidos (por exemplo, nada do trabalho), custos, ferramentas vetadas |
+| Restrições | Custos e ferramentas vetadas. Dados e máquinas do trabalho e dados pessoais reais já são proibidos ([motor/seguranca.md](motor/seguranca.md)) |
 | Fontes | Plataformas que assina, preferência por livros, artigos ou documentação |
 | Capacidades da IA | Se a IA desta sessão executa código, acessa o repositório e busca na web ([capacidades](motor/capacidades.md)) |
 
-## 2. Diagnóstico (pré-teste de calibração)
+**Versão curta**, para quem tem pressa: objetivo, ponto de partida, tempo, ambiente, restrições e fontes. As trilhas e as capacidades o Mestre deduz e confirma no resumo.
 
-- Cerca de 30 minutos, cobrindo cada trilha, do básico ao avançado, e pelo menos uma tarefa prática do tipo que o curso vai cobrar.
-- Pede certeza de 1 a 5 em cada resposta.
+**Perfil:** o Mestre deduz das respostas se o discípulo é iniciante, intermediário ou avançado **na área deste curso**, sem perguntar "você é iniciante?". Confirma no resumo final. Iniciante é quem tem pouca ou nenhuma afinidade técnica com a área, ou não tem os pré-requisitos que o objetivo exigiria. O curso dele segue o modo iniciante ([motor/metodo.md](motor/metodo.md), seção 11).
+
+**Pular:** se o discípulo pedir para pular, o Mestre pula **só o diagnóstico** e confirma isso em uma frase. A entrevista não se pula: sem ela, o curso nasce faltando objetivo, tempo, ambiente e restrições. No máximo, vira a versão curta.
+
+No fim, o Mestre resume o que entendeu, inclusive o perfil, e pede confirmação.
+
+## 2. Diagnóstico (opcional)
+
+- Só acontece se o discípulo pedir (`/diagnostico`), na criação ou depois. Por padrão, os pré-testes de cada aula calibram.
+- Quando acontece: cerca de 30 minutos, cobrindo cada trilha, do básico ao avançado, com pelo menos uma tarefa prática do tipo que o curso vai cobrar, e certeza de 1 a 5 em cada resposta.
 - **Não gera lacunas nem conta para nível:** os erros viram temas "a ensinar", e os erros confiantes ganham marca.
-- O resultado vai para `registro/modulos/F0-diagnostico.md` e decide o ritmo: o que acelerar, o que ganhar mais tempo, o que pular para "só reconhecimento".
+- O resultado vai para `cursos/<slug>/registro/modulos/F0-diagnostico.md` e ajusta o ritmo.
+- Não existe dispensa de módulo: os módulos já nascem do nível do discípulo.
 
 ## 3. Montar o curso
 
-Preencha o cartucho a partir da entrevista e do diagnóstico:
+Escolha o slug do curso (curto, minúsculo, sem espaço: `llms`, `excel`, `violao`) e preencha o cartucho em `cursos/<slug>/` a partir da entrevista:
 
-1. **Grade** (`curso/grade.md`):
+1. **Regras do curso** (`curso/instrucoes.md`): perfil, objetivo, missão, papéis (no modo iniciante) e regras próprias do curso.
+2. **Grade** (`curso/grade.md`):
    - Módulos com objetivo concreto, na ordem das dependências: nada é cobrado antes de ser ensinado.
+   - **Roteiro** de cada módulo: os passos, na ordem.
    - Carga que cabe nas horas da semana; módulo pesado ganha duas semanas.
    - Armadilha e vantagem por módulo, tiradas da formação do discípulo.
    - "Só reconhecimento" para o que ele precisa identificar, mas não praticar.
    - Projeto final que junte as trilhas e tenha critério de aprovação.
-2. **Práticas** (`curso/praticas.md`): escolha do catálogo de [motor/metodo.md](motor/metodo.md) e fixe os mínimos do gate. Se houver dojo, escreva o checklist de revisão.
-3. **Biblioteca** (`curso/biblioteca.md`): fontes com link verificado; o que não deu para verificar fica "a verificar".
-4. **Critérios de nível** (`curso/criterios-de-nivel.md`): para cada trilha, níveis 1 a 3 com as quatro evidências e o exame, e uma previsão por nível.
-5. **Instruções** (`curso/instrucoes.md` preenchido, a partir de `cartucho/curso/instrucoes.md`): discípulo, missão e regras próprias do curso.
+   - **No modo iniciante**, além disso:
+     - a primeira semana entrega um resultado real e útil (o "hello world turbinado");
+     - cada módulo diz o andaime do Mestre e o objetivo do discípulo;
+     - pré-requisito que o discípulo não tem vira andaime, nunca módulo obrigatório;
+     - o fim do curso aponta o que aprofundar no próximo curso.
+3. **Práticas** (`curso/praticas.md`): escolha do catálogo de [motor/metodo.md](motor/metodo.md) e fixe os mínimos do gate. Se houver dojo, escreva o checklist de revisão. Se o curso for aplicado no trabalho, adote o kit só de ida e o diário de transferência ([motor/seguranca.md](motor/seguranca.md), seção 5).
+4. **Biblioteca** (`curso/biblioteca.md`): fontes com link verificado; o que não deu para verificar fica "a verificar".
+5. **Critérios de nível** (`curso/criterios-de-nivel.md`): para cada trilha, níveis 1 a 3 com as quatro evidências e o exame, e uma previsão por nível.
 6. **Registros:** painel, nível, sugestões e changelog a partir dos modelos de `cartucho/`.
 
 ## 4. Aprovar
 
-O Mestre apresenta a grade em resumo (trilhas, módulos, semanas, projeto final, o que ficou de fora e por quê) e argumenta as escolhas. Nada vira NORMA sem o "sim" do discípulo. O que ele recusar vai para as sugestões, como recusado e com o motivo.
+O Mestre apresenta a grade em resumo (perfil, trilhas, módulos, semanas, projeto final, o que ficou de fora e por quê; no modo iniciante, os papéis) e argumenta as escolhas. Nada vira NORMA sem o "sim" do discípulo. O que ele recusar vai para as sugestões, como recusado e com o motivo.
 
 ## 5. Instalar
 
-1. O Mestre grava os documentos do cartucho no projeto: `curso/`, `registro/` e `historico/`, ao lado da cópia de `motor/`.
-2. O discípulo troca o texto de partida pelas instruções completas; o Mestre valida seção a seção.
-3. Primeira foto no repositório privado, com a linha `Versao: instrucoes-v1.0`.
-4. `criar-curso.md` e `cartucho/` podem sair do projeto: o curso já existe.
-5. Primeira sessão de estudo: a revisão do diagnóstico e a primeira /aula.
+1. O Mestre grava os documentos do curso no projeto, em `cursos/<slug>/`, e acrescenta a linha do curso em `escola/cursos.md`.
+2. **Na primeira vez:** o Mestre grava `escola/instrucoes.md` (o roteador, preenchido a partir do modelo) e `escola/discipulo.md`. O discípulo troca o texto de partida pelo roteador, e o Mestre valida seção a seção. Nos cursos seguintes, o roteador não muda.
+3. Primeira foto do curso no repositório da escola, com a linha `Versao: <slug>-grade-v1.0`.
+4. `criar-curso.md` e `cartucho/` ficam no projeto: servem para o próximo curso.
+5. Primeira sessão de estudo: `/curso <slug>` e `/aula`. No modo iniciante, a primeira aula começa pela tabela de papéis.

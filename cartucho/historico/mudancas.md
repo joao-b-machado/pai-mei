@@ -5,4 +5,4 @@
 
 | Data | Versão | Mudança | Commit |
 |---|---|---|---|
-| {{data}} | motor v{{versão}} · instruções v1.0 · grade v1.0 | Curso criado pelo template | {{commit}} |
+| {{data}} | motor v{{versão}} · regras v1.0 · grade v1.0 | Curso criado na escola pelo /novo-curso | {{commit}} |

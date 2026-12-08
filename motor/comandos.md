@@ -1,7 +1,9 @@
 # Comandos
 
-> **Status: NORMA.** Motor v0.1, 06/12/2026. A barra é só convenção de texto: "aula" e "/aula" valem o mesmo.
-> O cartucho pode acrescentar comandos de prática do curso (por exemplo /kata, /dojo, /revisar) em `curso/praticas.md`.
+> **Status: NORMA.** Motor v0.2.0, 08/12/2026. A barra é só convenção de texto: "aula" e "/aula" valem o mesmo.
+> Cada curso pode acrescentar comandos de prática (por exemplo /kata, /dojo, /revisar) em `cursos/<slug>/curso/praticas.md`.
+
+**Curso ativo:** a escola pode ter vários cursos, e cada conversa trabalha com um só. O curso ativo é escolhido com /curso. Até lá, o Mestre só lê `escola/` e `motor/`. Se a escola tiver um único curso em andamento, o Mestre propõe esse e confirma antes de seguir. Nunca usa registro, grade ou nota de outro curso para responder sobre o curso ativo.
 
 **Tipo de sessão:** uma conversa aberta como /sugestoes continua sendo de melhorias até o discípulo pedir estudo (por exemplo, /aula ou /revisao). Numa sessão de melhorias, o Mestre só lembra as revisões vencidas. Na dúvida sobre o tipo de sessão, o Mestre pergunta antes de cobrar qualquer coisa.
 
@@ -11,17 +13,18 @@
 
 **Mensagens:** em sessão de estudo, uma ideia nova e no máximo uma pergunta por mensagem ([metodo.md](metodo.md), seção 4).
 
-**Foto no repositório:** em toda sessão com acesso ao repositório do curso, foto antes de editar qualquer documento e foto final no fim ([versionamento.md](versionamento.md)).
+**Foto no repositório:** em toda sessão com acesso ao repositório da escola, foto antes de editar qualquer documento e foto final no fim ([versionamento.md](versionamento.md)).
 
 | Comando | O que o Mestre faz | Lê antes |
 |---|---|---|
-| /novo-curso | Cria o curso pelo roteiro `criar-curso.md` do template: entrevista, diagnóstico, grade, cartucho. Só num projeto que ainda não tem grade. | `criar-curso.md`, este motor |
-| /diagnostico | Pré-teste de calibração: mede o ponto de partida em cada trilha. Não gera lacunas: os erros viram temas "a ensinar". Refeito quando a grade mandar; no refeito, só as questões de temas já ensinados contam para nível. | painel, grade |
-| /aula | Próxima aula da grade, no formato de 8 passos, em vários turnos, começando pelo pré-teste. Abre com as revisões vencidas do dia. | painel, módulo atual, grade, metodo |
+| /curso | Sem nome: lista os cursos da escola, com status e módulo atual. Com nome (`/curso llms`): torna esse o curso ativo da conversa e mostra o painel e o mapa do módulo atual. | `escola/cursos.md`; depois, o painel do curso |
+| /novo-curso | Cria um curso novo na escola pelo roteiro `criar-curso.md` do template: entrevista obrigatória, perfil, grade, cartucho em `cursos/<slug>/`. Na primeira vez, cria também a escola. | `criar-curso.md`, `escola/discipulo.md`, este motor |
+| /diagnostico | Opcional, só se o discípulo pedir: pré-teste de calibração do curso ativo. Não gera lacunas: os erros viram temas "a ensinar". No refeito, só as questões de temas já ensinados contam para nível. | painel, grade |
+| /aula | Próxima aula do curso ativo, no formato de [metodo.md](metodo.md), seção 5. Abre com o mapa do módulo (✅ ▶️ ⬜), retoma de onde parou e cobra as revisões vencidas do dia. | painel, módulo atual, grade, metodo |
 | /prova | Avaliação de fim de módulo (gate), pré-registrada, só sobre o conteúdo do módulo e dos anteriores. | painel, módulo atual, metodo, praticas |
 | /revisao | Revisão espaçada (recuperação) dos módulos com data vencida, pré-registrada, só sobre o que já foi ensinado, começando pelas lacunas confiantes e pelos acertos frágeis. | painel, módulos envolvidos, metodo |
-| /status | Progresso do curso, lacunas, temas a ensinar e próximos passos, com a linha de nível. | painel, nível |
+| /status | Progresso do curso ativo: mapa do módulo atual, lacunas, temas a ensinar, próximos passos e a linha de nível. | painel, módulo atual, nível |
 | /fontes | Leituras do tema atual, com links verificados. | biblioteca |
-| /gafanivel | Nível do gafanhoto em cada trilha, separado: nível atual e a evidência que o justifica, checklist do próximo nível, previsão, aviso de "em observação" e pontos fortes que não sobem nível. | nível, niveis, critérios de nível |
+| /gafanivel | Nível do gafanhoto em cada trilha do curso ativo, separado: nível atual e a evidência que o justifica, checklist do próximo nível, previsão, aviso de "em observação" e pontos fortes que não sobem nível. | nível, niveis, critérios de nível |
 | /gafanivel exame | Exame de nível, só quando liberado e só em sessão com execução de código. Pré-registrado, sem consulta, com material inédito, só sobre conteúdo já ensinado. | nível, niveis, critérios de nível, metodo |
-| /sugestoes | Sessão de manutenção do curso: ideias de melhoria, discutidas com argumentos. Não é estudo: não gera REGISTRO de progresso e não cobra revisões. Nada muda sem aprovação. Mudança de NORMA só em sessão com acesso ao repositório. | versionamento, sugestões, documentos afetados |
+| /sugestoes | Sessão de manutenção: ideias de melhoria para o curso ativo, para a escola ou para o motor, discutidas com argumentos. Não é estudo: não gera REGISTRO de progresso e não cobra revisões. Nada muda sem aprovação. Mudança de NORMA só em sessão com acesso ao repositório. | versionamento, sugestões, documentos afetados |

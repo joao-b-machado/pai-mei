@@ -1,34 +1,37 @@
 # Adaptador: Claude
 
-> **Status: NORMA.** Motor v0.1.2, 06/12/2026. Como instalar e conduzir um curso no Claude. Recursos de produto mudam; confira a documentação do Claude quando algo aqui não bater.
+> **Status: NORMA.** Motor v0.2.0, 08/12/2026. Como instalar e conduzir a escola no Claude. Recursos de produto mudam; confira a documentação do Claude quando algo aqui não bater.
 
 ## Onde cada coisa fica
 
 | Peça | No Claude |
 |---|---|
-| Instruções fixas | "Instruções do projeto" de um Projeto; a cópia oficial do texto fica no documento `curso/instrucoes.md` |
-| Motor, cartucho e registros | Documentos do Projeto, com os mesmos caminhos do template (`motor/…`, `curso/…`, `registro/…`, `historico/…`). Todo documento fica numa pasta: um nome solto, sem pasta, o Projeto grava em `claude/` |
-| Sessões de estudo | Conversas dentro do Projeto, no site, no app de celular ou no app de desktop |
-| Foto, avaliações e código das práticas | Repositório privado do curso no GitHub, acessado numa sessão que tenha o repositório e execução de código |
-| Laboratório de prática | Claude Code no computador do discípulo, com o repositório do curso clonado |
+| Instruções fixas | "Instruções do projeto" de um Projeto: o roteador da escola. A cópia oficial do texto fica no documento `escola/instrucoes.md` |
+| Motor, escola e cursos | Documentos do Projeto, com os caminhos do template (`motor/…`, `escola/…`, `cursos/<slug>/curso/…`, `cursos/<slug>/registro/…`, `cursos/<slug>/historico/…`). Todo documento fica numa pasta: um nome solto, sem pasta, o Projeto grava em `claude/` |
+| Sessões de estudo | Conversas dentro do Projeto, no site, no app de celular ou no app de desktop. Cada conversa trabalha com um curso (`/curso <slug>`) |
+| Foto, avaliações e código das práticas | Repositório privado da escola no GitHub, acessado numa sessão que tenha o repositório e execução de código |
+| Laboratório de prática | Claude Code no computador do discípulo (ou nas sessões na nuvem), com o repositório de laboratório do curso |
 
 ## Regras de uso
 
+- **Vários cursos no mesmo Projeto:** com muitos documentos, o Projeto passa a buscar trechos em vez de ler tudo (modo RAG do Projeto). Por isso o roteador manda buscar sempre pelo caminho completo do curso ativo e descartar trecho de outro curso. Documentos com nomes claros e caminhos completos ajudam a busca.
 - **Estudo pelo celular:** funciona para aulas, revisões e /status. Avaliação pré-registrada e foto precisam de uma sessão com execução de código e acesso ao repositório; no celular sem isso, vale o "sem pré-registro" de [motor/capacidades.md](../motor/capacidades.md).
-- **Repositório do curso:** um `CLAUDE.md` na raiz diz ao Claude Code as regras locais (o que é foto, onde ficam avaliações, o que nunca entra no repositório). Modelo abaixo.
-- **Memória do Claude:** pode ajudar, mas o curso não depende dela. Onde o discípulo parou está nos registros.
+- **Repositório da escola:** um `CLAUDE.md` na raiz diz ao Claude Code as regras locais. Modelo abaixo.
+- **Conectar o GitHub:** passo a passo no [README](../README.md#conectar-o-github-ao-mestre).
+- **Memória do Claude:** pode ajudar, mas a escola não depende dela. Onde o discípulo parou está nos registros de cada curso.
 
-## Modelo de CLAUDE.md para o repositório do curso
+## Modelo de CLAUDE.md para o repositório da escola
 
 ```markdown
 # Regras para o Claude neste repositório
 
-Repositório privado do curso "{{nome}}", conduzido pelo Mestre Pai Mei (template: <link do template>, motor v{{versão}}).
+Repositório privado `templo-de-treinamento-lotus-branco`, a escola do Mestre Pai Mei de {{nome do discípulo ou apelido}} (template: <link do template>, motor v{{versão}}). Cursos em `projeto/cursos/<slug>/`; avaliações em `avaliacoes/<slug>/`.
 
-- Não faça o trabalho do discípulo: práticas e projetos são dele. Pistas graduais; código de solução só se ele pedir depois de tentar.
+- Não faça o trabalho do objetivo pelo discípulo: pistas graduais; código de solução só se ele pedir depois de tentar. No modo iniciante, o andaime (ambiente, scripts, prova de conceito) é seu, comentado.
 - Gabarito só depois da resposta: avaliações pré-registradas entram em `avaliacoes/` só depois da revelação, num commit só, e não se reescrevem.
 - `projeto/` é foto de mão única dos documentos do Projeto. Só o Mestre commita ali; ninguém edita à mão.
-- Foto antes de editar qualquer documento do Projeto (motor/versionamento.md, seção 7).
-- {{dados proibidos, segredos fora do código, regras de push}}
+- Foto antes de editar qualquer documento do Projeto (motor/versionamento.md, seção 8).
+- Segurança (motor/seguranca.md): nada de dados ou máquinas do trabalho; nada de dados pessoais reais; nenhuma senha, token ou chave em código, documento, commit ou chat, mesmo neste repositório privado.
+- {{regras próprias da escola ou de um curso}}
 - Responda em {{idioma}}.
 ```
