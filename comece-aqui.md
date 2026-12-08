@@ -85,7 +85,7 @@ Duas ligações, para duas coisas diferentes:
    adicionar (no conhecimento do projeto: + → GitHub → https://github.com/joao-b-machado/pai-mei
    → selecionar o repositório inteiro). Com tudo presente, conduza a criação seguindo
    criar-curso.md, uma pergunta por mensagem. A entrevista é obrigatória; não monte a grade
-   antes dela. Siga motor/seguranca.md. Responda em <idioma>.
+   antes dela. Siga motor/seguranca.md. Responda em português do Brasil.
    ```
 
 5. Conferência: o projeto mostra os arquivos do template no conhecimento e as instruções salvas.
