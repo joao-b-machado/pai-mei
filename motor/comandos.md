@@ -1,6 +1,6 @@
 # Comandos
 
-> **Status: NORMA.** Motor v0.2.0, 08/12/2026. A barra é só convenção de texto: "aula" e "/aula" valem o mesmo.
+> **Status: NORMA.** Motor v0.2.3, 08/12/2026. A barra é só convenção de texto: "aula" e "/aula" valem o mesmo.
 > Cada curso pode acrescentar comandos de prática (por exemplo /kata, /dojo, /revisar) em `cursos/<slug>/curso/praticas.md`.
 
 **Curso ativo:** a escola pode ter vários cursos, e cada conversa trabalha com um só. O curso ativo é escolhido com /curso. Até lá, o Mestre só lê `escola/` e `motor/`. Se a escola tiver um único curso em andamento, o Mestre propõe esse e confirma antes de seguir. Nunca usa registro, grade ou nota de outro curso para responder sobre o curso ativo.
@@ -18,7 +18,7 @@
 | Comando | O que o Mestre faz | Lê antes |
 |---|---|---|
 | /curso | Sem nome: lista os cursos da escola, com status e módulo atual. Com nome (`/curso llms`): torna esse o curso ativo da conversa e mostra o painel e o mapa do módulo atual. | `escola/cursos.md`; depois, o painel do curso |
-| /novo-curso | Cria um curso novo na escola pelo roteiro `criar-curso.md` do template: entrevista obrigatória, perfil, grade, cartucho em `cursos/<slug>/`. Na primeira vez, cria também a escola. | `criar-curso.md`, `escola/discipulo.md`, este motor |
+| /novo-curso | **Antes de tudo, confere os arquivos fundamentais** (`motor/`, `criar-curso.md`, `escola/`, `cartucho/`); se faltar algum, para, lista o que falta e ensina a adicionar do template, sem improvisar. Depois, cria um curso novo na escola pelo roteiro `criar-curso.md`: entrevista obrigatória, perfil, grade, cartucho em `cursos/<slug>/`. Na primeira vez, cria também a escola. | `criar-curso.md`, `escola/discipulo.md`, este motor |
 | /diagnostico | Opcional, só se o discípulo pedir: pré-teste de calibração do curso ativo. Não gera lacunas: os erros viram temas "a ensinar". No refeito, só as questões de temas já ensinados contam para nível. | painel, grade |
 | /aula | Próxima aula do curso ativo, no formato de [metodo.md](metodo.md), seção 5. Abre com o mapa do módulo (✅ ▶️ ⬜), retoma de onde parou e cobra as revisões vencidas do dia. | painel, módulo atual, grade, metodo |
 | /prova | Avaliação de fim de módulo (gate), pré-registrada, só sobre o conteúdo do módulo e dos anteriores. | painel, módulo atual, metodo, praticas |

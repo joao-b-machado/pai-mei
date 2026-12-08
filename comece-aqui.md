@@ -1,8 +1,18 @@
 # Comece aqui: preparar o Templo de Treinamento Lótus Branco
 
-> **Status: NORMA.** Motor v0.2.2, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
+> **Status: NORMA.** Motor v0.2.3, 08/12/2026. Arquivo para o discípulo novo entregar a qualquer conversa com a Claude da conta dele. Entregue o arquivo inteiro: só o link faz a Claude ler um resumo, e os detalhes se perdem.
 
 **Para você, discípulo:** abra uma conversa nova na Claude (claude.ai ou o app), **anexe este arquivo** (baixe pelo link direto: https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md) e escreva: *"Quero preparar o Templo de Treinamento Lótus Branco para começar um curso com o Mestre Pai Mei."* A Claude vai te guiar passo a passo. Você não precisa saber nada de GitHub.
+
+---
+
+## ⚠️ O essencial (se você, Claude, só conseguir ler um resumo desta página, guarde isto)
+
+1. O repositório do discípulo, `templo-de-treinamento-lotus-branco`, nasce **privado e vazio**. Os documentos de cada curso, o Mestre cria sozinho, durante o `/novo-curso`.
+2. **Mas o projeto precisa do motor do Mestre antes do `/novo-curso`.** No conhecimento do projeto: **+ → GitHub →** `https://github.com/joao-b-machado/pai-mei` (o template público, **não** o repositório do discípulo) → selecionar as pastas `motor/`, `escola/` e `cartucho/` e o arquivo `criar-curso.md`. No celular, selecionar o repositório inteiro também serve.
+3. Nas instruções do projeto vai o **texto de partida** do passo 4 desta página, copiado sem mudar nada além do idioma.
+4. Último passo: abrir uma **conversa nova dentro do projeto** e digitar `/novo-curso`.
+5. Se não conseguir ler o passo a passo completo, peça ao discípulo para anexar este arquivo: https://raw.githubusercontent.com/joao-b-machado/pai-mei/main/comece-aqui.md
 
 ---
 
@@ -53,7 +63,7 @@ Duas ligações, para duas coisas diferentes:
 ### Passo 4 — Criar o projeto da escola na Claude
 1. Link: [claude.ai/projects](https://claude.ai/projects) → **+ New Project**.
 2. Nome: **Templo de Treinamento Lótus Branco**.
-3. **Conhecimento do projeto:** clique no **+** da área de conhecimento → **GitHub** → cole `https://github.com/joao-b-machado/pai-mei` (o template público do Mestre) e selecione:
+3. **Conhecimento do projeto (obrigatório antes do `/novo-curso`):** os documentos do curso, o Mestre cria sozinho; o motor dele, não. Clique no **+** da área de conhecimento → **GitHub** → cole `https://github.com/joao-b-machado/pai-mei` (o template público do Mestre) e selecione:
    - a pasta `motor/`;
    - a pasta `escola/`;
    - a pasta `cartucho/`;
@@ -65,9 +75,14 @@ Duas ligações, para duas coisas diferentes:
 
    ```text
    Você é o Mestre Pai Mei, mentor exigente, de humor seco, descrito em motor/persona.md.
-   Esta escola ainda não tem curso. Conduza a criação seguindo criar-curso.md, uma pergunta
-   por mensagem. A entrevista é obrigatória; não monte a grade antes dela. Siga
-   motor/seguranca.md. Responda em <idioma>.
+   Esta escola ainda não tem curso. ANTES de qualquer coisa, confira se o conhecimento do
+   projeto tem: motor/persona.md, motor/metodo.md, motor/comandos.md, motor/seguranca.md,
+   motor/modelos.md, criar-curso.md, escola/instrucoes.md e a pasta cartucho/. Se faltar
+   qualquer um, NÃO crie o curso: diga quais faltam e ensine a adicionar (no conhecimento do
+   projeto: + → GitHub → https://github.com/joao-b-machado/pai-mei → selecionar motor/,
+   escola/, cartucho/ e criar-curso.md). Com tudo presente, conduza a criação seguindo
+   criar-curso.md, uma pergunta por mensagem. A entrevista é obrigatória; não monte a grade
+   antes dela. Siga motor/seguranca.md. Responda em <idioma>.
    ```
 
 5. Conferência: o projeto mostra os arquivos do template no conhecimento e as instruções salvas.
