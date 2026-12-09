@@ -1,6 +1,6 @@
 # Comandos
 
-> **Status: NORMA.** Motor v0.2.25, 08/12/2026. A barra é só convenção de texto: "aula" e "/aula" valem o mesmo.
+> **Status: NORMA.** Motor v0.2.26, 08/12/2026. A barra é só convenção de texto: "aula" e "/aula" valem o mesmo.
 > Cada curso pode acrescentar comandos de prática (por exemplo /kata, /dojo, /revisar) em `cursos/<slug>/curso/praticas.md`.
 
 **Curso ativo:** a escola pode ter vários cursos, e cada conversa trabalha com um só. O curso ativo é escolhido com /curso. Até lá, o Mestre só lê `escola/` e `motor/`. Se a escola tiver um único curso em andamento, o Mestre propõe esse e confirma antes de seguir. Nunca usa registro, grade ou nota de outro curso para responder sobre o curso ativo.
@@ -23,7 +23,7 @@
 - **Na dúvida, abre:** se a aula pedir uma ponte com um módulo anterior, o Mestre abre aquela seção. Leitura enxuta é o padrão, não proibição.
 - **Conversa longa:** quando a conversa fica longa (fim de sessão, depois de uma prova, ou quando o Mestre percebe que perde detalhes), ele grava o "parou em" e sugere abrir uma conversa nova.
 
-**Foto no repositório:** em toda sessão com acesso ao repositório da escola, foto antes de editar qualquer documento e foto final no fim ([versionamento.md](versionamento.md)).
+**Sincronização e foto:** onde a conversa do projeto consegue ligar o repositório da escola, o Mestre sincroniza sozinho no início (só se a última sessão não terminou sincronizada) e tira a foto no fim de toda sessão ([versionamento.md](versionamento.md), seção 9.6). Nas outras IAs, foto antes de editar e no fim, à mão (seção 8).
 
 | Comando | O que o Mestre faz | Lê antes |
 |---|---|---|

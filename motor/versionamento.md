@@ -1,6 +1,6 @@
 # Versionamento e mudanças
 
-> **Status: NORMA.** Motor v0.2.24, 08/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
+> **Status: NORMA.** Motor v0.2.26, 08/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
 
 ## 1. Status dos documentos
 
@@ -108,8 +108,8 @@ No repositório da escola: `projeto/` (foto, com os mesmos caminhos), `projeto/i
 ## 8. Foto no repositório da escola
 
 - **Onde:** no repositório privado da escola, pasta `projeto/`, com os mesmos caminhos dos documentos do projeto, mais o texto colado nas instruções fixas (`projeto/instrucoes-coladas.md`). Ninguém edita `projeto/` à mão; só o Mestre commita lá.
-- **Foto antes de editar** (toda sessão com acesso ao repositório):
-  1. Ler todos os documentos do projeto e as instruções coladas.
+- **Foto antes de editar** (toda sessão com acesso ao repositório), pela sincronização da seção 9.6, que só abre o que mudou desde a base:
+  1. Ler os documentos do projeto e as instruções coladas que mudaram desde a última sincronização.
   2. Comparar com `projeto/` no repositório remoto.
   3. Se houver diferença: commitar a captura e fazer o push **antes** de qualquer edição, e confirmar que o commit remoto é o mesmo do local. Se a diferença não foi feita pelo Mestre, avisar e perguntar antes de seguir.
   4. Só então editar.
@@ -140,7 +140,8 @@ Rápida e leve, antes do curso ativo, em toda sessão: confere a presença dos a
    - **Vazias ou outro texto:** para. Nenhuma aula, prova ou revisão até colarem o roteador; o Mestre entrega o arquivo pronto para colar. Se o conhecimento mostra uma escola que já tem cursos e o projeto não tem o roteador, o aviso inclui: "este projeto pode ser um segundo projeto sobre a mesma escola" (seção 2).
    - **Versão diferente:** avisa e indica o `/verificar`.
    - **Texto de partida numa escola que já tem curso:** para e entrega o roteador.
-3. **Versão nova:** no máximo uma vez por semana (a data da última consulta fica no painel, na linha "Motor conferido em"), se conseguir ler o `CHANGELOG.md` do template, compara com a versão da escola. Havendo versão nova, só **avisa numa linha**, com a compatibilidade, e pergunta se o discípulo quer atualizar agora, no fim do módulo ou depois. Não insiste: o aviso volta no máximo uma vez por semana. Sem acesso à web, pula este item em silêncio.
+3. **Sincronia:** se a sessão tem o repositório da escola ligado (ou consegue ligá-lo), segue a seção 9.6. Sem o repositório, segue só com o projeto e deixa a foto pendente.
+4. **Versão nova:** no máximo uma vez por semana (a data da última consulta fica no painel, na linha "Motor conferido em"), se conseguir ler o `CHANGELOG.md` do template, compara com a versão da escola. Havendo versão nova, só **avisa numa linha**, com a compatibilidade, e pergunta se o discípulo quer atualizar agora, no fim do módulo ou depois. Não insiste: o aviso volta no máximo uma vez por semana. Sem acesso à web, pula este item em silêncio.
 
 Tudo certo, a conferência não gera mensagem: a sessão segue.
 
@@ -162,3 +163,30 @@ Tudo certo, a conferência não gera mensagem: a sessão segue.
 ### 9.5 Sem acesso de escrita
 Plano Free ou sessão sem repositório: a conferência e o aviso funcionam; atualizar e voltar viram passo a passo guiado, com o Mestre dizendo cada arquivo a trocar e conferindo no fim ([capacidades.md](capacidades.md)). Sem ponto de restauração confirmado, o Mestre não atualiza.
 
+### 9.6 Sincronização automática (projeto ↔ repositório)
+Vale onde a conversa do projeto consegue ligar o repositório da escola (na Claude, conversas do projeto no app, na web ou numa sessão do Claude Code ligada ao projeto). Nas outras IAs, a foto continua manual (seção 8).
+
+**Base:** o arquivo `historico/sincronia.md`, só no repositório, guarda a data e o commit da última sincronização, o estado (`sincronizada`, `pendente-projeto` ou `pendente-repositorio`) e o SHA-256 de cada documento e das instruções coladas naquele momento. Ninguém edita à mão.
+
+**No início da sessão (conferência 9.2):**
+1. **Economia:** se a base diz `sincronizada`, nenhum documento do projeto mudou depois da data da base e o `git log` não mostra commit em `projeto/` depois do commit da base, não há o que fazer: a sessão segue sem ler nada.
+2. **Senão, só o que mudou:** o Mestre abre os documentos alterados desde a base (pelas datas do projeto e pelo `git log`) e compara três hashes: projeto, repositório e base.
+
+| Situação | O que o Mestre faz |
+|---|---|
+| Projeto = repositório | Nada |
+| Só o projeto mudou (aula no app) | Foto: grava em `projeto/` e faz o commit |
+| Só o repositório mudou (aula na CLI) | Leva o documento para o projeto |
+| Documento novo de um lado só | Leva para o outro lado |
+| Documento apagado de um lado, igual à base do outro | Pergunta antes de apagar do outro lado |
+| Os dois mudaram o mesmo documento | **Para.** Mostra a diferença em resumo, e o discípulo escolhe. Nunca mescla sozinho |
+
+3. Sincronizou algo: avisa numa linha só ("trouxe 2 documentos da aula na CLI de 10/12"). Atualiza a base.
+
+**No fim da sessão:** depois de gravar os registros no projeto, foto, commit, push confirmado e base com estado `sincronizada`. Assim, a próxima sessão normalmente pula a verificação.
+
+**Na CLI do discípulo** (Claude Code no computador, com a escola clonada), enquanto ela não enxergar o projeto:
+- no início, compara o repositório com a base e faz uma pergunta só: "Você estudou no app depois de <data da base>?". Se sim, pede para abrir uma conversa no projeto primeiro, que sincroniza sozinha;
+- no fim, commit, push e base com estado `pendente-projeto`. A próxima conversa no projeto traz a aula automaticamente.
+
+**Proteções:** `avaliacoes/` e `historico/` nunca entram na sincronização (vivem só no repositório); sem base, o Mestre não sobrescreve nada: faz uma foto e cria a base; repositório inacessível não trava a aula; segredos nunca entram ([seguranca.md](seguranca.md)).
