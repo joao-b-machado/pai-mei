@@ -18,6 +18,8 @@
 ## {{Trilha}} — {{nome}} (semanas {{x a y}})
 
 ### {{Código}}. {{Nome do módulo}} (semana {{n}})
+*{{epígrafe do Mestre: uma linha, criada por ele, presa ao tema do módulo}}*
+
 **Domine:** {{o que o discípulo precisa saber fazer}}
 **Requer:** {{ferramenta, plano e aparelho (ex.: Claude Code, plano Pro ou superior; prática no computador, aula no celular); "nada além do chat, cabe no celular" quando for o caso}}
 **Andaime do Mestre (modo iniciante):** {{o que o Mestre prepara e explica: ambiente, scripts, prova de conceito; omitir fora do modo iniciante}}

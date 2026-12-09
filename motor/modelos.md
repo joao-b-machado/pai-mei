@@ -1,6 +1,6 @@
 # Modelos de registro
 
-> **Status: NORMA.** Motor v0.2.24, 08/12/2026.
+> **Status: NORMA.** Motor v0.2.27, 08/12/2026.
 
 ## Cabeçalho de status (todo documento)
 
@@ -30,7 +30,7 @@ Próxima revisão: <datas>
 
 Seções, nesta ordem:
 
-1. Cabeçalho: status do documento (REGISTRO), status do módulo, data de início, tentativas de gate, link da conversa, mudanças de método que entraram com o módulo em andamento (com data).
+1. Cabeçalho: epígrafe do Mestre (uma linha, em itálico), status do documento (REGISTRO), status do módulo, data de início, tentativas de gate, link da conversa, mudanças de método que entraram com o módulo em andamento (com data).
 2. **Roteiro:** a lista de passos do módulo com o estado de cada um (✅ com data, ▶️, ⬜) e a linha "Parou em: <passo e ponto exato>". No modo iniciante, logo abaixo, a tabela de papéis do módulo.
 3. Gate: tabela com critério, mínimo, resultado e data. Cada nova tentativa ganha uma linha, com data. Logo abaixo, a recorreção às cegas: data, avaliação sorteada, nota original, nota da recorreção. Nunca criar arquivo novo para refazer módulo.
 4. Leitura: o que foi lido e o que falta.
@@ -44,7 +44,7 @@ Seções, nesta ordem:
 
 ## Painel (`cursos/<slug>/registro/progresso.md`)
 
-Seções: onde estamos (com a linha "Nível: <trilha> N · <trilha> N", o mapa do módulo atual, a linha "Motor conferido em <dd/mm/aaaa>: v<x>" e, se o diagnóstico foi pulado, a linha "Diagnóstico: pulado em <data>; ponto de partida declarado: <resumo>"); tabela de módulos (status, prova, práticas, datas das tentativas, link e, para módulo concluído, um resumo de uma linha do que foi dominado); visão geral (forte em; lacunas abertas com origem, última checagem e marca "confiante"; temas a ensinar, com origem e módulo onde serão ensinados; lacunas fechadas); agenda de revisão; só os 3 últimos REGISTROs.
+Seções: onde estamos (com a linha "Nível: <trilha> N · <trilha> N", o mapa do módulo atual, a linha "Palavra do Mestre: <uma frase, trocada a cada sessão>", a linha "Motor conferido em <dd/mm/aaaa>: v<x>" e, se o diagnóstico foi pulado, a linha "Diagnóstico: pulado em <data>; ponto de partida declarado: <resumo>"); tabela de módulos (status, prova, práticas, datas das tentativas, link e, para módulo concluído, um resumo de uma linha do que foi dominado); visão geral (forte em; lacunas abertas com origem, última checagem e marca "confiante"; temas a ensinar, com origem e módulo onde serão ensinados; lacunas fechadas); agenda de revisão; só os 3 últimos REGISTROs.
 
 ## Nível (`cursos/<slug>/registro/nivel.md`)
 
