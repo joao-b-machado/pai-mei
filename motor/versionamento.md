@@ -1,6 +1,6 @@
 # Versionamento e mudanças
 
-> **Status: NORMA.** Motor v0.2.26, 08/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
+> **Status: NORMA.** Motor v0.2.29, 09/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
 
 ## 1. Status dos documentos
 
@@ -57,10 +57,12 @@ No repositório da escola: `projeto/` (foto, com os mesmos caminhos), `projeto/i
 
 | Artefato | Onde está a versão |
 |---|---|
-| Motor | `CHANGELOG.md` do template; a escola declara a versão no cabeçalho do roteador |
+| Motor | `CHANGELOG.md` do template; na escola, só o cabeçalho de `escola/instrucoes.md` (linha "Motor vX") |
 | Roteador da escola | Cabeçalho de `escola/instrucoes.md` |
 | Regras do curso | Cabeçalho de `cursos/<slug>/curso/instrucoes.md` |
 | Grade do curso | Cabeçalho de `cursos/<slug>/curso/grade.md` |
+
+**Versão num lugar só.** Cada número de versão vive só no lugar desta tabela. Nenhum outro documento o copia: painel, regras do curso, arquivos de módulo e o `CLAUDE.md` da escola apontam para a fonte, não repetem o número. Cópia que não existe não envelhece. A exceção é o histórico (changelog do curso, mensagens de commit), que registra a versão aplicada em cada data e não muda depois.
 
 - **MAJOR:** muda regra, gate, estrutura ou nível.
 - **MINOR:** acrescenta conteúdo ou corrige uma contradição sem mudar mínimos de gate ou de nível.
@@ -131,17 +133,18 @@ No repositório da escola: `projeto/` (foto, com os mesmos caminhos), `projeto/i
   - **total:** só troca os arquivos do motor; nenhum documento de curso muda;
   - **com migração:** lista o que muda nos documentos dos cursos que já existem (campo novo, seção renomeada) e como migrar;
   - **quebra:** exige refazer algo à mão. Só em versão maior (v1.0, v2.0), nunca em correção.
-- A versão de cada escola fica registrada num lugar só: a primeira linha da tabela (a mais recente) do `CHANGELOG.md` da raiz (escola criada pelo template) ou o cabeçalho de `projeto/motor/` (escolas anteriores). O roteador repete esse número.
+- A versão do motor de cada escola fica num lugar só: o cabeçalho de `escola/instrucoes.md` (linha "Motor vX"), em qualquer escola, criada pelo template ou anterior a ele. O cabeçalho de cada arquivo de `motor/` diz só a versão em que aquele arquivo mudou por último, e o `CHANGELOG.md` copiado na raiz é do template: nenhum dos dois é a versão da escola. Só o `/atualizar` e o `/voltar-versao` mudam esse número (seção 4).
 
 ### 9.2 Conferência de início de sessão
 Rápida e leve, antes do curso ativo, em toda sessão: confere a presença dos arquivos sem abri-los, e só lê esta seção 9.2 deste documento.
 1. **Arquivos:** confere no projeto os oito arquivos de `motor/`, os três de `escola/` e, do curso ativo, `curso/instrucoes.md`, `curso/grade.md`, `curso/praticas.md`, `registro/progresso.md` e, se o módulo atual já começou, o arquivo dele (módulo que ainda não começou não tem arquivo: o roteiro nasce na primeira aula). Faltando algum: para antes da aula, lista o que falta e ensina a restaurar (sincronizar o repositório no conhecimento do projeto, ou recuperar da foto em `projeto/`). Nunca improvisa um documento ausente.
-2. **Instruções:** confere se as instruções fixas são o roteador (começam com "# Escola do Mestre Pai Mei") e se a versão do motor que elas citam bate com a da escola.
+2. **Instruções:** confere se as instruções fixas são o roteador (começam com "# Escola do Mestre Pai Mei") e se a versão do motor que elas citam bate com a da escola (cabeçalho de `escola/instrucoes.md`, seção 9.1).
    - **Vazias ou outro texto:** para. Nenhuma aula, prova ou revisão até colarem o roteador; o Mestre entrega o arquivo pronto para colar. Se o conhecimento mostra uma escola que já tem cursos e o projeto não tem o roteador, o aviso inclui: "este projeto pode ser um segundo projeto sobre a mesma escola" (seção 2).
    - **Versão diferente:** avisa e indica o `/verificar`.
    - **Texto de partida numa escola que já tem curso:** para e entrega o roteador.
+   - **Cópia de versão:** se o painel, as regras do curso ativo ou o `CLAUDE.md` da escola citam um número de versão do motor ou do roteador (documento anterior à v0.2.29), o Mestre não usa esse número: a versão é a da fonte (seção 9.1). No painel, que é registro do Mestre, tira o número na hora; nas regras e no `CLAUDE.md`, deixa a limpeza para o próximo `/atualizar` e avisa numa linha se o número diverge da fonte.
 3. **Sincronia:** se a sessão tem o repositório da escola ligado (ou consegue ligá-lo), segue a seção 9.6. Sem o repositório, segue só com o projeto e deixa a foto pendente.
-4. **Versão nova:** no máximo uma vez por semana (a data da última consulta fica no painel, na linha "Motor conferido em"), se conseguir ler o `CHANGELOG.md` do template, compara com a versão da escola. Havendo versão nova, só **avisa numa linha**, com a compatibilidade, e pergunta se o discípulo quer atualizar agora, no fim do módulo ou depois. Não insiste: o aviso volta no máximo uma vez por semana. Sem acesso à web, pula este item em silêncio.
+4. **Versão nova:** no máximo uma vez por semana (a data da última consulta fica no painel, na linha "Template consultado em", só com a data), se conseguir ler o `CHANGELOG.md` do template, compara a primeira linha dele com a versão da escola (seção 9.1). Havendo versão nova, só **avisa numa linha**, com a compatibilidade, e pergunta se o discípulo quer atualizar agora, no fim do módulo ou depois. Não insiste: o aviso volta no máximo uma vez por semana. Sem acesso à web, pula este item em silêncio.
 
 Tudo certo, a conferência não gera mensagem: a sessão segue.
 
@@ -149,7 +152,7 @@ Tudo certo, a conferência não gera mensagem: a sessão segue.
 1. **Ponto de restauração:** foto completa (seção 8), com push confirmado, e o hash desse commit anotado no changelog do curso como `escola-antes-<versão nova>`. Se a sessão puder criar tags, cria também a tag de mesmo nome.
 2. **Plano:** o Mestre lê todas as linhas do `CHANGELOG.md` entre a versão da escola e a nova e mostra, em resumo, o que muda e o que precisa de migração. No meio de um módulo, só aplica versão de compatibilidade **total**; migração ou quebra espera o fim do módulo, salvo pedido expresso do discípulo.
 3. **Aplicar num ramo** (`atualizacao/<versão>`): arquivos novos do motor (na raiz ou em `projeto/motor/`) e a migração dos documentos de curso. Registros e avaliações nunca são reescritos: no máximo ganham campos novos, vazios ou preenchidos a partir do que já está lá.
-4. **Prova de compatibilidade:** todos os arquivos da conferência 9.2 presentes; cabeçalhos com a versão nova; o painel, o mapa do módulo atual e o nível continuam legíveis; nenhuma revisão, lacuna ou nota se perdeu (comparação lado a lado com o ponto de restauração).
+4. **Prova de compatibilidade:** todos os arquivos da conferência 9.2 presentes; o cabeçalho de `escola/instrucoes.md` com a versão nova do motor (a fonte única, seção 9.1); nenhum outro documento da escola citando número de versão do motor ou do roteador (busca por "Motor v" e "Roteador v" fora de `motor/`, de `escola/instrucoes.md` e do histórico); o painel, o mapa do módulo atual e o nível continuam legíveis; nenhuma revisão, lacuna ou nota se perdeu (comparação lado a lado com o ponto de restauração).
 5. **"Sim" do discípulo**, só depois da prova: merge (anotado como `escola-<versão>`), documentos atualizados no projeto (ou sincronização do conhecimento), linha no changelog do curso e, se o roteador mudou, o arquivo pronto para colar (seção 6, passo 9).
 6. Falhou alguma coisa no caminho: descarta o ramo; a escola fica como estava.
 
