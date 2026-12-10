@@ -224,10 +224,13 @@ class NovoCurso(unittest.TestCase):
         e = self.escola = self.tmp / "templo-de-treinamento-lotus-branco"
         shutil.copytree(FERRAMENTAS, e / "ferramentas", ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copytree(TEMPLATE / ".claude", e / ".claude")
-        for item in ("motor", "cartucho"):
-            shutil.copytree(TEMPLATE / item, e / item)
-        for item in ("CHANGELOG.md", "criar-curso.md"):
-            shutil.copyfile(TEMPLATE / item, e / item)
+        # roda tanto no template quanto numa escola antiga (motor em projeto/motor, sem CHANGELOG na raiz)
+        motor = TEMPLATE / "motor" if (TEMPLATE / "motor").is_dir() else TEMPLATE / "projeto" / "motor"
+        shutil.copytree(motor, e / "motor")
+        shutil.copytree(TEMPLATE / "cartucho", e / "cartucho")
+        shutil.copyfile(TEMPLATE / "criar-curso.md", e / "criar-curso.md")
+        (e / "CHANGELOG.md").write_text("| Versão | Data | Mudança |\n|---|---|---|\n| v0.4.0 | 01/02/2030 | Teste. **Compatibilidade: total** |\n",
+                                        encoding="utf-8")
         subprocess.run(["git", "init", "-q"], cwd=e, check=True)
 
     def tearDown(self) -> None:
