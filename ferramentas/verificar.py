@@ -126,7 +126,7 @@ RE_COPIA_VERSAO = re.compile(r"Motor v\d+\.\d+\.\d+|Roteador v\d+\.\d+|Motor con
 
 
 def checar_versao_copiada(r: Resultado) -> None:
-    """Número de versão do motor ou do roteador fora da fonte (seção 4)."""
+    """Número de versão do motor ou do roteador fora da fonte (versionamento.md, seção 4)."""
     r.feitas.append("versao-copiada")
     for p in arquivos_versionados():
         c = rel(p)
@@ -276,6 +276,69 @@ def checar_segredos(r: Resultado) -> None:
                 r.falha("segredo", rel(p), f"parece conter {nome} (motor/seguranca.md): remova e troque a credencial")
 
 
+# ---------------------------------------------- 7. referências a seções
+
+# Formas aceitas: "<arquivo>.md, seção N.N", "[<arquivo>.md](...), seções N e N", "`<arquivo>.md` (seção N)",
+# "<arquivo> (seções N a N)" e, sem arquivo, a seção do próprio documento.
+RE_SECAO = re.compile(r"seç(?:ão|ões)\s+(\d+(?:\.\d+)*)((?:\s*(?:,|e|a|ou)\s+\d+(?:\.\d+)*)*)")
+RE_NUMERO = re.compile(r"\d+(?:\.\d+)*")
+RE_ARQUIVO_ANTES = re.compile(r"([\w./-]+\.md)[`\])]*,?\s*\(?\s*$")
+RE_NOME_ANTES = re.compile(r"(?<![\w./-])([a-z][\w-]*)\s+\($")  # "metodo (seção 5)"
+RE_TITULO_NUMERADO = re.compile(r"^#{1,6}\s+(\d+(?:\.\d+)*)[.)\s]", re.M)
+SEM_REFERENCIA = ("CHANGELOG.md", "VERSOES.md", "historico/*", "avaliacoes/*", "estado/*",
+                  "projeto/cursos/*/registro/*", "cursos/*/registro/*", "ferramentas/testes/*")
+
+
+def titulos_numerados(p: Path, cache: dict[Path, set[str]]) -> set[str]:
+    if p not in cache:
+        cache[p] = set(RE_TITULO_NUMERADO.findall(ler(p)))
+    return cache[p]
+
+
+def resolver_md(nome: str, origem: Path, por_nome: dict[str, list[Path]]) -> Path | None:
+    for c in (origem.parent / nome, RAIZ / nome, RAIZ / "projeto" / nome):
+        c = c.resolve()
+        if c.is_file() and RAIZ in c.parents:
+            return c
+    achados = por_nome.get(Path(nome).name, [])
+    return achados[0] if len(achados) == 1 else None
+
+
+def checar_referencias(r: Resultado) -> None:
+    """Toda citação de seção aponta para um título que existe (a renumeração não deixa citação órfã)."""
+    r.feitas.append("referencia")
+    arquivos = [p for p in arquivos_versionados() if p.suffix in (".md", ".py", ".txt") and p.is_file()]
+    por_nome: dict[str, list[Path]] = {}
+    for p in arquivos:
+        if p.suffix == ".md":
+            por_nome.setdefault(p.name, []).append(p.resolve())
+    cache: dict[Path, set[str]] = {}
+    for p in arquivos:
+        c = rel(p)
+        if any(fnmatch.fnmatch(c, g) for g in SEM_REFERENCIA):
+            continue
+        for n, linha in enumerate(ler(p).splitlines(), 1):
+            for m in RE_SECAO.finditer(linha):
+                antes = RE_ARQUIVO_ANTES.search(linha[: m.start()])
+                nome = RE_NOME_ANTES.search(linha[: m.start()])
+                if antes:
+                    alvo = resolver_md(antes.group(1), p, por_nome)
+                elif nome and len(por_nome.get(nome.group(1) + ".md", [])) == 1:
+                    alvo = por_nome[nome.group(1) + ".md"][0]
+                else:
+                    alvo = p.resolve()
+                if alvo is None:
+                    continue  # arquivo citado com marcador ou fora do repositório: nada a conferir
+                titulos = titulos_numerados(alvo, cache)
+                if not titulos:
+                    continue  # o alvo não numera seções
+                for num in RE_NUMERO.findall(m.group(0)):
+                    if num not in titulos:
+                        r.falha("referencia", f"{c}:{n}",
+                                f"cita a seção {num} de {rel(alvo)}, que não existe (títulos numerados: "
+                                f"{', '.join(sorted(titulos, key=versao_tupla))})")
+
+
 # ------------------------------------------------------------ 6. avaliações
 
 
@@ -388,6 +451,7 @@ def main() -> int:
     checar_estado(r)
     checar_sincronia(r)
     checar_segredos(r)
+    checar_referencias(r)
     checar_avaliacoes(r)
     checar_template(r, args.base)
 

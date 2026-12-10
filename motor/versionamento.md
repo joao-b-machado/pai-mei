@@ -1,6 +1,6 @@
 # Versionamento e mudanças
 
-> **Status: NORMA.** Motor v0.4.0, 09/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
+> **Status: NORMA.** Motor v0.4.1, 09/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
 
 ## 1. Status dos documentos
 
@@ -110,7 +110,7 @@ No repositório da escola: `estado/<slug>/` (o estado de cada curso em JSON, fon
 ### 8.2 Conferência de início de sessão
 Rápida e leve, antes do curso ativo, em toda sessão: confere a presença dos arquivos sem abri-los, e só lê esta seção 8.2 deste documento. **Com terminal,** `python3 ferramentas/escola.py conferir` faz os itens 1 a 3 numa tela (versão, verificador, espelho, mapa do módulo, revisões vencidas e avaliações abertas); o Mestre só completa o que o script não vê, como as instruções coladas e um rascunho pendente no projeto.
 1. **Arquivos:** confere no projeto os oito arquivos de `motor/`, os três de `escola/` e, do curso ativo, `curso/instrucoes.md`, `curso/grade.md`, `curso/praticas.md`, `registro/progresso.md` e, se o módulo atual já começou, o arquivo dele (módulo que ainda não começou não tem arquivo: o roteiro nasce na primeira aula). Faltando algum: para antes da aula, lista o que falta e ensina a restaurar (espelhar de novo a partir de `projeto/` no repositório, seção 8.6). Nunca improvisa um documento ausente.
-2. **Instruções:** confere se as instruções fixas são o roteador (começam com "# Escola do Mestre Pai Mei") e se a versão do motor que elas citam bate com a da escola (cabeçalho de `escola/instrucoes.md`, seção 8.1).
+2. **Instruções:** confere se as instruções fixas são o roteador (começam com "# Escola do Mestre Pai Mei") e se a versão do motor que elas citam bate com a da escola (seção 8.1: a versão fica no cabeçalho de `escola/instrucoes.md`).
    - **Vazias ou outro texto:** para. Nenhuma aula, prova ou revisão até colarem o roteador; o Mestre entrega o arquivo pronto para colar. Se o conhecimento mostra uma escola que já tem cursos e o projeto não tem o roteador, o aviso inclui: "este projeto pode ser um segundo projeto sobre a mesma escola" (seção 2).
    - **Versão diferente:** avisa e indica o `/verificar`.
    - **Texto de partida numa escola que já tem curso:** para e entrega o roteador.
@@ -165,6 +165,7 @@ Os schemas do estado e da entrada do `registrar` ficam em `ferramentas/schemas/`
 | `gerado` | painel, nível ou módulo diferente do que o estado gera: edição à mão ou `escola.py gerar` esquecido |
 | `sincronia` | base `sincronizada` com hash que não bate, ou documento que a base não conhece |
 | `segredo` | token, chave ou `ANTHROPIC_API_KEY` com valor em qualquer arquivo |
+| `referencia` | citação de seção que não existe mais, como as que sobram quando um documento renumera as seções; vale para documentos, skills e ferramentas (registros, histórico e testes ficam de fora) |
 | `avaliacao` | gabarito sem respostas ou correção, hash que não bate, gabarito ou respostas reescritos |
 | `changelog`, `cabecalho`, `compatibilidade`, `semver` | no template: versão fora de ordem, arquivo do motor mudado sem cabeçalho novo, versão "total" que mexe em modelo de registro, migração que só sobe o último número |
 

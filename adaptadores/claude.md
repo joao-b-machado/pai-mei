@@ -1,6 +1,6 @@
 # Adaptador: Claude
 
-> **Status: NORMA.** Motor v0.4.0, 09/12/2026. Como instalar e conduzir a escola no Claude. Recursos de produto mudam; confira a documentação do Claude quando algo aqui não bater.
+> **Status: NORMA.** Motor v0.4.1, 09/12/2026. Como instalar e conduzir a escola no Claude. Recursos de produto mudam; confira a documentação do Claude quando algo aqui não bater.
 
 ## Onde cada coisa fica
 
@@ -26,7 +26,7 @@ Só o roteador vai nesse campo. As regras de cada curso ficam como documento, em
 
 - **Vários cursos no mesmo Projeto:** com muitos documentos, o Projeto passa a buscar trechos em vez de ler tudo (modo RAG do Projeto). Por isso o roteador manda buscar sempre pelo caminho completo do curso ativo e descartar trecho de outro curso. Documentos com nomes claros e caminhos completos ajudam a busca.
 - **Estudo pelo celular:** funciona para tudo, inclusive avaliação pré-registrada e registros pelo `escola.py`, quando a conversa do projeto tem execução de código e o repositório da escola ligado. Sem isso, o Mestre grava só o rascunho ([motor/versionamento.md](../motor/versionamento.md), seção 8.6). Sem isso, vale o "sem pré-registro" de [motor/capacidades.md](../motor/capacidades.md).
-- **Aula na CLI** (Claude Code no computador, com a escola clonada): o `CLAUDE.md` faz dele o Mestre. Se a CLI não enxergar o projeto (a verificar), ela grava pelo `escola.py`, faz commit e push e deixa o espelho para a próxima conversa do projeto (seção 8.6).
+- **Aula na CLI** (Claude Code no computador, com a escola clonada): o `CLAUDE.md` faz dele o Mestre. Se a CLI não enxergar o projeto (a verificar), ela grava pelo `escola.py`, faz commit e push e deixa o espelho para a próxima conversa do projeto ([motor/versionamento.md](../motor/versionamento.md), seção 8.6).
 - **Repositório da escola:** um `CLAUDE.md` na raiz diz ao Claude Code as regras locais. Modelo abaixo.
 - **Conectar o GitHub:** passo a passo no [README](../README.md#conectar-o-github-ao-mestre).
 - **Memória do Claude:** pode ajudar, mas a escola não depende dela. Onde o discípulo parou está nos registros de cada curso.

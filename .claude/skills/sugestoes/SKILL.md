@@ -11,7 +11,7 @@ As regras ficam em `motor/versionamento.md`, seções 4 e 5: nada muda sem o "si
 
 | Se mudar… | Revisar também |
 |---|---|
-| Qualquer documento da escola | gravação no repositório e espelho no projeto (seções 8 e 9.6) |
+| Qualquer documento da escola | gravação no repositório e espelho no projeto (`motor/versionamento.md`, seções 7 e 8.6) |
 | Motor | CHANGELOG do template; na escola, cópia de `motor/`, cabeçalho do roteador e as sugestões do curso onde a ideia nasceu |
 | Roteador da escola | cópia oficial `escola/instrucoes.md`, validação do texto colado, changelog dos cursos afetados |
 | Perfil do discípulo | `escola/discipulo.md`; o perfil por curso nas regras de cada curso |

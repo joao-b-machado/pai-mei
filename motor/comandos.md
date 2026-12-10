@@ -1,6 +1,6 @@
 # Comandos
 
-> **Status: NORMA.** Motor v0.4.0, 09/12/2026. A barra é só convenção de texto: "aula" e "/aula" valem o mesmo.
+> **Status: NORMA.** Motor v0.4.1, 09/12/2026. A barra é só convenção de texto: "aula" e "/aula" valem o mesmo.
 > Cada curso pode acrescentar comandos de prática (por exemplo /kata, /dojo, /revisar) em `cursos/<slug>/curso/praticas.md`.
 
 **Curso ativo:** a escola pode ter vários cursos, e cada conversa trabalha com um só. O curso ativo é escolhido com /curso. Até lá, o Mestre só lê `escola/` e `motor/`. Se a escola tiver um único curso em andamento, o Mestre propõe esse e confirma antes de seguir. Nunca usa registro, grade ou nota de outro curso para responder sobre o curso ativo.
@@ -25,7 +25,7 @@
 
 **Comandos de manutenção** (/novo-curso, /atualizar, /voltar-versao, /sugestoes que aplica mudança): rodam em sessão com o repositório da escola. O Mestre lê a skill do comando em `.claude/skills/` (nas sessões do Claude Code, ela carrega sozinha); sem o repositório, só discute e registra. As aulas não dependem deles.
 
-**Registros e espelho:** com terminal, o Mestre grava pelo `ferramentas/escola.py` (`registrar`, `revisao`, `avaliacao`), faz commit e push e espelha no projeto ([versionamento.md](versionamento.md), seções 8.6 e 9.7). Painel, nível e módulos são gerados e nunca se editam à mão. Sem terminal, só o rascunho no projeto.
+**Registros e espelho:** com terminal, o Mestre grava pelo `ferramentas/escola.py` (`registrar`, `revisao`, `avaliacao`), faz commit e push e espelha no projeto ([versionamento.md](versionamento.md), seções 8.6 e 8.7). Painel, nível e módulos são gerados e nunca se editam à mão. Sem terminal, só o rascunho no projeto.
 
 | Comando | O que o Mestre faz | Lê antes |
 |---|---|---|
