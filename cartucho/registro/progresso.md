@@ -2,7 +2,7 @@
 
 > **Status: REGISTRO.** Painel resumido, mantido pelo Mestre. Ler no início de toda sessão.
 > O detalhe nasce no arquivo do módulo (registro/modulos/); este painel só resume e aponta.
-> Motor v{{versão}} · Instruções v{{versão}} · Grade v{{versão}}.
+> Versões: o motor e o roteador no cabeçalho de escola/instrucoes.md; as regras e a grade no cabeçalho de cada arquivo do curso. O painel não as repete.
 
 **Última atualização:** {{data}}
 

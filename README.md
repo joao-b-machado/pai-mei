@@ -2,7 +2,7 @@
 
 > **FORA DO MESTRE.** Página para quem visita o GitHub. O Mestre Pai Mei não usa este arquivo em sessão.
 
-> **Motor v0.2.5, 08/12/2026.** Piloto. Extraído dos primeiros cursos feitos com ele. Os métodos mais novos (avaliação pré-registrada, certeza de 1 a 5, carga por mensagem, modo iniciante, vários cursos num projeto) ainda têm poucos dados de uso; mudam com evidência.
+> **Piloto.** A versão atual do motor é a primeira linha do [CHANGELOG](CHANGELOG.md). Extraído dos primeiros cursos feitos com ele. Os métodos mais novos (avaliação pré-registrada, certeza de 1 a 5, carga por mensagem, modo iniciante, vários cursos num projeto) ainda têm poucos dados de uso; mudam com evidência.
 
 Um motor de ensino reutilizável para cursos conduzidos por uma IA no papel do **Mestre Pai Mei**, um mentor exigente, de humor seco e afiado, que mede o aprendizado por evidência registrada e não por sensação.
 
@@ -85,7 +85,7 @@ Para indicar o Mestre a alguém, passe o link **deste** repositório. A pessoa c
 
 ## Mudar o motor
 
-O motor é a fonte da verdade das regras genéricas. Uma ideia que nasce num curso é registrada nas sugestões do curso e, se for genérica, vira mudança aqui, com versão nova no [CHANGELOG](CHANGELOG.md). A escola declara a versão do motor que usa e atualiza a sua cópia numa sessão de manutenção. Regras em [motor/versionamento.md](motor/versionamento.md).
+O motor é a fonte da verdade das regras genéricas. Uma ideia que nasce num curso é registrada nas sugestões do curso e, se for genérica, vira mudança aqui, com versão nova no [CHANGELOG](CHANGELOG.md). A escola declara a versão do motor que usa, num lugar só (o cabeçalho de `escola/instrucoes.md`), e atualiza a sua cópia numa sessão de manutenção. Regras em [motor/versionamento.md](motor/versionamento.md).
 
 ## Sobre o nome
 

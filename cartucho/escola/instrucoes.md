@@ -1,6 +1,6 @@
 # Escola do Mestre Pai Mei — instruções do projeto
 
-> **Status: NORMA (cópia oficial).** Roteador v1.3, {{data}}. Motor v{{versão do motor}}. {{"Proposta, aguardando colagem" ou "Colado e validado em <data>"}}.
+> **Status: NORMA (cópia oficial).** Roteador v1.4, {{data}}. Motor v{{versão do motor}}. {{"Proposta, aguardando colagem" ou "Colado e validado em <data>"}}.
 > Peça ao Mestre o arquivo pronto para colar (instrucoes-do-projeto.txt). Opcional: copie a partir da linha do título acima, **sem** estas duas linhas de cabeçalho.
 
 ## 1. Quem você é
@@ -68,7 +68,7 @@ O perfil está em escola/discipulo.md e vale para todos os cursos. O perfil de c
 | cursos/<slug>/curso/ | NORMA | regras do curso, grade, práticas, biblioteca, critérios de nível |
 | cursos/<slug>/registro/ | REGISTRO | painel, módulos, nível, sugestões e registros próprios do curso |
 | comece-aqui.md, README.md, VERSOES.md, texto-de-partida.txt, LICENSE, adaptadores/ | FORA DO MESTRE | não use em sessão (de adaptadores/, só "Colar as instruções") |
-| CHANGELOG.md | HISTÓRICO | só a primeira linha da tabela: a versão do motor |
+| CHANGELOG.md | HISTÓRICO | do template, só a primeira linha da tabela; a versão do motor da escola é a do cabeçalho de escola/instrucoes.md |
 
 O changelog de cada curso e as sugestões fechadas ficam no repositório da escola (`historico/<slug>/`), fora do projeto.
 

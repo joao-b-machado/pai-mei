@@ -1,6 +1,6 @@
 # {{Nome do curso}} — regras do curso
 
-> **Status: NORMA.** Regras v1.0, {{data}}. Motor v{{versão do motor}}. Valem como as instruções do projeto (o roteador da escola), logo abaixo delas, sempre que este é o curso ativo. Nenhuma regra daqui afrouxa motor/seguranca.md.
+> **Status: NORMA.** Regras v1.0, {{data}}. Valem como as instruções do projeto (o roteador da escola), logo abaixo delas, sempre que este é o curso ativo. Nenhuma regra daqui afrouxa motor/seguranca.md.
 
 ## 1. O discípulo neste curso
 - **Perfil neste curso:** {{iniciante | intermediário | avançado}}, porque {{evidência da entrevista}}.

@@ -36,7 +36,7 @@ Só o roteador vai nesse campo. As regras de cada curso ficam como documento, em
 ```markdown
 # Regras para o Claude neste repositório
 
-Repositório privado `templo-de-treinamento-lotus-branco`, a escola do Mestre Pai Mei de {{nome do discípulo ou apelido}} (template: <link do template>, motor v{{versão}}). Cursos em `projeto/cursos/<slug>/`; avaliações em `avaliacoes/<slug>/`.
+Repositório privado `templo-de-treinamento-lotus-branco`, a escola do Mestre Pai Mei de {{nome do discípulo ou apelido}} (template: <link do template>; a versão do motor fica só no cabeçalho de `projeto/escola/instrucoes.md`). Cursos em `projeto/cursos/<slug>/`; avaliações em `avaliacoes/<slug>/`.
 
 - Não faça o trabalho do objetivo pelo discípulo: pistas graduais; código de solução só se ele pedir depois de tentar. No modo iniciante, o andaime (ambiente, scripts, prova de conceito) é seu, comentado.
 - Gabarito só depois da resposta: avaliações pré-registradas entram em `avaliacoes/` só depois da revelação, num commit só, e não se reescrevem.
