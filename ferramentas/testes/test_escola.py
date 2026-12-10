@@ -179,6 +179,19 @@ class EscolaSintetica(unittest.TestCase):
         nivel = (self.escola / "projeto/cursos/violao/registro/nivel.md").read_text(encoding="utf-8")
         self.assertIn("## Técnica de mão direita — Nível 1, Gafanhoto (desde 02/01/2030)", nivel)
 
+    def test_citacao_de_secao_inexistente_e_barrada(self) -> None:
+        praticas = self.escola / "projeto" / "cursos" / "violao" / "curso" / "praticas.md"
+        base = praticas.read_text(encoding="utf-8")
+        praticas.write_text(base + "\nO espelho segue o motor (motor/versionamento.md, seção 9.7).\n", encoding="utf-8")
+        subprocess.run(["git", "add", "-A"], cwd=self.escola, check=True)
+        r = rodar(self.escola, "verificar.py")
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("[referencia]", r.stdout)
+        self.assertIn("seção 9.7", r.stdout)
+        praticas.write_text(base + "\nO espelho segue o motor (motor/versionamento.md, seções 8.6 e 8.7).\n", encoding="utf-8")
+        r = rodar(self.escola, "verificar.py")
+        self.assertNotIn("[referencia]", r.stdout)
+
     def test_migracao_reproduz_o_markdown(self) -> None:
         """Markdown no formato antigo (antes da v0.3.0) vira estado e volta idêntico."""
         rodar(self.escola, "escola.py", "registrar", "--entrada", "-", entrada=json.dumps(self.registro()))
