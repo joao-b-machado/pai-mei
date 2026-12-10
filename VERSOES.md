@@ -5,6 +5,7 @@
 
 | Versão | Commit |
 |---|---|
+| v0.2.29 | `4f5e15ac5db9ceb314d6ab0eaafd1e9cf1435c5f` |
 | v0.2.28 | `90b526c47c215395bae2bb0dc3d2a3a8c1e59dc6` |
 | v0.2.27 | `c39463eccc8c0b0844be5732f2bb0db68392abb6` |
 | v0.2.26 | `be9843688385d9e9b535e9ecd3eb593fa1c16636` |
