@@ -6,7 +6,7 @@
 
 Um motor de ensino reutilizável para cursos conduzidos por uma IA no papel do **Mestre Pai Mei**, um mentor exigente, de humor seco e afiado, que mede o aprendizado por evidência registrada e não por sensação.
 
-Cada discípulo monta a sua **escola**, o Templo de Treinamento Lótus Branco: um projeto na IA com todos os cursos dele, e um repositório **privado** chamado `templo-de-treinamento-lotus-branco`, com a foto desse projeto. Este repositório é só o template: público, sem nada de nenhum discípulo.
+Cada discípulo monta a sua **escola**, o Templo de Treinamento Lótus Branco: um repositório **privado** chamado `templo-de-treinamento-lotus-branco`, fonte de todos os cursos dele, e um projeto na IA que espelha os documentos desse repositório. Este repositório é só o template: público, sem nada de nenhum discípulo.
 
 | | O que é | Onde fica |
 |---|---|---|
@@ -33,15 +33,16 @@ motor/                  regras genéricas (NORMA de todo curso)
   metodo.md             perguntas, avaliação, certeza, carga, aula, roteiro do módulo, modo iniciante, práticas, gate, exame
   comandos.md           comandos de sessão (/curso, /novo-curso, /aula…)
   niveis.md             princípios e escada de níveis
-  versionamento.md      estrutura da escola, fonte da verdade, versões, mudanças, foto
+  versionamento.md      estrutura da escola, fonte da verdade, versões, mudanças, espelho, ferramentas
   modelos.md            modelos de registro, mapa do módulo, tabela de papéis
   capacidades.md        o que cada regra exige da IA e o que fazer sem isso
   seguranca.md          dados, segredos e privacidade
 cartucho/               modelos com marcadores {{...}}
   escola/               esqueleto da escola: roteador, perfil do discípulo, índice de cursos
   curso/                regras do curso, grade, práticas, biblioteca, critérios de nível
-  registro/             painel, nível, sugestões abertas, diário de transferência (sob demanda)
+  registro/             sugestões abertas, diário de transferência (sob demanda); painel e nível são gerados
   historico/            changelog do curso (vive no repositório da escola, fora do projeto)
+ferramentas/            escola.py (registros, avaliação, agenda, atualizar), verificar.py, schemas do estado, testes
 texto-de-partida.txt    texto das instruções do projeto antes do primeiro curso, pronto para colar
 comece-aqui.md          guia de instalação para o discípulo novo, entregue a qualquer conversa com a Claude
 criar-curso.md          roteiro do /novo-curso
@@ -62,7 +63,7 @@ CHANGELOG.md            versões do motor
 
 ## Conectar o GitHub ao Mestre
 
-O Mestre usa o repositório privado da escola para a foto do projeto, as avaliações pré-registradas e o código das práticas. O acesso usa sempre os mecanismos oficiais da ferramenta; **nenhuma senha ou token vai para documento, chat ou repositório.**
+O Mestre usa o repositório privado da escola como fonte de tudo: estado dos cursos, documentos, avaliações pré-registradas e código das práticas. O acesso usa sempre os mecanismos oficiais da ferramenta; **nenhuma senha ou token vai para documento, chat ou repositório.**
 
 **No Claude (passo a passo testado em 12/2026; confira a documentação se a tela mudar):**
 
@@ -71,7 +72,7 @@ O Mestre usa o repositório privado da escola para a foto do projeto, as avalia�
    - entre em [claude.ai/code](https://claude.ai/code) com a sua conta do Claude e conecte a conta do GitHub;
    - para o Mestre trabalhar num repositório privado, [instale o aplicativo Claude no GitHub](https://github.com/apps/claude/installations/new) e escolha **Only select repositories**, marcando só a escola e os laboratórios. Guia oficial: [Claude Code na web, início rápido](https://code.claude.com/docs/en/web-quickstart).
 3. **Claude Code no seu computador:** clone o repositório com o seu próprio login do Git (por exemplo, `gh auth login`, do GitHub CLI). O login fica no seu computador.
-4. **Conhecimento do Projeto:** **não** adicione o repositório da escola como fonte do Projeto. Os documentos do Projeto já são a fonte da verdade, e a foto duplicaria tudo. A integração do Projeto com o GitHub ([guia oficial](https://claude.com/docs/connectors/github)) serve para outros repositórios que o curso queira ler.
+4. **Conhecimento do Projeto:** na criação da escola, o repositório entra como contexto do Projeto ([comece-aqui.md](comece-aqui.md), passo 4) para o Mestre achar o motor. Depois, o Mestre mantém os documentos do Projeto como espelho do repositório ([motor/versionamento.md](motor/versionamento.md), seção 9.6). A integração do Projeto com o GitHub ([guia oficial](https://claude.com/docs/connectors/github)) também serve para outros repositórios que o curso queira ler.
 5. **Segurança:**
    - dê ao aplicativo acesso só aos repositórios necessários;
    - revise os acessos em [github.com/settings/installations](https://github.com/settings/installations);

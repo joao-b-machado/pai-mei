@@ -7,6 +7,7 @@ Saída 2 bloqueia a ação e devolve a mensagem ao agente; saída 0 deixa seguir
 - git push: roda o verificador; falhou, o push não sai.
 - ANTHROPIC_API_KEY definida ou claude --bare: bloqueado sempre (regra de custo).
 - Edit/Write em motor/ de uma escola: bloqueado; o motor só muda pelo /atualizar.
+- Edit/Write no painel, no nível ou num módulo: bloqueado; são gerados pelo escola.py.
 """
 
 from __future__ import annotations
@@ -53,6 +54,8 @@ def main() -> int:
         eh_escola = (RAIZ / "projeto").is_dir() or (RAIZ / "historico").is_dir()
         if eh_escola and relativo.startswith(("motor/", "projeto/motor/")):
             return bloquear("O motor da escola não se edita à mão: só pelo /atualizar, copiando do template (versionamento.md, seção 9.3).")
+        if eh_escola and re.match(r"^projeto/cursos/[^/]+/registro/(progresso\.md|nivel\.md|modulos/.+\.md)$", relativo):
+            return bloquear("Painel, nível e módulos são gerados do estado: grave com ferramentas/escola.py registrar (motor/modelos.md).")
     return 0
 
 

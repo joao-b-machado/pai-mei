@@ -23,6 +23,7 @@ import hashlib
 import re
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -149,62 +150,45 @@ def checar_versao_copiada(r: Resultado) -> None:
                 r.falha("versao-copiada", c, f"linha {n}: \"{m.group(0)}\" fora da fonte única (versionamento.md, seção 4)")
 
 
-# ------------------------------------------ 2. registros conformes ao modelo
-
-RE_BLOCO = re.compile(r"<!--\s*verificar:(\w+)\s*\n(.*?)-->", re.S)
+# ------------------------------------------- 2. estado e Markdown gerado (v0.3.0)
 
 
-def blocos_do_modelo() -> dict[str, dict[str, list[str]]]:
-    """Lê os blocos <!-- verificar:... --> de modelos.md: o modelo é a fonte das regras."""
-    texto = ler(dir_motor() / "modelos.md")
-    blocos: dict[str, dict[str, list[str]]] = {}
-    for nome, corpo in RE_BLOCO.findall(texto):
-        regras: dict[str, list[str]] = {}
-        for linha in corpo.strip().splitlines():
-            if ":" not in linha:
-                continue
-            chave, valor = linha.split(":", 1)
-            regras[chave.strip()] = [v.strip() for v in valor.split("|") if v.strip()]
-        blocos[nome] = regras
-    return blocos
-
-
-def conferir_contra(r: Resultado, p: Path, regras: dict[str, list[str]], nome: str) -> None:
-    texto = ler(p)
-    linhas = texto.splitlines()
-    titulos = [l for l in linhas if l.startswith("#")]
-    for sec in regras.get("secoes", []):
-        if not any(t.startswith(sec) for t in titulos):
-            r.falha("registro-modelo", rel(p), f"falta a seção \"{sec}\" do modelo ({nome}, motor/modelos.md)")
-    for item in regras.get("contem", []):
-        if item not in texto:
-            r.falha("registro-modelo", rel(p), f"falta \"{item}\" do modelo ({nome}, motor/modelos.md)")
-    if regras.get("epigrafe", ["nao"])[0] == "sim":
-        cabeca = linhas[:6]
-        if not any(re.match(r"^\s*[_*][^_*].*[_*]\s*$", l) for l in cabeca):
-            r.falha("registro-modelo", rel(p), f"falta a epígrafe em itálico no cabeçalho ({nome}, motor/modelos.md)")
-    maximo = regras.get("max-registros")
-    if maximo:
-        qtd = sum(1 for l in linhas if l.startswith("### REGISTRO"))
-        if qtd > int(maximo[0]):
-            r.falha("registro-modelo", rel(p), f"{qtd} REGISTROs no painel; o máximo é {maximo[0]}")
-
-
-def checar_registros(r: Resultado) -> None:
+def checar_estado(r: Resultado) -> None:
+    """O estado de cada curso valida contra os schemas, e o Markdown gerado bate com ele."""
     if eh_template():
         return
-    r.feitas.append("registro-modelo")
-    blocos = blocos_do_modelo()
-    if not blocos:
-        r.falha("registro-modelo", rel(dir_motor() / "modelos.md"), "sem blocos <!-- verificar: --> no modelo")
-        return
-    for curso in sorted((RAIZ / "projeto" / "cursos").glob("*/")):
-        painel = curso / "registro" / "progresso.md"
-        if painel.exists() and "painel" in blocos:
-            conferir_contra(r, painel, blocos["painel"], "painel")
-        if "modulo" in blocos:
-            for mod in sorted((curso / "registro" / "modulos").glob("*.md")):
-                conferir_contra(r, mod, blocos["modulo"], "arquivo de módulo")
+    r.feitas.append("estado")
+    r.feitas.append("gerado")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import estado as E
+
+    cursos = sorted(p.name for p in (RAIZ / "projeto" / "cursos").glob("*/") if (p / "registro").is_dir())
+    for slug in cursos:
+        if not (E.dir_estado(slug, RAIZ) / "curso.json").exists():
+            r.falha("estado", f"estado/{slug}", "curso sem estado em JSON (motor v0.3.0): rode ferramentas/escola.py migrar")
+            continue
+        try:
+            est = E.carregar(slug, RAIZ)
+        except (ValueError, KeyError, E.ErroEstado) as e:
+            r.falha("estado", f"estado/{slug}", f"estado ilegível: {e}")
+            continue
+        erros = E.validar(slug, est)
+        for e in erros:
+            r.falha("estado", f"estado/{slug}", e)
+        if erros:
+            continue
+        for caminho, conteudo in E.arquivos_gerados(slug, est, RAIZ).items():
+            atual = caminho.read_text(encoding="utf-8") if caminho.exists() else None
+            if atual != conteudo:
+                r.falha("gerado", rel(caminho), "difere do estado: foi editado à mão ou o escola.py gerar não rodou")
+        hoje = date.today().isoformat()
+        for a in est["avaliacoes"]["abertas"]:
+            if a["data"] < hoje:
+                r.aviso("avaliacao", f"estado/{slug}/avaliacoes.json",
+                        f"{a['id']} segue aberta desde {a['data']}: sem revelação, vira \"sem pré-registro\" (metodo.md, seção 2)")
+        for f in est["avaliacoes"]["fechadas"]:
+            if not (RAIZ / f["pasta"] / "gabarito.md").exists():
+                r.falha("avaliacao", f["pasta"], f"avaliação {f['id']} fechada sem os arquivos")
 
 
 # ------------------------------------------------------ 3. estrutura mínima
@@ -343,6 +327,11 @@ def checar_template(r: Resultado, base: str | None) -> None:
     topo, texto_topo = cl[0]
     if "Compatibilidade:" not in texto_topo:
         r.falha("changelog", "CHANGELOG.md", f"{topo} não declara a compatibilidade")
+    if len(cl) > 1 and re.search(r"Compatibilidade: (com migração|quebra)", texto_topo):
+        nova, ant = versao_tupla(topo), versao_tupla(cl[1][0])
+        if nova[:2] == ant[:2]:
+            r.falha("semver", "CHANGELOG.md",
+                    f"{topo} tem migração, mas só sobe o último número: migração ou funcionalidade sobe o do meio (versionamento.md, seção 4)")
     if not base or set(base) <= {"0"}:
         r.aviso("changelog", "-", "sem --base: regras de mudança (cabeçalho e compatibilidade) não conferidas")
         return
@@ -390,7 +379,7 @@ def main() -> int:
     r = Resultado()
     checar_estrutura(r)
     checar_versao_copiada(r)
-    checar_registros(r)
+    checar_estado(r)
     checar_sincronia(r)
     checar_segredos(r)
     checar_avaliacoes(r)

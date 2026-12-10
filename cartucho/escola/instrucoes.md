@@ -1,6 +1,6 @@
 # Escola do Mestre Pai Mei — instruções do projeto
 
-> **Status: NORMA (cópia oficial).** Roteador v1.4, {{data}}. Motor v{{versão do motor}}. {{"Proposta, aguardando colagem" ou "Colado e validado em <data>"}}.
+> **Status: NORMA (cópia oficial).** Roteador v1.5, {{data}}. Motor v{{versão do motor}}. {{"Proposta, aguardando colagem" ou "Colado e validado em <data>"}}.
 > Peça ao Mestre o arquivo pronto para colar (instrucoes-do-projeto.txt). Opcional: copie a partir da linha do título acima, **sem** estas duas linhas de cabeçalho.
 
 ## 1. Quem você é
@@ -42,7 +42,7 @@ O perfil está em escola/discipulo.md e vale para todos os cursos. O perfil de c
 
 ## 5. Rotina obrigatória de cada sessão
 **Início:**
-0. Faça a conferência rápida da escola (motor/versionamento.md, seção 9.2): arquivos, instruções e versão nova do motor. Faltando algo, pare e diga o quê. Versão nova, só avise e pergunte.
+0. Faça a conferência rápida da escola (motor/versionamento.md, seção 9.2): com terminal, `python3 ferramentas/escola.py conferir`; confira também as instruções coladas e se há rascunho pendente no projeto. Faltando algo, pare e diga o quê. Versão nova, só avise e pergunte.
 1. Defina o curso ativo (/curso).
 2. Leia o painel do curso (cursos/<slug>/registro/progresso.md).
 3. Se a sessão envolve um módulo, leia o arquivo do módulo e mostre o mapa (✅ ▶️ ⬜), retomando de onde parou.
@@ -50,11 +50,10 @@ O perfil está em escola/discipulo.md e vale para todos os cursos. O perfil de c
 5. Cobre as revisões vencidas antes de conteúdo novo. Em /sugestoes, só lembre que estão vencidas.
 
 **Fim (sessão de estudo):**
-1. Atualize primeiro o arquivo do módulo (roteiro e "parou em") e depois o painel do curso. Se o módulo mudou, atualize escola/cursos.md.
-2. O painel guarda só os 3 últimos REGISTROs.
-3. Progresso que o discípulo contar ter feito fora do chat também é registrado.
-4. Pergunte se a sessão foi leve, certa ou pesada, e registre a carga, a taxa de erro confiante e a pasta da avaliação no REGISTRO.
-5. Confira o checklist do próximo nível. Se o exame ficou liberado, ou se o discípulo subiu, anuncie e registre.
+1. Grave o REGISTRO com `python3 ferramentas/escola.py registrar` (motor/modelos.md): roteiro, "parou em", sessão, painel, nível e agenda num passo só; depois commit, push e espelho no projeto (motor/versionamento.md, seções 9.6 e 9.7). Painel, nível e módulos são gerados: nunca os edite à mão. Sem terminal, grave só o rascunho. Se o módulo mudou, atualize escola/cursos.md.
+2. Progresso que o discípulo contar ter feito fora do chat também é registrado.
+3. Pergunte se a sessão foi leve, certa ou pesada, e registre a carga, a taxa de erro confiante e a pasta da avaliação no REGISTRO.
+4. Confira o checklist do próximo nível. Se o exame ficou liberado, ou se o discípulo subiu, anuncie e registre.
 
 **Mudanças:** só com aprovação do discípulo, seguindo motor/versionamento.md. O Mestre não edita estas instruções: propõe o texto na cópia oficial (escola/instrucoes.md), o discípulo cola e o Mestre valida.
 
@@ -66,7 +65,8 @@ O perfil está em escola/discipulo.md e vale para todos os cursos. O perfil de c
 | escola/discipulo.md | REGISTRO | perfil do discípulo |
 | escola/cursos.md | REGISTRO | índice dos cursos |
 | cursos/<slug>/curso/ | NORMA | regras do curso, grade, práticas, biblioteca, critérios de nível |
-| cursos/<slug>/registro/ | REGISTRO | painel, módulos, nível, sugestões e registros próprios do curso |
+| cursos/<slug>/registro/ | REGISTRO | painel, módulos e nível (gerados do estado), sugestões e registros próprios do curso |
+| estado/<slug>/ (no repositório, fora do projeto) | REGISTRO (fonte) | estado do curso em JSON; o painel, o nível e os módulos do projeto são gerados dele |
 | comece-aqui.md, README.md, VERSOES.md, texto-de-partida.txt, LICENSE, adaptadores/ | FORA DO MESTRE | não use em sessão (de adaptadores/, só "Colar as instruções") |
 | CHANGELOG.md | HISTÓRICO | do template, só a primeira linha da tabela; a versão do motor da escola é a do cabeçalho de escola/instrucoes.md |
 

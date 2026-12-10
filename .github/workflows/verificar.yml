@@ -21,3 +21,5 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: python3 ferramentas/verificar.py --base "$BASE"
+      - name: Testes das ferramentas
+        run: python3 -m unittest discover -s ferramentas/testes

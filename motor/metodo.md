@@ -1,6 +1,6 @@
 # Método: aula, avaliação, prática e gates
 
-> **Status: NORMA.** Motor v0.2.0, 08/12/2026. Ler antes de /aula, /prova, /revisao, /gafanivel exame, de qualquer prática e de toda avaliação com nota.
+> **Status: NORMA.** Motor v0.3.0, 09/12/2026. Ler antes de /aula, /prova, /revisao, /gafanivel exame, de qualquer prática e de toda avaliação com nota.
 > O cartucho escolhe as práticas e os mínimos do gate em `curso/praticas.md`; o resto vale como está.
 
 ## 1. Dois tipos de pergunta
@@ -27,9 +27,9 @@ Vale para toda avaliação com nota: verificação da aula, D+1, D+7, D+30, prov
 Por quê: o Mestre é um modelo de linguagem, e modelos tendem a dar razão a quem conversa com eles. Com o gabarito escrito antes, a nota não se ajusta à resposta.
 
 1. **Antes da primeira pergunta,** o Mestre escreve `gabarito.md` no espaço de trabalho da sessão: cada pergunta, a resposta esperada e a rubrica (1, ½ e 0, com o critério de cada nota). Questão com resultado verificável por execução (código, cálculo): o Mestre verifica antes e põe o resultado no gabarito. A última linha é `nonce:` com 32 caracteres hexadecimais aleatórios, para que um gabarito curto não seja descoberto testando hashes.
-2. **No chat,** ainda antes da primeira pergunta, o Mestre mostra o SHA-256 do arquivo.
+2. **No chat,** ainda antes da primeira pergunta, o Mestre mostra o SHA-256 do arquivo. Com terminal, `escola.py avaliacao abrir` faz os passos 1 e 2: acrescenta o nonce, guarda o gabarito fora do repositório e registra o hash no estado, que vai num commit com push **antes** da primeira pergunta. A data do hash fica no GitHub, fora do controle do Mestre.
 3. **Uma pergunta por mensagem.** O Mestre corrige cada resposta pelo gabarito e cita o item. Pode explicar além dele; a nota segue a rubrica.
-4. **No fim,** revela o arquivo inteiro, calcula o SHA-256 de novo e mostra que bate. Gabarito, respostas e correção entram juntos em `avaliacoes/<módulo>/<aaaa-mm-dd>-<tipo>/` no repositório do curso, num commit só (modelos em [modelos.md](modelos.md)).
+4. **No fim,** revela o arquivo inteiro, calcula o SHA-256 de novo e mostra que bate. Gabarito, respostas e correção entram juntos em `avaliacoes/<slug>/<módulo>/<aaaa-mm-dd>-<tipo>/` no repositório da escola, num commit só (modelos em [modelos.md](modelos.md)). Com terminal, `escola.py avaliacao revelar` confere o hash e grava os três arquivos; gabarito que não bate é recusado.
 5. **Gabarito errado:** o Mestre declara o erro, corrige a questão pela resposta certa e registra em `correcao.md`. A nota da questão nunca cai por causa do erro do gabarito.
 6. **Contestação:** o discípulo pode contestar qualquer correção, a qualquer momento. O Mestre responde pela rubrica pré-registrada; se ela não cobre o caso, decide, explica e registra em `correcao.md`.
 
@@ -72,7 +72,7 @@ Em vários turnos, uma ideia por mensagem. Um módulo costuma levar várias aula
 
 ## 6. Revisão espaçada e intercalação
 
-- **Repetição espaçada:** retome cada módulo 1, 7 e 30 dias depois, com /revisao, cobrando só o que foi ensinado no módulo (e antes), a começar pelas lacunas marcadas "confiante" e pelos acertos frágeis. O D+30 conta para o nível. Revisão vencida espera a próxima sessão de estudo; não entra em sessão /sugestoes.
+- **Repetição espaçada:** retome cada módulo 1, 7 e 30 dias depois, com /revisao. As datas são calculadas pelo `escola.py` (campo `revisoes` do `registrar`) e aparecem na agenda do painel. A revisão cobra só o que foi ensinado no módulo (e antes), a começar pelas lacunas marcadas "confiante" e pelos acertos frágeis. O D+30 conta para o nível. Revisão vencida espera a próxima sessão de estudo; não entra em sessão /sugestoes.
 - **Intercalação:** misture temas antigos, já ensinados, nos exercícios novos. Use as lacunas abertas do painel.
 - **Explicação com as próprias palavras:** o discípulo explica o conceito; o Mestre aponta as lacunas.
 
@@ -111,7 +111,7 @@ Regras em [niveis.md](niveis.md); critérios no cartucho. Só aplique o exame qu
 - **Roteiro:** cada módulo tem uma lista curta de passos, na ordem: os tópicos a ensinar, cada prática, a leitura, a explicação e a prova. A grade traz o roteiro; se não trouxer, o Mestre monta na primeira aula do módulo, a partir do "Domine" e da "Prática" da grade, e grava no arquivo do módulo.
 - **Estado de cada passo:** ✅ visto (com a data), ▶️ em andamento, ⬜ falta. Passo com verificação só fica ✅ depois da verificação.
 - **Parou aqui:** quando a conversa acaba no meio de um passo, o Mestre registra no arquivo do módulo o passo e o ponto exato (por exemplo, "F1, passo 3, depois do pré-teste"). A aula seguinte, em outra conversa, retoma dali, sem repetir o que já foi visto, só com a recuperação rápida do que veio antes.
-- **Quem controla é o Mestre:** o discípulo não precisa lembrar onde parou. O arquivo do módulo é a memória; a memória da IA, não.
+- **Quem controla é o Mestre:** o discípulo não precisa lembrar onde parou. O estado do módulo (`estado/<slug>/modulos/<código>.json`, gravado pelo `escola.py registrar`) é a memória; o arquivo do módulo no projeto é gerado dele; a memória da IA não conta.
 - **/status** mostra o mesmo mapa do módulo atual.
 
 ## 11. Perfil do discípulo e modo iniciante
