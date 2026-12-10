@@ -7,7 +7,8 @@ painel, agenda de revisão, hash de avaliação, atualização do motor) passa p
     escola.py conferir                      conferência de início de sessão, numa tela
     escola.py registrar --entrada X.json    grava o REGISTRO de uma sessão (schema: registrar)
     escola.py gerar [--curso S] [--checar]  gera o painel, o nível e os módulos a partir do estado
-    escola.py iniciar --curso S ...         cria o estado de um curso novo
+    escola.py novo-curso --plano P.json     instala um curso novo (documentos, índice, histórico, estado)
+    escola.py iniciar --curso S ...         só o estado de um curso novo
     escola.py migrar --curso S              converte os registros em Markdown (motor < v0.3.0) para o estado
     escola.py revisao agendar|vencidas|concluir ...
     escola.py avaliacao abrir|revelar ...
@@ -240,40 +241,40 @@ def cmd_registrar(args, raiz: Path) -> int:
 # --------------------------------------------------------------- iniciar
 
 
-def cmd_iniciar(args, raiz: Path) -> int:
-    slug = args.curso
+def iniciar_curso(raiz: Path, slug: str, titulo: str, trilhas: list[tuple[str, str]], modulos: list[str],
+                  diagnostico: str | None, palavra: str, data_iso: str, modulo_atual: str | None = None) -> list[Path]:
+    """Cria estado/<slug>/ e gera o painel e o nível de um curso novo."""
     if (E.dir_estado(slug, raiz) / "curso.json").exists():
         falhar(f"estado/{slug} já existe: curso novo nunca sobrescreve curso antigo (criar-curso.md)")
-    hoje = E.data_br(args.data or E.hoje_iso())
-    trilhas = []
-    for t in filter(None, (args.trilhas or "").split(";")):
-        nome, _, curto = t.partition("|")
-        trilhas.append({"tipo": "trilha", "nome": nome.strip(), "nome_curto": (curto or nome).strip(), "nivel": 0,
-                        "nome_nivel": "Pequeno gafanhoto", "desde": hoje,
-                        "corpo": ["**Por que está aqui:** nível de partida. Pré-teste e diagnóstico calibram e não contam como evidência de nível. No modo iniciante, o andaime do Mestre também não conta.",
-                                  "", "### Próximo: Nível 1, Gafanhoto", "**Previsão:** a definir na grade.", "",
-                                  "| Critério | Status | Evidência |", "|---|---|---|"]})
+    hoje = E.data_br(data_iso)
+    secoes = []
+    for nome, curto in trilhas:
+        secoes.append({"tipo": "trilha", "nome": nome, "nome_curto": curto or nome, "nivel": 0,
+                       "nome_nivel": "Pequeno gafanhoto", "desde": hoje,
+                       "corpo": ["**Por que está aqui:** nível de partida. Pré-teste e diagnóstico calibram e não contam como evidência de nível. No modo iniciante, o andaime do Mestre também não conta.",
+                                 "", "### Próximo: Nível 1, Gafanhoto", "**Previsão:** a definir na grade.", "",
+                                 "| Critério | Status | Evidência |", "|---|---|---|"]})
     nivel = None
-    if trilhas:
-        nivel = {"schema": "nivel/1", "titulo": f"Nível do gafanhoto — {args.titulo}",
+    if secoes:
+        nivel = {"schema": "nivel/1", "titulo": f"Nível do gafanhoto — {titulo}",
                  "cabecalho": [f"> **Status: REGISTRO.** Atualizado em {hoje}. Regras em motor/niveis.md; critérios em cursos/{slug}/curso/criterios-de-nivel.md.",
                                f"> Gerado de estado/{slug}/nivel.json pelo ferramentas/escola.py: não edite à mão."],
-                 "secoes": trilhas + [
+                 "secoes": secoes + [
                      {"tipo": "texto", "titulo": "Pontos fortes que não sobem nível", "corpo": ["—"]},
                      {"tipo": "texto", "titulo": "Em observação", "corpo": ["Nenhuma trilha."]},
                      {"tipo": "texto", "titulo": "Histórico de níveis e exames",
                       "corpo": ["| Data | Trilha | Evento | Evidência |", "|---|---|---|---|", f"| {hoje} | Todas | Curso criado, nível 0 | — |"]}]}
     onde = [{"rotulo": "Nível", "derivado": "nivel"} if nivel else {"rotulo": "Nível", "valor": "curso sem nível"},
-            {"rotulo": "Módulo atual", "derivado": "modulo"}]
-    if args.diagnostico:
-        onde.append({"rotulo": "Diagnóstico", "valor": args.diagnostico})
+            {"rotulo": "Módulo atual", "derivado": "modulo", "valor": modulo_atual or "—"}]
+    if diagnostico:
+        onde.append({"rotulo": "Diagnóstico", "valor": diagnostico})
     onde += [{"rotulo": "Template consultado em", "valor": hoje},
-             {"rotulo": "Palavra do Mestre", "valor": args.palavra},
+             {"rotulo": "Palavra do Mestre", "valor": palavra},
              {"rotulo": "Mapa do módulo", "derivado": "mapa"},
              {"rotulo": "Próxima ação", "valor": f"/curso {slug} e /aula"}]
     linhas_mod = ["| Módulo | Status | Prova | Práticas | Tentativas (datas) | Detalhe |", "|---|---|---|---|---|---|"]
-    linhas_mod += [f"| {m.strip()} | Não iniciado | — | — | — | — |" for m in filter(None, (args.modulos or "").split(";"))]
-    curso = {"schema": "curso/1", "curso": slug, "titulo": f"Progresso — {args.titulo}",
+    linhas_mod += [f"| {m} | Não iniciado | — | — | — | — |" for m in modulos]
+    curso = {"schema": "curso/1", "curso": slug, "titulo": f"Progresso — {titulo}",
              "cabecalho": ["> **Status: REGISTRO.** Painel resumido, mantido pelo Mestre. Ler no início de toda sessão.",
                            f"> O detalhe nasce no arquivo do módulo (cursos/{slug}/registro/modulos/); este painel só resume e aponta.",
                            "> Versões: o motor e o roteador no cabeçalho de escola/instrucoes.md; as regras e a grade no cabeçalho de cada arquivo do curso. O painel não as repete.",
@@ -282,14 +283,158 @@ def cmd_iniciar(args, raiz: Path) -> int:
              "visao_geral": [{"rotulo": "Forte em", "valor": "—"}, {"rotulo": "Lacunas abertas", "valor": "nenhuma."},
                              {"rotulo": "A ensinar", "valor": "—"}, {"rotulo": "Lacunas fechadas", "valor": "nenhuma."}],
              "registros": []}
-    if not nivel:
-        curso["onde_estamos"][0] = {"rotulo": "Nível", "valor": "curso sem nível"}
     est = {"curso": curso, "nivel": nivel, "revisoes": {"schema": "revisoes/1", "itens": []},
            "avaliacoes": {"schema": "avaliacoes/1", "abertas": [], "fechadas": []}, "modulos": {}}
-    mudados = salvar_e_gerar(slug, est, raiz)
-    print(f"Estado de {slug} criado em estado/{slug}/.")
+    return salvar_e_gerar(slug, est, raiz)
+
+
+def cmd_iniciar(args, raiz: Path) -> int:
+    trilhas = [(n.strip(), c.strip()) for n, _, c in (t.partition("|") for t in filter(None, (args.trilhas or "").split(";")))]
+    modulos = [m.strip() for m in filter(None, (args.modulos or "").split(";"))]
+    mudados = iniciar_curso(raiz, args.curso, args.titulo, trilhas, modulos, args.diagnostico, args.palavra,
+                            args.data or E.hoje_iso(), args.modulo_atual)
+    print(f"Estado de {args.curso} criado em estado/{args.curso}/.")
     for c in mudados:
         print(f"  gerado: {c.relative_to(raiz)}")
+    return 0
+
+
+# ------------------------------------------------------------- novo-curso
+
+DOCS_CURSO = {"instrucoes": "instrucoes.md", "grade": "grade.md", "praticas": "praticas.md",
+              "biblioteca": "biblioteca.md", "criterios_de_nivel": "criterios-de-nivel.md"}
+
+
+def titulos_obrigatorios(modelo: str) -> list[str]:
+    """Títulos ## do modelo do cartucho que todo documento real precisa ter (sem marcador e sem condição)."""
+    return [l for l in modelo.splitlines() if l.startswith("## ") and "{{" not in l and "(" not in l]
+
+
+def conferir_documento(nome: str, texto: str, modelo: str) -> list[str]:
+    erros = []
+    linhas = texto.splitlines()
+    if not linhas or not linhas[0].startswith("# "):
+        erros.append(f"{nome}: a primeira linha precisa ser o título (# ...)")
+    if "{{" in texto:
+        erros.append(f"{nome}: sobrou marcador {{{{...}}}} do modelo")
+    if not re.search(r"^> \*\*Status: (NORMA|REGISTRO)", texto, re.M):
+        erros.append(f"{nome}: falta a linha de status (> **Status: ...**)")
+    for t in titulos_obrigatorios(modelo):
+        if not any(l.startswith(t) for l in linhas):
+            erros.append(f"{nome}: falta a seção \"{t}\" do modelo")
+    return erros
+
+
+def slug_em_uso(raiz: Path, slug: str) -> str | None:
+    if (raiz / "projeto" / "cursos" / slug).exists():
+        return f"projeto/cursos/{slug} já existe"
+    if (E.dir_estado(slug, raiz)).exists():
+        return f"estado/{slug} já existe"
+    indice = raiz / "projeto" / "escola" / "cursos.md"
+    if indice.exists() and re.search(rf"^\| {re.escape(slug)} \|", indice.read_text(encoding="utf-8"), re.M):
+        return f"o slug {slug} já está em escola/cursos.md"
+    ramos = subprocess.run(["git", "branch", "-a", "--list", f"*curso/{slug}"], cwd=raiz, capture_output=True, text=True)
+    if ramos.returncode == 0 and ramos.stdout.strip():
+        return f"existe o ramo curso/{slug}"
+    return None
+
+
+def cmd_novo_curso(args, raiz: Path) -> int:
+    plano = json.loads(Path(args.plano).read_text(encoding="utf-8"))
+    erros = E.validar_schema(plano, E.schema("novo-curso"))
+    if erros:
+        falhar("plano fora do schema novo-curso:\n  " + "\n  ".join(erros))
+    slug, data = plano["curso"], plano.get("data") or E.hoje_iso()
+    hoje = E.data_br(data)
+    motivo = slug_em_uso(raiz, slug)
+    if motivo:
+        falhar(f"{motivo}: curso novo nunca sobrescreve curso antigo; proponha outro slug ou /curso {slug} (criar-curso.md)")
+    cart = raiz / "cartucho"
+    if not cart.is_dir():
+        falhar("cartucho/ não existe nesta escola: é arquivo fundamental do /novo-curso (criar-curso.md)")
+    primeira = not (raiz / "projeto" / "escola" / "cursos.md").exists()
+    if primeira and "escola" not in plano:
+        falhar("primeira vez nesta escola: o plano precisa do bloco \"escola\" (perfil, idioma)")
+    tem_nivel = bool(plano.get("trilhas"))
+    docs = plano["documentos"]
+    erros = []
+    for chave, arq in DOCS_CURSO.items():
+        if chave == "criterios_de_nivel" and not tem_nivel:
+            continue
+        if chave not in docs:
+            erros.append(f"falta o documento {arq}")
+            continue
+        erros += conferir_documento(arq, docs[chave], (cart / "curso" / arq).read_text(encoding="utf-8"))
+    if primeira:
+        erros += conferir_documento("discipulo.md", plano["escola"]["discipulo"],
+                                    (cart / "escola" / "discipulo.md").read_text(encoding="utf-8"))
+    if erros:
+        falhar("documentos fora do modelo do cartucho, nada foi gravado:\n  " + "\n  ".join(erros))
+
+    base = raiz / "projeto"
+    gravados: list[Path] = []
+
+    def gravar(p: Path, texto: str) -> None:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(texto if texto.endswith("\n") else texto + "\n", encoding="utf-8")
+        gravados.append(p)
+
+    for chave, arq in DOCS_CURSO.items():
+        if chave in docs:
+            gravar(base / "cursos" / slug / "curso" / arq, docs[chave])
+    sug = (cart / "registro" / "sugestoes.md").read_text(encoding="utf-8")
+    gravar(base / "cursos" / slug / "registro" / "sugestoes.md",
+           sug.replace("{{nome do curso}}", plano["titulo"]).replace("{{data}}", hoje))
+    versao = versao_escola(raiz) or (versao_template(raiz) if (raiz / "CHANGELOG.md").exists() else "v?")
+    hist = (cart / "historico" / "mudancas.md").read_text(encoding="utf-8")
+    gravar(raiz / "historico" / slug / "mudancas.md",
+           hist.replace("{{data}}", hoje).replace("motor v{{versão}}", f"motor {versao}")
+               .replace("{{commit}}", f"Versao: {slug}-grade-v1.0"))
+    linha = f"| {slug} | {plano['titulo']} | em andamento | {plano['perfil']} | {plano['modulo_atual'].split(' ')[0]} | {hoje} |"
+    if primeira:
+        idx = (cart / "escola" / "cursos.md").read_text(encoding="utf-8")
+        idx = re.sub(r"^\| \{\{slug\}\}.*$", linha, idx, flags=re.M)
+        idx = re.sub(r"\{\{nenhum ainda;[^}]*\}\}", "nenhum ainda.", idx).replace("{{data}}", hoje)
+        gravar(base / "escola" / "cursos.md", idx)
+        esc = plano["escola"]
+        rot = (cart / "escola" / "instrucoes.md").read_text(encoding="utf-8")
+        regras = "\n".join(esc.get("regras_globais", []))
+        rot = (rot.replace("{{data}}", hoje).replace("Motor v{{versão do motor}}", f"Motor {versao}")
+                  .replace('{{"Proposta, aguardando colagem" ou "Colado e validado em <data>"}}', "Proposta, aguardando colagem")
+                  .replace("{{idioma}}", esc["idioma"]))
+        rot = rot.replace("{{regras globais próprias do discípulo, se houver}}\n", regras + ("\n" if regras else ""))
+        if "{{" in rot:
+            falhar("o roteador do cartucho tem marcador que o script não conhece")
+        gravar(base / "escola" / "instrucoes.md", rot)
+        gravar(base / "escola" / "discipulo.md", esc["discipulo"])
+        partes = rot.split("\n")
+        k = 1
+        while k < len(partes) and (partes[k].startswith("> ") or not partes[k].strip()):
+            k += 1
+        colar = "\n".join([partes[0], ""] + partes[k:])  # sem as linhas de cabeçalho (versionamento.md, seção 5)
+        saida = raiz / ".saida" / "instrucoes-do-projeto.txt"
+        saida.parent.mkdir(exist_ok=True)
+        saida.write_text(colar, encoding="utf-8")
+    else:
+        p = base / "escola" / "cursos.md"
+        linhas = p.read_text(encoding="utf-8").split("\n")
+        ult = max(i for i, l in enumerate(linhas) if l.startswith("| "))
+        linhas.insert(ult + 1, linha)
+        gravar(p, "\n".join(linhas))
+    garantir_gitignore(raiz)
+    trilhas = [(t["nome"], t.get("curto", t["nome"])) for t in plano.get("trilhas", [])]
+    gravados += iniciar_curso(raiz, slug, plano["titulo"], trilhas, plano.get("modulos", []), plano.get("diagnostico"),
+                              plano["palavra_do_mestre"], data, plano["modulo_atual"])
+    print(f"Curso {slug} gravado ({'primeira vez: escola criada' if primeira else 'escola existente'}).")
+    for g in gravados:
+        print(f"  {g.relative_to(raiz)}")
+    if primeira:
+        print("Instruções para colar: .saida/instrucoes-do-projeto.txt (entregue no chat; o discípulo cola e o Mestre valida).")
+    ver = raiz / "ferramentas" / "verificar.py"
+    if ver.exists():
+        r = subprocess.run([sys.executable, str(ver)], cwd=raiz, capture_output=True, text=True)
+        print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "")
+        return r.returncode
     return 0
 
 
@@ -418,6 +563,7 @@ DIR_ABERTA = ".avaliacao-aberta"
 
 IGNORADOS = {
     f"{DIR_ABERTA}/": "# Gabarito de avaliação aberta: só no espaço de trabalho até a revelação (motor/metodo.md, seção 2)",
+    ".saida/": "# Arquivos entregues no chat (instrucoes-do-projeto.txt)",
     "__pycache__/": "# Cache do Python das ferramentas",
 }
 
@@ -532,7 +678,7 @@ def cmd_atualizar(args, raiz: Path) -> int:
     for s in migrar:
         print(f"  migra: cursos/{s} para estado/{s}/ (registros em JSON)")
     if not args.aplicar:
-        print("Simulação. Rode com --aplicar num ramo atualizacao/<versão> (motor/versionamento.md, seção 9.3).")
+        print("Simulação. Rode com --aplicar num ramo atualizacao/<versão> (motor/versionamento.md, seção 8.3).")
         return 0
     for o, d in pares:
         d.parent.mkdir(parents=True, exist_ok=True)
@@ -575,8 +721,9 @@ def main() -> int:
     s = sub.add_parser("iniciar"); s.add_argument("--curso", required=True); s.add_argument("--titulo", required=True)
     s.add_argument("--trilhas", help="\"Nome completo|Curto;...\" (sem trilhas: curso sem nível)")
     s.add_argument("--modulos", help="\"M1 Nome;M2 Nome\" para a tabela do painel")
-    s.add_argument("--diagnostico"); s.add_argument("--data")
+    s.add_argument("--diagnostico"); s.add_argument("--data"); s.add_argument("--modulo-atual", dest="modulo_atual")
     s.add_argument("--palavra", default="O primeiro passo no tatame é o mais honesto.")
+    s = sub.add_parser("novo-curso"); s.add_argument("--plano", required=True, help="plano do curso em JSON (schema novo-curso)")
     s = sub.add_parser("migrar"); s.add_argument("--curso", required=True); s.add_argument("--forcar", action="store_true")
     s = sub.add_parser("revisao"); s.add_argument("acao", choices=["agendar", "vencidas", "concluir"])
     s.add_argument("--curso", required=True); s.add_argument("--modulo"); s.add_argument("--o-que", dest="o_que")
@@ -587,7 +734,7 @@ def main() -> int:
     s = sub.add_parser("atualizar"); s.add_argument("--template", required=True); s.add_argument("--aplicar", action="store_true")
     args = ap.parse_args()
     raiz = Path(args.escola).resolve() if args.escola else RAIZ
-    return {"conferir": cmd_conferir, "gerar": cmd_gerar, "registrar": cmd_registrar, "iniciar": cmd_iniciar,
+    return {"conferir": cmd_conferir, "gerar": cmd_gerar, "registrar": cmd_registrar, "iniciar": cmd_iniciar, "novo-curso": cmd_novo_curso,
             "migrar": cmd_migrar, "revisao": cmd_revisao, "avaliacao": cmd_avaliacao,
             "atualizar": cmd_atualizar}[args.cmd](args, raiz)
 

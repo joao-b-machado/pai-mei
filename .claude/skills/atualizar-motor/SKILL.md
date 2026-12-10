@@ -3,7 +3,7 @@ name: atualizar-motor
 description: Atualiza uma escola do Mestre Pai Mei para uma versão nova do motor do template (/atualizar). Use quando o discípulo pedir o /atualizar ou aceitar o aviso de versão nova.
 ---
 
-# /atualizar (motor/versionamento.md, seção 9.3)
+# /atualizar (motor/versionamento.md, seção 8.3)
 
 1. Ponto de restauração: commit e push da escola como está; anote o hash no changelog do curso como `escola-antes-<versão>`.
 2. Clone o template e simule: `python3 <template>/ferramentas/escola.py --escola <escola> atualizar --template <template>`. Leia as linhas do `CHANGELOG.md` do template entre as duas versões e resuma a compatibilidade. No meio de um módulo, migração só com pedido expresso.

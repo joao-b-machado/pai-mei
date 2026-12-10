@@ -30,6 +30,7 @@ class EscolaSintetica(unittest.TestCase):
         self.escola = self.tmp / "templo-de-treinamento-lotus-branco"
         e = self.escola
         shutil.copytree(FERRAMENTAS, e / "ferramentas", ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copytree(TEMPLATE / ".claude", e / ".claude")
         motor = TEMPLATE / "motor" if (TEMPLATE / "motor").is_dir() else TEMPLATE / "projeto" / "motor"
         shutil.copytree(motor, e / "projeto" / "motor")
         (e / "projeto" / "escola").mkdir(parents=True)
@@ -190,6 +191,91 @@ class EscolaSintetica(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         for p, t in originais.items():
             self.assertEqual(p.read_text(encoding="utf-8"), t, p.name)
+
+
+def plano(slug: str = "xadrez", **extra) -> dict:
+    """Plano de curso fictício, com o conteúdo que o Mestre escreveria seguindo o cartucho."""
+    p = {
+        "curso": slug, "titulo": "Xadrez para iniciantes (fictício)", "perfil": "iniciante", "data": "2030-02-01",
+        "trilhas": [{"nome": "Táticas", "curto": "Táticas"}],
+        "modulos": ["M1 Movimentos", "M2 Mates básicos"], "modulo_atual": "M1 — Movimentos",
+        "palavra_do_mestre": "O peão que avança sem olhar vira jantar.",
+        "documentos": {
+            "instrucoes": "# Xadrez — regras do curso\n\n> **Status: NORMA.** Regras v1.0, 01/02/2030.\n\n## 1. O discípulo neste curso\nIniciante.\n\n## 2. Missão\nJogar partidas completas.\n\n## 4. Regras do curso\nNenhuma extra.\n\n## 5. Mapa do curso\n| Documento | Status | Conteúdo |\n|---|---|---|\n\n## 6. Comandos extras\nNenhum.\n",
+            "grade": "# Grade — Xadrez\n\n> **Status: NORMA.** Grade v1.0, 01/02/2030.\n\n## Mapa\nM1, M2.\n\n## O que atravessa a grade\nCalcular antes de mover.\n",
+            "praticas": "# Práticas e gates — Xadrez\n\n> **Status: NORMA.** 01/02/2030.\n\n## Práticas usadas\nKata.\n\n## Gate de módulo\nProva 8/10.\n\n## Comandos extras\nNenhum.\n",
+            "biblioteca": "# Biblioteca — Xadrez\n\n> **Status: NORMA.** 01/02/2030.\n\n## Livros\n—\n\n## Artigos\n—\n\n## Documentação e guias\n—\n",
+            "criterios_de_nivel": "# Critérios de nível — Xadrez\n\n> **Status: NORMA.** 01/02/2030.\n\n## Trilha: Táticas\nNível 1: gate M1.\n",
+        },
+    }
+    p.update(extra)
+    return p
+
+
+DISCIPULO = ("# Perfil do discípulo\n\n> **Status: REGISTRO.** Atualizado em 01/02/2030.\n\n## Quem é\nFictício.\n\n## Ambiente\nNotebook.\n\n"
+             "## Tempo\n3 h por semana.\n\n## Fontes\nLivros.\n\n## Restrições\nNenhuma.\n\n## Perfil por área\n| Área | Perfil | Evidência |\n|---|---|---|\n")
+
+
+class NovoCurso(unittest.TestCase):
+    """Escola recém-criada pelo template, sem nenhum curso."""
+
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp())
+        e = self.escola = self.tmp / "templo-de-treinamento-lotus-branco"
+        shutil.copytree(FERRAMENTAS, e / "ferramentas", ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copytree(TEMPLATE / ".claude", e / ".claude")
+        for item in ("motor", "cartucho"):
+            shutil.copytree(TEMPLATE / item, e / item)
+        for item in ("CHANGELOG.md", "criar-curso.md"):
+            shutil.copyfile(TEMPLATE / item, e / item)
+        subprocess.run(["git", "init", "-q"], cwd=e, check=True)
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.tmp)
+
+    def novo(self, pl: dict) -> subprocess.CompletedProcess:
+        arq = self.tmp / f"{pl['curso']}.json"
+        arq.write_text(json.dumps(pl), encoding="utf-8")
+        return rodar(self.escola, "escola.py", "novo-curso", "--plano", str(arq))
+
+    def test_primeira_vez_cria_escola_curso_e_instrucoes_para_colar(self) -> None:
+        r = self.novo(plano(escola={"discipulo": DISCIPULO, "idioma": "português do Brasil"}))
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        e = self.escola
+        roteador = (e / "projeto/escola/instrucoes.md").read_text(encoding="utf-8")
+        self.assertNotIn("{{", roteador)
+        self.assertIn("Proposta, aguardando colagem", roteador)
+        colar = (e / ".saida/instrucoes-do-projeto.txt").read_text(encoding="utf-8")
+        self.assertTrue(colar.startswith("# Escola do Mestre Pai Mei"))
+        self.assertNotIn("Status: NORMA", colar)
+        self.assertIn("| xadrez | Xadrez para iniciantes (fictício) | em andamento | iniciante | M1 |",
+                      (e / "projeto/escola/cursos.md").read_text(encoding="utf-8"))
+        self.assertIn("Versao: xadrez-grade-v1.0", (e / "historico/xadrez/mudancas.md").read_text(encoding="utf-8"))
+        painel = (e / "projeto/cursos/xadrez/registro/progresso.md").read_text(encoding="utf-8")
+        self.assertIn("- **Módulo atual:** M1 — Movimentos", painel)
+        self.assertEqual(rodar(e, "verificar.py").returncode, 0, rodar(e, "verificar.py").stdout)
+
+    def test_segundo_curso_acrescenta_linha_e_slug_repetido_e_recusado(self) -> None:
+        self.novo(plano(escola={"discipulo": DISCIPULO, "idioma": "português do Brasil"}))
+        r = self.novo(plano("damas", titulo="Damas (fictício)", trilhas=[], documentos={
+            k: v for k, v in plano()["documentos"].items() if k != "criterios_de_nivel"}))
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        indice = (self.escola / "projeto/escola/cursos.md").read_text(encoding="utf-8")
+        self.assertIn("| xadrez |", indice)
+        self.assertIn("| damas |", indice)
+        self.assertIn("curso sem nível", (self.escola / "projeto/cursos/damas/registro/progresso.md").read_text(encoding="utf-8"))
+        r = self.novo(plano())
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("nunca sobrescreve", r.stderr)
+
+    def test_documento_com_marcador_ou_sem_secao_e_recusado(self) -> None:
+        ruim = plano(escola={"discipulo": DISCIPULO, "idioma": "português do Brasil"})
+        ruim["documentos"]["grade"] = "# Grade — Xadrez\n\n> **Status: NORMA.** Grade v1.0.\n\n## Mapa\n{{módulos}}\n"
+        r = self.novo(ruim)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("marcador", r.stderr)
+        self.assertIn("O que atravessa a grade", r.stderr)
+        self.assertFalse((self.escola / "projeto").exists())
 
 
 if __name__ == "__main__":
