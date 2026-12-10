@@ -1,6 +1,6 @@
 # Adaptador: outras IAs
 
-> **Status: NORMA.** Motor v0.2.16, 08/12/2026. Ainda não testado fora do Claude; relatos de uso entram como sugestão no template.
+> **Status: NORMA.** Motor v0.4.0, 09/12/2026. Ainda não testado fora do Claude; relatos de uso entram como sugestão no template.
 
 O motor é markdown puro e não depende de nenhuma ferramenta específica. Qualquer IA serve se tiver, no mínimo:
 
