@@ -1,12 +1,14 @@
 # Modelos de registro
 
-> **Status: NORMA.** Motor v0.2.29, 09/12/2026.
+> **Status: NORMA.** Motor v0.2.30, 09/12/2026.
 
 ## Cabeçalho de status (todo documento)
 
 ```text
 > **Status: NORMA | REGISTRO | HISTÓRICO | PROPOSTA.** <versão em que o documento mudou por último, ou data>. <uma linha sobre o papel do documento>
 ```
+
+**O verificador lê este arquivo.** Os blocos `<!-- verificar:... -->` abaixo dizem, em formato que o código entende, o que cada registro precisa ter ([versionamento.md](versionamento.md), seção 9.7). Mudar um modelo é mudar o texto e o bloco juntos; campo novo num bloco é sempre versão "com migração" (seção 9.1).
 
 **Versão e data nunca se copiam.** O cabeçalho de um documento traz só a versão do próprio documento. Ninguém copia a versão de outro artefato ([versionamento.md](versionamento.md), seção 4). Ao reescrever um documento inteiro, o Mestre não herda versão, data nem status do texto anterior: confere cada um na fonte e põe a data de hoje.
 
@@ -44,9 +46,21 @@ Seções, nesta ordem:
 10. Recuperações pendentes (checkboxes), incluindo os acertos frágeis.
 11. Revisões espaçadas: D+1, D+7, D+30, com data e resultado.
 
+<!-- verificar:modulo
+epigrafe: sim
+contem: Parou em:
+secoes: ## Roteiro | ## Gate | ## Leitura | ## Sessões | ## Práticas | ## Onde acertou | ## Onde errou | ## A ensinar | ## Recuperações pendentes | ## Revisões espaçadas
+-->
+
 ## Painel (`cursos/<slug>/registro/progresso.md`)
 
 Seções: onde estamos (com a linha "Nível: <trilha> N · <trilha> N", o mapa do módulo atual, a linha "Palavra do Mestre: <uma frase, trocada a cada sessão>", a linha "Template consultado em <dd/mm/aaaa>" (só a data; o painel não repete versão de motor, roteador, regras ou grade) e, se o diagnóstico foi pulado, a linha "Diagnóstico: pulado em <data>; ponto de partida declarado: <resumo>"); tabela de módulos (status, prova, práticas, datas das tentativas, link e, para módulo concluído, um resumo de uma linha do que foi dominado); visão geral (forte em; lacunas abertas com origem, última checagem e marca "confiante"; temas a ensinar, com origem e módulo onde serão ensinados; lacunas fechadas); agenda de revisão; só os 3 últimos REGISTROs.
+
+<!-- verificar:painel
+contem: **Nível:** | Palavra do Mestre: | Template consultado em | Mapa do módulo:
+secoes: ## 1. Onde estamos | ## 2. Módulos | ## 3. Visão geral | ## 4. Agenda | ## 5. Últimos REGISTROs
+max-registros: 3
+-->
 
 ## Nível (`cursos/<slug>/registro/nivel.md`)
 

@@ -1,6 +1,6 @@
 # Adaptador: Claude
 
-> **Status: NORMA.** Motor v0.2.1, 08/12/2026. Como instalar e conduzir a escola no Claude. Recursos de produto mudam; confira a documentação do Claude quando algo aqui não bater.
+> **Status: NORMA.** Motor v0.2.30, 09/12/2026. Como instalar e conduzir a escola no Claude. Recursos de produto mudam; confira a documentação do Claude quando algo aqui não bater.
 
 ## Onde cada coisa fica
 
@@ -43,6 +43,7 @@ Repositório privado `templo-de-treinamento-lotus-branco`, a escola do Mestre Pa
 - **Nesta escola, você é o Mestre Pai Mei:** siga `projeto/escola/instrucoes.md` (escolas criadas a partir da v0.2.8: o roteador nas instruções do projeto; aqui, a cópia oficial) e as regras do curso ativo. O repositório clonado vale como o conhecimento do projeto.
 - **Sem acesso ao projeto (CLI):** no início, compare o repositório com `historico/sincronia.md` e pergunte "Você estudou no app depois de <data da base>?"; se sim, peça para abrir uma conversa no projeto antes da aula. No fim, commit, push e base `pendente-projeto` (motor/versionamento.md, seção 9.6).
 - `projeto/` só o Mestre grava; ninguém edita à mão.
+- **Verificador** (motor/versionamento.md, seção 9.7): ao clonar, rode `python3 ferramentas/verificar.py --instalar`. Antes de gravar, o verificador precisa passar; vermelho no CI se corrige antes de qualquer coisa nova.
 - Segurança (motor/seguranca.md): nada de dados ou máquinas do trabalho; nada de dados pessoais reais; nenhuma senha, token ou chave em código, documento, commit ou chat, mesmo neste repositório privado.
 - {{regras próprias da escola ou de um curso}}
 - Responda em {{idioma}}.
