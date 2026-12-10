@@ -65,7 +65,7 @@ O perfil está em escola/discipulo.md e vale para todos os cursos. O perfil de c
 | escola/discipulo.md | REGISTRO | perfil do discípulo |
 | escola/cursos.md | REGISTRO | índice dos cursos |
 | cursos/<slug>/curso/ | NORMA | regras do curso, grade, práticas, biblioteca, critérios de nível |
-| cursos/<slug>/registro/ | REGISTRO (gerado do estado) | painel, módulos, nível, sugestões e registros próprios do curso |
+| cursos/<slug>/registro/ | REGISTRO | painel, módulos e nível (gerados do estado), sugestões e registros próprios do curso |
 | estado/<slug>/ (no repositório, fora do projeto) | REGISTRO (fonte) | estado do curso em JSON; o painel, o nível e os módulos do projeto são gerados dele |
 | comece-aqui.md, README.md, VERSOES.md, texto-de-partida.txt, LICENSE, adaptadores/ | FORA DO MESTRE | não use em sessão (de adaptadores/, só "Colar as instruções") |
 | CHANGELOG.md | HISTÓRICO | do template, só a primeira linha da tabela; a versão do motor da escola é a do cabeçalho de escola/instrucoes.md |

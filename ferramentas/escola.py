@@ -416,13 +416,22 @@ def cmd_revisao(args, raiz: Path) -> int:
 DIR_ABERTA = ".avaliacao-aberta"
 
 
+IGNORADOS = {
+    f"{DIR_ABERTA}/": "# Gabarito de avaliação aberta: só no espaço de trabalho até a revelação (motor/metodo.md, seção 2)",
+    "__pycache__/": "# Cache do Python das ferramentas",
+}
+
+
 def garantir_gitignore(raiz: Path) -> None:
     gi = raiz / ".gitignore"
     atual = gi.read_text(encoding="utf-8") if gi.exists() else ""
-    if f"{DIR_ABERTA}/" not in atual.splitlines():
-        gi.write_text(atual + ("" if atual.endswith("\n") or not atual else "\n")
-                      + f"# Gabarito de avaliação aberta: só no espaço de trabalho até a revelação (motor/metodo.md, seção 2)\n{DIR_ABERTA}/\n",
-                      encoding="utf-8")
+    linhas = atual.splitlines()
+    novo = atual
+    for entrada, comentario in IGNORADOS.items():
+        if entrada not in linhas:
+            novo += ("" if novo.endswith("\n") or not novo else "\n") + f"{comentario}\n{entrada}\n"
+    if novo != atual:
+        gi.write_text(novo, encoding="utf-8")
 
 
 def cmd_avaliacao(args, raiz: Path) -> int:
@@ -532,6 +541,7 @@ def cmd_atualizar(args, raiz: Path) -> int:
             d.chmod(d.stat().st_mode | 0o111)
     for p in obsoletos:
         p.unlink()
+    garantir_gitignore(raiz)
     instr = raiz / "projeto" / "escola" / "instrucoes.md"
     if instr.exists() and atual:
         t = instr.read_text(encoding="utf-8")

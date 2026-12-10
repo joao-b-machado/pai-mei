@@ -169,6 +169,15 @@ class EscolaSintetica(unittest.TestCase):
         mod = (self.escola / "projeto/cursos/violao/registro/modulos/M1-postura.md").read_text(encoding="utf-8")
         self.assertIn("- D+1 (03/01/2030): feita — 3/3", mod)
 
+    def test_registrar_atualiza_nivel(self) -> None:
+        ent = self.registro(nivel=[{"secao": "Técnica", "nivel": 1, "nome_nivel": "Gafanhoto", "desde": "02/01/2030"}])
+        r = rodar(self.escola, "escola.py", "registrar", "--entrada", "-", entrada=json.dumps(ent))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        painel = (self.escola / "projeto/cursos/violao/registro/progresso.md").read_text(encoding="utf-8")
+        self.assertIn("Técnica 1 (Gafanhoto) · Harmonia 0 (Pequeno gafanhoto)", painel)
+        nivel = (self.escola / "projeto/cursos/violao/registro/nivel.md").read_text(encoding="utf-8")
+        self.assertIn("## Técnica de mão direita — Nível 1, Gafanhoto (desde 02/01/2030)", nivel)
+
     def test_migracao_reproduz_o_markdown(self) -> None:
         """Markdown no formato antigo (antes da v0.3.0) vira estado e volta idêntico."""
         rodar(self.escola, "escola.py", "registrar", "--entrada", "-", entrada=json.dumps(self.registro()))
