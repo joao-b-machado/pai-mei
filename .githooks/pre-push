@@ -1,0 +1,4 @@
+#!/bin/sh
+# Roda o verificador antes de cada push (motor/versionamento.md, seção 9.7).
+# Ligado por: python3 ferramentas/verificar.py --instalar
+exec python3 "$(git rev-parse --show-toplevel)/ferramentas/verificar.py"
