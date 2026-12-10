@@ -1,6 +1,6 @@
 # Método: aula, avaliação, prática e gates
 
-> **Status: NORMA.** Motor v0.3.0, 09/12/2026. Ler antes de /aula, /prova, /revisao, /gafanivel exame, de qualquer prática e de toda avaliação com nota.
+> **Status: NORMA.** Motor v0.4.0, 09/12/2026. Ler antes de /aula, /prova, /revisao, /gafanivel exame, de qualquer prática e de toda avaliação com nota.
 > O cartucho escolhe as práticas e os mínimos do gate em `curso/praticas.md`; o resto vale como está.
 
 ## 1. Dois tipos de pergunta

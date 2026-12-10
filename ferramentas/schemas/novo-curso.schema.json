@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plano do curso para o escola.py novo-curso (o conteúdo é do Mestre; a gravação, do script)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "curso",
+    "titulo",
+    "perfil",
+    "documentos",
+    "modulo_atual",
+    "palavra_do_mestre"
+  ],
+  "properties": {
+    "curso": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "perfil": {
+      "enum": [
+        "iniciante",
+        "intermediário",
+        "avançado"
+      ]
+    },
+    "data": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "documentos": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instrucoes",
+        "grade",
+        "praticas",
+        "biblioteca"
+      ],
+      "properties": {
+        "instrucoes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grade": {
+          "type": "string",
+          "minLength": 1
+        },
+        "praticas": {
+          "type": "string",
+          "minLength": 1
+        },
+        "biblioteca": {
+          "type": "string",
+          "minLength": 1
+        },
+        "criterios_de_nivel": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "trilhas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "nome"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "nome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "curto": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "modulos": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "modulo_atual": {
+      "type": "string",
+      "minLength": 1
+    },
+    "diagnostico": {
+      "type": "string",
+      "minLength": 1
+    },
+    "palavra_do_mestre": {
+      "type": "string",
+      "minLength": 1
+    },
+    "escola": {
+      "type": "object",
+      "required": [
+        "discipulo",
+        "idioma"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "discipulo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "idioma": {
+          "type": "string",
+          "minLength": 1
+        },
+        "regras_globais": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

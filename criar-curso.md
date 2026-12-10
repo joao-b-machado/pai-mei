@@ -1,6 +1,6 @@
 # Criar um curso
 
-> **Status: NORMA.** Motor v0.3.0, 09/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
+> **Status: NORMA.** Motor v0.4.0, 09/12/2026. Roteiro do comando /novo-curso: a parte que é do Mestre (entrevista, grade, aprovação). A gravação é do `ferramentas/escola.py novo-curso`. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
 
 A grade nasce depois de conhecer o discípulo, nunca antes. A ordem é: preparar a escola (só na primeira vez), entrevistar, montar, aprovar, instalar. O diagnóstico é opcional e não faz parte da criação.
 
@@ -77,12 +77,7 @@ No fim, o Mestre resume o que entendeu, inclusive o perfil, e pede confirmação
 
 Escolha o slug do curso (curto, minúsculo, sem espaço: `llms`, `excel`, `violao`) e preencha o cartucho em `cursos/<slug>/` a partir da entrevista.
 
-**Curso novo nunca sobrescreve curso antigo.** Antes de gravar qualquer arquivo:
-- confira `escola/cursos.md` e as pastas `cursos/` no projeto e no repositório da escola, inclusive nos ramos e PRs abertos (um curso aprovado e ainda não instalado vive num PR);
-- slug já usado (por qualquer curso, ativo, pausado ou concluído) → pare, diga qual curso tem esse slug e proponha outro (`llms-2`, `llms-avancado`) ou retomar o antigo com `/curso <slug>`;
-- na dúvida, se não der para ver o índice ou as pastas, pergunte ao discípulo e não grave nada;
-- nos arquivos da escola, só acrescente: uma linha nova em `escola/cursos.md`; `escola/discipulo.md` e o roteador só mudam com aprovação e pelo `/sugestoes`;
-- nunca apague nem reescreva arquivo de outro curso, registro ou avaliação.
+**Curso novo nunca sobrescreve curso antigo.** O `escola.py novo-curso` confere o slug no índice, em `projeto/cursos/`, em `estado/` e nos ramos, e recusa o que já existe. Antes de gravar, o Mestre confere também os PRs abertos no GitHub, que o script não vê. Slug já usado: o Mestre diz qual curso tem esse slug e propõe outro (`llms-2`, `llms-avancado`) ou retomar o antigo com `/curso <slug>`.
 
 **Curso curto** (até 2 semanas): o cartucho encolhe, sem perder o método.
 - Grade em **sessões**, não em semanas; cada sessão com objetivo e roteiro.
@@ -114,7 +109,7 @@ Os arquivos do curso:
    - **Documentação oficial** que já está na grade, com link, não se repete na biblioteca.
    - Ficam também as regras de preferência e de acesso (plataformas que o discípulo assina), as fontes extras e as "a verificar".
 5. **Critérios de nível** (`curso/criterios-de-nivel.md`): para cada trilha, níveis 1 a 3 com as quatro evidências e o exame, e uma previsão por nível.
-6. **Registros:** o estado do curso nasce com `python3 ferramentas/escola.py iniciar --curso <slug> --titulo "<nome>" --trilhas "<Nome da trilha>|<nome curto>;…" --modulos "<M1 nome>;…"`, que grava `estado/<slug>/` e gera o painel e o nível (sem `--trilhas`, o curso fica sem nível). Os arquivos de módulo nascem na primeira aula de cada módulo, pelo `escola.py registrar`. As sugestões (só as abertas) seguem em Markdown, a partir de `cartucho/registro/sugestoes.md`.
+6. **Registros:** o painel, o nível e as sugestões nascem do `escola.py novo-curso` (seção 5); os arquivos de módulo nascem na primeira aula de cada módulo, pelo `escola.py registrar`.
    - **Registros próprios do curso** (mapa de paridade, checklist, diário de transferência…) nascem só quando começa o primeiro módulo que os usa, a partir do modelo. O diário de transferência é obrigatório a partir da primeira aplicação no trabalho ([motor/seguranca.md](motor/seguranca.md)).
    - **Histórico fora do projeto:** o changelog do curso e as sugestões fechadas vivem só no repositório da escola, em `historico/<slug>/mudancas.md` e `historico/<slug>/sugestoes-fechadas.md`. Nenhuma sessão de estudo os lê.
 
@@ -126,9 +121,27 @@ Depois do "sim", o curso está **aprovado**. O normal é instalar na mesma conve
 
 ## 5. Instalar
 
-1. O Mestre confere de novo que o slug não está em uso (projeto, `estado/`, ramo principal, ramos e PRs abertos), grava os documentos do curso em `projeto/cursos/<slug>/` e o estado em `estado/<slug>/` no ramo `curso/<slug>`, abre o PR e, ele mesmo, junta o PR ao ramo principal. O discípulo não precisa saber o que é PR: ele fica como registro e ponto de volta.
-2. O Mestre espelha os documentos no projeto e acrescenta (ou atualiza, se estava "aprovado") a linha do curso em `escola/cursos.md`, com status "em andamento", sem mexer nas linhas dos outros cursos.
-3. **Na primeira vez:** o Mestre grava `escola/instrucoes.md` (o roteador, preenchido a partir de `cartucho/escola/instrucoes.md`), `escola/discipulo.md` e `escola/cursos.md`, a partir dos modelos de `cartucho/escola/`. O Mestre entrega no chat o arquivo `instrucoes-do-projeto.txt`, pronto para colar, e diz onde colar ([motor/versionamento.md](motor/versionamento.md), seção 6, passo 9). O discípulo troca o texto de partida por ele, e o Mestre valida seção a seção. Nos cursos seguintes, o roteador não muda.
-4. Commit final no repositório da escola, com a linha `Versao: <slug>-grade-v1.0`, e base de espelho `sincronizada`.
-5. `criar-curso.md` e `cartucho/` ficam no projeto: servem para o próximo curso.
+O conteúdo é do Mestre; a gravação, do script. Com terminal e o repositório da escola:
+
+1. **Plano do curso:** o Mestre escreve um JSON (schema `ferramentas/schemas/novo-curso.schema.json`) com o slug, o título, o perfil, as trilhas (nome e nome curto), os módulos do painel, o módulo atual, a Palavra do Mestre, o diagnóstico (se houver) e o texto integral dos documentos aprovados: `instrucoes`, `grade`, `praticas`, `biblioteca` e, com nível, `criterios_de_nivel`, cada um seguindo o modelo de `cartucho/curso/`. **Na primeira vez**, também o bloco `escola`: o perfil do discípulo (modelo abaixo), o idioma e as regras globais, se houver.
+2. Num ramo `curso/<slug>`: `python3 ferramentas/escola.py novo-curso --plano <plano.json>`. O script recusa slug em uso, documento sem as seções do modelo ou com marcador `{{…}}` sobrando, e plano fora do schema. Grava os documentos em `projeto/cursos/<slug>/`, as sugestões, o changelog do curso em `historico/<slug>/`, a linha em `escola/cursos.md` e o estado em `estado/<slug>/` (painel e nível gerados). Na primeira vez, grava também `escola/instrucoes.md` (o roteador preenchido), `escola/discipulo.md` e o `.saida/instrucoes-do-projeto.txt`, pronto para colar.
+3. Verificador verde, commit com a linha `Versao: <slug>-grade-v1.0`, PR e merge pelo próprio Mestre (o discípulo não precisa saber o que é PR: ele fica como registro e ponto de volta), espelho no projeto e base `sincronizada` ([motor/versionamento.md](motor/versionamento.md), seção 8.6).
+4. **Na primeira vez:** o Mestre entrega no chat o `instrucoes-do-projeto.txt` e diz onde colar; o discípulo troca o texto de partida por ele, e o Mestre valida seção a seção na conversa seguinte. Nos cursos seguintes, o roteador não muda.
+5. `criar-curso.md` e `cartucho/` ficam no repositório: servem para o próximo curso.
 6. Primeira sessão de estudo: `/curso <slug>` e `/aula`. No modo iniciante, a primeira aula começa pela tabela de papéis.
+
+**Sem terminal:** o Mestre conduz a entrevista, monta e aprova a grade e entrega o plano no chat (ou no rascunho do projeto). O curso fica "aprovado, aguardando instalação" até uma sessão com terminal rodar o passo 2. Curso aprovado não tem aula.
+
+## Modelo: Índice de cursos (`escola/cursos.md`)
+
+```text
+| Slug | Curso | Status | Perfil | Módulo atual | Desde |
+|---|---|---|---|---|---|
+| <slug> | <nome> | <aprovado, aguardando instalação | em andamento | pausado | concluído> | <iniciante | intermediário | avançado> | <código> | <dd/mm/aaaa> |
+```
+
+O `escola.py novo-curso` escreve esta linha sozinho, a partir do plano.
+
+## Modelo: Perfil do discípulo (`escola/discipulo.md`)
+
+Seções: quem é (formação, como pensa, idioma); ambiente (máquina, IA da escola e plano, outras contas de IA, ferramentas, o que dá para rodar de graça); tempo (horas por semana; onde estuda: celular, computador ou os dois, e se tem computador disponível); fontes (plataformas que assina, preferências); restrições (dados e máquinas do trabalho, custos, ferramentas vetadas); perfil por área (área: iniciante, intermediário ou avançado, com a evidência). Nada de dado pessoal sensível nem segredo ([seguranca.md](seguranca.md)).

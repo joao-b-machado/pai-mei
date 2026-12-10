@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hook PreToolUse do Claude Code (motor/versionamento.md, seção 9.7).
+"""Hook PreToolUse do Claude Code (motor/versionamento.md, seção 8.7).
 
 Recebe no stdin o JSON da ferramenta que o agente vai usar e decide antes de ela rodar.
 Saída 2 bloqueia a ação e devolve a mensagem ao agente; saída 0 deixa seguir.
@@ -42,7 +42,7 @@ def main() -> int:
             r = subprocess.run([sys.executable, str(RAIZ / "ferramentas" / "verificar.py")],
                                cwd=RAIZ, capture_output=True, text=True)
             if r.returncode != 0:
-                return bloquear("Push bloqueado pelo verificador (versionamento.md, seção 9.7):\n" + r.stdout)
+                return bloquear("Push bloqueado pelo verificador (versionamento.md, seção 8.7):\n" + r.stdout)
         return 0
 
     if ferramenta in ("Edit", "Write", "MultiEdit", "NotebookEdit"):
@@ -53,7 +53,7 @@ def main() -> int:
             return 0
         eh_escola = (RAIZ / "projeto").is_dir() or (RAIZ / "historico").is_dir()
         if eh_escola and relativo.startswith(("motor/", "projeto/motor/")):
-            return bloquear("O motor da escola não se edita à mão: só pelo /atualizar, copiando do template (versionamento.md, seção 9.3).")
+            return bloquear("O motor da escola não se edita à mão: só pelo /atualizar, copiando do template (versionamento.md, seção 8.3).")
         if eh_escola and re.match(r"^projeto/cursos/[^/]+/registro/(progresso\.md|nivel\.md|modulos/.+\.md)$", relativo):
             return bloquear("Painel, nível e módulos são gerados do estado: grave com ferramentas/escola.py registrar (motor/modelos.md).")
     return 0

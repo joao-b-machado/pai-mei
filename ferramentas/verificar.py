@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verificador da escola do Mestre Pai Mei (motor/versionamento.md, seção 9.7).
+"""Verificador da escola do Mestre Pai Mei (motor/versionamento.md, seção 8.7).
 
 Confere, por código, as regras que o Mestre antes conferia de memória.
 Roda no CI (GitHub Actions), no hook de pre-push e no hook do Claude Code.
@@ -112,6 +112,9 @@ def dir_motor() -> Path:
     return RAIZ / "projeto" / "motor" if (RAIZ / "projeto" / "motor").is_dir() else RAIZ / "motor"
 
 
+SKILLS = ["conferir-escola", "registrar-sessao", "avaliacao-pre-registrada", "revisao-espacada",
+          "novo-curso", "sugestoes", "atualizar-motor", "voltar-versao"]
+
 ARQUIVOS_MOTOR = [
     "capacidades.md", "comandos.md", "metodo.md", "modelos.md",
     "niveis.md", "persona.md", "seguranca.md", "versionamento.md",
@@ -200,6 +203,9 @@ def checar_estrutura(r: Resultado) -> None:
     for a in ARQUIVOS_MOTOR:
         if not (motor / a).exists():
             r.falha("estrutura", rel(motor / a), "arquivo do motor ausente")
+    for s in SKILLS:
+        if not (RAIZ / ".claude" / "skills" / s / "SKILL.md").exists():
+            r.falha("estrutura", f".claude/skills/{s}/SKILL.md", "skill do Mestre ausente (motor/comandos.md)")
     if eh_template():
         for a in ("CHANGELOG.md", "VERSOES.md", "criar-curso.md", "cartucho/escola/instrucoes.md"):
             if not (RAIZ / a).exists():
@@ -353,7 +359,7 @@ def checar_template(r: Resultado, base: str | None) -> None:
         r.falha(
             "compatibilidade", "CHANGELOG.md",
             f"{topo} mexe em modelo de registro e se declara \"total\": campo novo é \"com migração\" "
-            "(versionamento.md, seção 9.1). Se não há campo novo, escreva \"**Compatibilidade: total** (sem campo novo em registro: <motivo>)\"",
+            "(versionamento.md, seção 8.1). Se não há campo novo, escreva \"**Compatibilidade: total** (sem campo novo em registro: <motivo>)\"",
         )
 
 
@@ -392,7 +398,7 @@ def main() -> int:
     for chk, c, msg in r.falhas:
         print(f"  ✗ [{chk}] {c}: {msg}")
     if r.falhas:
-        print(f"{len(r.falhas)} falha(s). Corrija antes de gravar (versionamento.md, seção 9.7).")
+        print(f"{len(r.falhas)} falha(s). Corrija antes de gravar (versionamento.md, seção 8.7).")
         return 1
     print("Tudo certo.")
     return 0

@@ -42,7 +42,8 @@ cartucho/               modelos com marcadores {{...}}
   curso/                regras do curso, grade, práticas, biblioteca, critérios de nível
   registro/             sugestões abertas, diário de transferência (sob demanda); painel e nível são gerados
   historico/            changelog do curso (vive no repositório da escola, fora do projeto)
-ferramentas/            escola.py (registros, avaliação, agenda, atualizar), verificar.py, schemas do estado, testes
+ferramentas/            escola.py (registros, avaliação, agenda, novo curso, atualizar), verificar.py, schemas, testes
+.claude/skills/         skills de manutenção do Mestre (novo curso, atualizar, voltar versão, sugestões) e de sessão
 texto-de-partida.txt    texto das instruções do projeto antes do primeiro curso, pronto para colar
 comece-aqui.md          guia de instalação para o discípulo novo, entregue a qualquer conversa com a Claude
 criar-curso.md          roteiro do /novo-curso
@@ -72,7 +73,7 @@ O Mestre usa o repositório privado da escola como fonte de tudo: estado dos cur
    - entre em [claude.ai/code](https://claude.ai/code) com a sua conta do Claude e conecte a conta do GitHub;
    - para o Mestre trabalhar num repositório privado, [instale o aplicativo Claude no GitHub](https://github.com/apps/claude/installations/new) e escolha **Only select repositories**, marcando só a escola e os laboratórios. Guia oficial: [Claude Code na web, início rápido](https://code.claude.com/docs/en/web-quickstart).
 3. **Claude Code no seu computador:** clone o repositório com o seu próprio login do Git (por exemplo, `gh auth login`, do GitHub CLI). O login fica no seu computador.
-4. **Conhecimento do Projeto:** na criação da escola, o repositório entra como contexto do Projeto ([comece-aqui.md](comece-aqui.md), passo 4) para o Mestre achar o motor. Depois, o Mestre mantém os documentos do Projeto como espelho do repositório ([motor/versionamento.md](motor/versionamento.md), seção 9.6). A integração do Projeto com o GitHub ([guia oficial](https://claude.com/docs/connectors/github)) também serve para outros repositórios que o curso queira ler.
+4. **Conhecimento do Projeto:** na criação da escola, o repositório entra como contexto do Projeto ([comece-aqui.md](comece-aqui.md), passo 4) para o Mestre achar o motor. Depois, o Mestre mantém os documentos do Projeto como espelho do repositório ([motor/versionamento.md](motor/versionamento.md), seção 8.6). A integração do Projeto com o GitHub ([guia oficial](https://claude.com/docs/connectors/github)) também serve para outros repositórios que o curso queira ler.
 5. **Segurança:**
    - dê ao aplicativo acesso só aos repositórios necessários;
    - revise os acessos em [github.com/settings/installations](https://github.com/settings/installations);
