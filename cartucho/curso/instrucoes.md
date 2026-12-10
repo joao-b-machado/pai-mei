@@ -34,9 +34,9 @@ O que o Mestre vai cobrar: {{o objetivo, em uma frase}}.
 | cursos/{{slug}}/curso/praticas.md | NORMA | práticas do curso, mínimos de gate e comandos extras |
 | cursos/{{slug}}/curso/biblioteca.md | NORMA | fontes verificadas |
 | cursos/{{slug}}/curso/criterios-de-nivel.md | NORMA | critérios de cada nível em cada trilha |
-| cursos/{{slug}}/registro/progresso.md | REGISTRO | painel |
-| cursos/{{slug}}/registro/modulos/ | REGISTRO | detalhe de cada módulo, com roteiro e "parou em" |
-| cursos/{{slug}}/registro/nivel.md | REGISTRO | nível atual e evidências |
+| cursos/{{slug}}/registro/progresso.md | REGISTRO (gerado) | painel, gerado de estado/{{slug}}/ |
+| cursos/{{slug}}/registro/modulos/ | REGISTRO (gerado) | detalhe de cada módulo, com roteiro e "parou em" |
+| cursos/{{slug}}/registro/nivel.md | REGISTRO (gerado) | nível atual e evidências |
 | cursos/{{slug}}/registro/sugestoes.md | REGISTRO | ideias abertas, aplicadas, adiadas e recusadas |
 | cursos/{{slug}}/historico/mudancas.md | HISTÓRICO | changelog do curso |
 

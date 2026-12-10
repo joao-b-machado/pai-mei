@@ -1,6 +1,6 @@
 # Criar um curso
 
-> **Status: NORMA.** Motor v0.2.25, 08/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
+> **Status: NORMA.** Motor v0.3.0, 09/12/2026. Roteiro do comando /novo-curso. Vale para qualquer IA que atenda o mínimo de [motor/capacidades.md](motor/capacidades.md).
 
 A grade nasce depois de conhecer o discípulo, nunca antes. A ordem é: preparar a escola (só na primeira vez), entrevistar, montar, aprovar, instalar. O diagnóstico é opcional e não faz parte da criação.
 
@@ -8,7 +8,7 @@ A grade nasce depois de conhecer o discípulo, nunca antes. A ordem é: preparar
 
 Discípulo que nunca usou GitHub: comece por [comece-aqui.md](comece-aqui.md), que guia os passos abaixo numa conversa com a Claude.
 
-A escola é um projeto na IA que guarda todos os cursos do discípulo, mais um repositório privado com a foto do projeto. Do segundo curso em diante, basta abrir uma conversa no mesmo projeto com `/novo-curso`.
+A escola é um repositório privado que guarda todos os cursos do discípulo, e um projeto na IA que espelha os documentos dele. Do segundo curso em diante, basta abrir uma conversa no mesmo projeto com `/novo-curso`.
 
 1. Crie um projeto na sua IA (instruções fixas + documentos de referência). Veja o [adaptador](adaptadores/) da sua IA.
 2. Copie para os documentos do projeto, mantendo os caminhos: a pasta `motor/`, este arquivo (`criar-curso.md`) e a pasta `cartucho/` (com os modelos da escola em `cartucho/escola/`).
@@ -69,8 +69,8 @@ No fim, o Mestre resume o que entendeu, inclusive o perfil, e pede confirmação
 - Só acontece se o discípulo pedir (`/diagnostico`), na criação ou depois. Por padrão, os pré-testes de cada aula calibram.
 - Quando acontece: cerca de 30 minutos, cobrindo cada trilha, do básico ao avançado, com pelo menos uma tarefa prática do tipo que o curso vai cobrar, e certeza de 1 a 5 em cada resposta.
 - **Não gera lacunas nem conta para nível:** os erros viram temas "a ensinar", e os erros confiantes ganham marca.
-- O resultado vai para `cursos/<slug>/registro/modulos/F0-diagnostico.md` e ajusta o ritmo.
-- **Pulado (o padrão):** não há arquivo. O painel ganha uma linha: "Diagnóstico: pulado em <data>; ponto de partida declarado: <resumo>".
+- O resultado vai para o módulo F0 (`escola.py registrar` com `novo_modulo`, gerando `cursos/<slug>/registro/modulos/F0-diagnostico.md`) e ajusta o ritmo.
+- **Pulado (o padrão):** não há módulo F0. O painel ganha a linha "Diagnóstico: pulado em <data>; ponto de partida declarado: <resumo>" (opção `--diagnostico` do `escola.py iniciar`).
 - Não existe dispensa de módulo: os módulos já nascem do nível do discípulo.
 
 ## 3. Montar o curso
@@ -114,7 +114,7 @@ Os arquivos do curso:
    - **Documentação oficial** que já está na grade, com link, não se repete na biblioteca.
    - Ficam também as regras de preferência e de acesso (plataformas que o discípulo assina), as fontes extras e as "a verificar".
 5. **Critérios de nível** (`curso/criterios-de-nivel.md`): para cada trilha, níveis 1 a 3 com as quatro evidências e o exame, e uma previsão por nível.
-6. **Registros:** painel e sugestões (só as abertas) a partir dos modelos de `cartucho/`; nível, se o curso tiver nível.
+6. **Registros:** o estado do curso nasce com `python3 ferramentas/escola.py iniciar --curso <slug> --titulo "<nome>" --trilhas "<Nome da trilha>|<nome curto>;…" --modulos "<M1 nome>;…"`, que grava `estado/<slug>/` e gera o painel e o nível (sem `--trilhas`, o curso fica sem nível). Os arquivos de módulo nascem na primeira aula de cada módulo, pelo `escola.py registrar`. As sugestões (só as abertas) seguem em Markdown, a partir de `cartucho/registro/sugestoes.md`.
    - **Registros próprios do curso** (mapa de paridade, checklist, diário de transferência…) nascem só quando começa o primeiro módulo que os usa, a partir do modelo. O diário de transferência é obrigatório a partir da primeira aplicação no trabalho ([motor/seguranca.md](motor/seguranca.md)).
    - **Histórico fora do projeto:** o changelog do curso e as sugestões fechadas vivem só no repositório da escola, em `historico/<slug>/mudancas.md` e `historico/<slug>/sugestoes-fechadas.md`. Nenhuma sessão de estudo os lê.
 
@@ -126,9 +126,9 @@ Depois do "sim", o curso está **aprovado**. O normal é instalar na mesma conve
 
 ## 5. Instalar
 
-1. O Mestre confere de novo que o slug não está em uso (projeto, ramo principal, ramos e PRs abertos), grava os documentos do curso em `cursos/<slug>/` no ramo `curso/<slug>`, abre o PR e, ele mesmo, junta o PR ao ramo principal. O discípulo não precisa saber o que é PR: ele fica como registro e ponto de volta.
-2. O Mestre grava os mesmos documentos no projeto e acrescenta (ou atualiza, se estava "aprovado") a linha do curso em `escola/cursos.md`, com status "em andamento", sem mexer nas linhas dos outros cursos.
+1. O Mestre confere de novo que o slug não está em uso (projeto, `estado/`, ramo principal, ramos e PRs abertos), grava os documentos do curso em `projeto/cursos/<slug>/` e o estado em `estado/<slug>/` no ramo `curso/<slug>`, abre o PR e, ele mesmo, junta o PR ao ramo principal. O discípulo não precisa saber o que é PR: ele fica como registro e ponto de volta.
+2. O Mestre espelha os documentos no projeto e acrescenta (ou atualiza, se estava "aprovado") a linha do curso em `escola/cursos.md`, com status "em andamento", sem mexer nas linhas dos outros cursos.
 3. **Na primeira vez:** o Mestre grava `escola/instrucoes.md` (o roteador, preenchido a partir de `cartucho/escola/instrucoes.md`), `escola/discipulo.md` e `escola/cursos.md`, a partir dos modelos de `cartucho/escola/`. O Mestre entrega no chat o arquivo `instrucoes-do-projeto.txt`, pronto para colar, e diz onde colar ([motor/versionamento.md](motor/versionamento.md), seção 6, passo 9). O discípulo troca o texto de partida por ele, e o Mestre valida seção a seção. Nos cursos seguintes, o roteador não muda.
-4. Foto final no repositório da escola, com a linha `Versao: <slug>-grade-v1.0`.
+4. Commit final no repositório da escola, com a linha `Versao: <slug>-grade-v1.0`, e base de espelho `sincronizada`.
 5. `criar-curso.md` e `cartucho/` ficam no projeto: servem para o próximo curso.
 6. Primeira sessão de estudo: `/curso <slug>` e `/aula`. No modo iniciante, a primeira aula começa pela tabela de papéis.

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Painel do curso (estado/<slug>/curso.json)",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "curso/1"
+    },
+    "curso": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cabecalho": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "atualizado_em": {
+      "type": "string",
+      "pattern": "^\\d{2}/\\d{2}/\\d{4}$"
+    },
+    "modulo_atual": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "onde_estamos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "rotulo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "valor": {
+            "type": "string"
+          },
+          "derivado": {
+            "enum": [
+              "nivel",
+              "mapa",
+              "modulo"
+            ]
+          }
+        },
+        "required": [
+          "rotulo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "modulos_secao": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "visao_geral": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rotulo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "valor": {
+            "type": "string"
+          },
+          "itens": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "rotulo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "registros": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "titulo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "linhas": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "titulo",
+          "linhas"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "curso",
+    "titulo",
+    "cabecalho",
+    "atualizado_em",
+    "modulo_atual",
+    "onde_estamos",
+    "modulos_secao",
+    "visao_geral",
+    "registros"
+  ],
+  "additionalProperties": false
+}

@@ -1,6 +1,6 @@
 # Modelos de registro
 
-> **Status: NORMA.** Motor v0.2.30, 09/12/2026.
+> **Status: NORMA.** Motor v0.3.0, 09/12/2026.
 
 ## Cabeçalho de status (todo documento)
 
@@ -8,11 +8,13 @@
 > **Status: NORMA | REGISTRO | HISTÓRICO | PROPOSTA.** <versão em que o documento mudou por último, ou data>. <uma linha sobre o papel do documento>
 ```
 
-**O verificador lê este arquivo.** Os blocos `<!-- verificar:... -->` abaixo dizem, em formato que o código entende, o que cada registro precisa ter ([versionamento.md](versionamento.md), seção 9.7). Mudar um modelo é mudar o texto e o bloco juntos; campo novo num bloco é sempre versão "com migração" (seção 9.1).
+**Registros gerados.** O estado de cada curso vive em `estado/<slug>/`, em JSON, só no repositório: `curso.json` (painel), `nivel.json`, `revisoes.json`, `avaliacoes.json` e `modulos/<código>.json`. Os schemas ficam em `ferramentas/schemas/`. O painel, o nível e os arquivos de módulo abaixo são **gerados** desse estado pelo `ferramentas/escola.py` e trazem no cabeçalho a linha "Gerado de estado/…: não edite à mão". As seções descritas aqui são o que o gerador produz; o Mestre grava pelo `escola.py registrar`, nunca editando o Markdown ([versionamento.md](versionamento.md), seção 9.7).
 
 **Versão e data nunca se copiam.** O cabeçalho de um documento traz só a versão do próprio documento. Ninguém copia a versão de outro artefato ([versionamento.md](versionamento.md), seção 4). Ao reescrever um documento inteiro, o Mestre não herda versão, data nem status do texto anterior: confere cada um na fonte e põe a data de hoje.
 
 ## Bloco REGISTRO (fim de cada sessão de estudo)
+
+Vai no campo `registro` da entrada do `escola.py registrar` (schema `ferramentas/schemas/registrar.schema.json`), junto com os passos do roteiro, o "parou em", a sessão, a Palavra do Mestre, a próxima ação e a agenda de revisão. O painel guarda só os 3 últimos.
 
 ```text
 REGISTRO — <dd/mm/aaaa>
@@ -30,7 +32,7 @@ Nível: <só quando algo mudou: exame liberado, subida, "em observação">
 Próxima revisão: <datas>
 ```
 
-## Arquivo de módulo (`cursos/<slug>/registro/modulos/<código>-<nome>.md`)
+## Arquivo de módulo (`cursos/<slug>/registro/modulos/<código>-<nome>.md`, gerado de `estado/<slug>/modulos/<código>.json`)
 
 Seções, nesta ordem:
 
@@ -44,25 +46,15 @@ Seções, nesta ordem:
 8. Onde errou / precisa reforçar (só lacunas; marca "confiante" quando for o caso).
 9. A ensinar (erros de pré-teste, sem nota; marca "confiante" quando for o caso).
 10. Recuperações pendentes (checkboxes), incluindo os acertos frágeis.
-11. Revisões espaçadas: D+1, D+7, D+30, com data e resultado.
+11. Revisões espaçadas: D+1, D+7, D+30, com data e resultado, geradas da agenda (`revisoes.json`).
 
-<!-- verificar:modulo
-epigrafe: sim
-contem: Parou em:
-secoes: ## Roteiro | ## Gate | ## Leitura | ## Sessões | ## Práticas | ## Onde acertou | ## Onde errou | ## A ensinar | ## Recuperações pendentes | ## Revisões espaçadas
--->
-
-## Painel (`cursos/<slug>/registro/progresso.md`)
+## Painel (`cursos/<slug>/registro/progresso.md`, gerado de `estado/<slug>/curso.json`)
 
 Seções: onde estamos (com a linha "Nível: <trilha> N · <trilha> N", o mapa do módulo atual, a linha "Palavra do Mestre: <uma frase, trocada a cada sessão>", a linha "Template consultado em <dd/mm/aaaa>" (só a data; o painel não repete versão de motor, roteador, regras ou grade) e, se o diagnóstico foi pulado, a linha "Diagnóstico: pulado em <data>; ponto de partida declarado: <resumo>"); tabela de módulos (status, prova, práticas, datas das tentativas, link e, para módulo concluído, um resumo de uma linha do que foi dominado); visão geral (forte em; lacunas abertas com origem, última checagem e marca "confiante"; temas a ensinar, com origem e módulo onde serão ensinados; lacunas fechadas); agenda de revisão; só os 3 últimos REGISTROs.
 
-<!-- verificar:painel
-contem: **Nível:** | Palavra do Mestre: | Template consultado em | Mapa do módulo:
-secoes: ## 1. Onde estamos | ## 2. Módulos | ## 3. Visão geral | ## 4. Agenda | ## 5. Últimos REGISTROs
-max-registros: 3
--->
+Três linhas de "Onde estamos" são **derivadas**, nunca escritas: o nível (de `nivel.json`), o módulo atual (do título do módulo) e o mapa (do roteiro). A agenda vem de `revisoes.json`. O `registrar` recusa a Palavra do Mestre repetida: ela se troca a cada sessão.
 
-## Nível (`cursos/<slug>/registro/nivel.md`)
+## Nível (`cursos/<slug>/registro/nivel.md`, gerado de `estado/<slug>/nivel.json`)
 
 Seções: para cada trilha, nível atual (desde quando e qual evidência justificou), checklist do próximo nível (critério, status ✅/❌/⏳, evidência e data), previsão, "em observação" quando houver; pontos fortes que não sobem nível; histórico de subidas e exames.
 
@@ -76,6 +68,8 @@ Próximo: <o que falta para o nível seguinte>
 ```
 
 ## Avaliação pré-registrada (repositório: `avaliacoes/<slug>/<módulo>/<aaaa-mm-dd>-<tipo>/`)
+
+Com terminal, o `escola.py avaliacao abrir` grava o gabarito no espaço de trabalho, acrescenta o nonce e registra o hash no estado; o `escola.py avaliacao revelar` confere o hash e grava os três arquivos abaixo ([metodo.md](metodo.md), seção 2).
 
 Tipos: `verificacao`, `d1`, `d7`, `d30`, `prova`, `dojo`, `selvagem`, `explicacao`, `diagnostico`, `exame`, mais os que o cartucho criar. Módulo em minúsculas. No dojo, cada defeito plantado é um item (D1, D2…); no dojo selvagem, o gabarito é a lista de defeitos relevantes do Mestre.
 
@@ -131,10 +125,10 @@ Nota: <n>/<m> · Erro confiante: <n>/<m>
 | <dd/mm/aaaa> | <artefato e versão: motor vX, roteador vY, regras vZ, grade vW> | <a mudança em uma linha> | <commit: hash, ou a linha "Versao: ..." do commit que fecha a versão> |
 ```
 
-## Mensagem do commit de foto
+## Mensagem do commit
 
 ```text
-Foto do projeto: <resumo em uma linha>
+<Registro|Foto do projeto|Mudança>: <resumo em uma linha>
 
 O quê: <mudanças>
 Por quê: <motivo, quem pediu, número da sugestão>

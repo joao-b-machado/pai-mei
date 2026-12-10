@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Entrada do escola.py registrar (o REGISTRO de uma sessão)",
+  "type": "object",
+  "properties": {
+    "curso": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "modulo": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]*$"
+    },
+    "novo_modulo": {
+      "type": "object",
+      "properties": {
+        "arquivo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "titulo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "epigrafe": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "passos": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "texto": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rotulo": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "texto",
+              "rotulo"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "arquivo",
+        "titulo",
+        "epigrafe",
+        "status",
+        "passos"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "epigrafe": {
+      "type": "string",
+      "minLength": 1
+    },
+    "passos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "passo": {
+            "type": "integer"
+          },
+          "estado": {
+            "enum": [
+              "✅",
+              "▶️",
+              "⬜"
+            ]
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rotulo": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "passo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "parou_em": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sessao": {
+      "type": "object",
+      "properties": {
+        "titulo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "linhas": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "titulo",
+        "linhas"
+      ],
+      "additionalProperties": false
+    },
+    "acrescentar": {
+      "type": "object",
+      "properties": {
+        "gate": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "leitura": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "praticas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "onde_acertou": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "onde_errou": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "a_ensinar": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recuperacoes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "substituir": {
+      "type": "object",
+      "properties": {
+        "gate": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "leitura": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "praticas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "onde_acertou": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "onde_errou": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "a_ensinar": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recuperacoes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "painel": {
+      "type": "object",
+      "properties": {
+        "palavra_do_mestre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proxima_acao": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modulo_atual": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$"
+        },
+        "template_consultado_em": {
+          "type": "string",
+          "pattern": "^\\d{2}/\\d{2}/\\d{4}$"
+        },
+        "linhas": {
+          "type": "object"
+        },
+        "visao_geral": {
+          "type": "object"
+        },
+        "modulos_secao": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "palavra_do_mestre",
+        "proxima_acao"
+      ],
+      "additionalProperties": false
+    },
+    "registro": {
+      "type": "object",
+      "properties": {
+        "titulo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "linhas": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "titulo",
+        "linhas"
+      ],
+      "additionalProperties": false
+    },
+    "revisoes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "o_que": {
+            "type": "string",
+            "minLength": 1
+          },
+          "base": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "tipos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^D\\+\\d+$"
+            }
+          }
+        },
+        "required": [
+          "o_que",
+          "base"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "nivel": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "secao"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "secao": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nivel": {
+            "type": "integer"
+          },
+          "nome_nivel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "desde": {
+            "type": "string",
+            "pattern": "^\\d{2}/\\d{2}/\\d{4}$"
+          },
+          "corpo": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "curso",
+    "data",
+    "modulo",
+    "parou_em",
+    "sessao",
+    "painel",
+    "registro"
+  ],
+  "additionalProperties": false
+}

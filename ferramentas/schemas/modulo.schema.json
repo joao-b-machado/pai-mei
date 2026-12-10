@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Arquivo de módulo (estado/<slug>/modulos/<código>.json)",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "modulo/1"
+    },
+    "codigo": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]*$"
+    },
+    "arquivo": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "epigrafe": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cabecalho_extra": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "roteiro": {
+      "type": "object",
+      "properties": {
+        "passos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "estado": {
+                "enum": [
+                  "✅",
+                  "▶️",
+                  "⬜"
+                ]
+              },
+              "texto": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rotulo": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "estado",
+              "texto",
+              "rotulo"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "parou_em": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extra": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "passos",
+        "parou_em",
+        "extra"
+      ],
+      "additionalProperties": false
+    },
+    "secoes": {
+      "type": "object",
+      "properties": {
+        "gate": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "leitura": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "praticas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "onde_acertou": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "onde_errou": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "a_ensinar": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recuperacoes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "revisoes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "gate",
+        "leitura",
+        "praticas",
+        "onde_acertou",
+        "onde_errou",
+        "a_ensinar",
+        "recuperacoes",
+        "revisoes"
+      ],
+      "additionalProperties": false
+    },
+    "sessoes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "titulo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "linhas": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "titulo",
+          "linhas"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "codigo",
+    "arquivo",
+    "titulo",
+    "epigrafe",
+    "status",
+    "cabecalho_extra",
+    "roteiro",
+    "secoes",
+    "sessoes"
+  ],
+  "additionalProperties": false
+}
