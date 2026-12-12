@@ -11,19 +11,19 @@ def main():
   return app.execute(env,set(os.environ.get("PAI_MEI_MCP_ROLES","read").split(",")))
  @server.tool()
  def school_get_status()->dict:
-  \"\"\"Read PAI-MEI service status.\"\"\"
+  """Read PAI-MEI service status."""
   return invoke("school.get_status")
  @server.tool()
  def school_validate()->dict:
-  \"\"\"Validate configured school structure.\"\"\"
+  """Validate configured school structure."""
   return invoke("school.validate")
  @server.tool()
  def course_get(course_id:str)->dict:
-  \"\"\"Read a course manifest by stable ID.\"\"\"
+  """Read a course manifest by stable ID."""
   return invoke("course.get",{"course_id":course_id})
  @server.tool()
  def review_get_due()->dict:
-  \"\"\"Read due reviews.\"\"\"
+  """Read due reviews."""
   return invoke("review.get_due")
  server.run()
 if __name__=="__main__": main()
