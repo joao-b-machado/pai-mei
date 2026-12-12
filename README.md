@@ -1,98 +1,31 @@
-# Pai Mei — template de escola com mentor de IA
+# PAI-MEI — sistema operacional pedagógico independente de IA
 
-> **FORA DO MESTRE.** Página para quem visita o GitHub. O Mestre Pai Mei não usa este arquivo em sessão.
+> O método, o estado da escola, as avaliações e o histórico pertencem ao PAI-MEI. Modelos e agentes são clientes substituíveis, limitados por capacidades e permissões verificadas.
 
-> **Piloto.** A versão atual do motor é a primeira linha do [CHANGELOG](CHANGELOG.md). Extraído dos primeiros cursos feitos com ele. Os métodos mais novos (avaliação pré-registrada, certeza de 1 a 5, carga por mensagem, modo iniciante, vários cursos num projeto) ainda têm poucos dados de uso; mudam com evidência.
+O PAI-MEI preserva o motor pedagógico v0.4.1 e acrescenta uma arquitetura interoperável em evolução: contratos versionados, descoberta de capacidades, API HTTP, MCP opcional, CLI, adaptadores genéricos, auditoria e pacotes de continuidade.
 
-Um motor de ensino reutilizável para cursos conduzidos por uma IA no papel do **Mestre Pai Mei**, um mentor exigente, de humor seco e afiado, que mede o aprendizado por evidência registrada e não por sensação.
+## Camadas
 
-Cada discípulo monta a sua **escola**, o Templo de Treinamento Lótus Branco: um repositório **privado** chamado `templo-de-treinamento-lotus-branco`, fonte de todos os cursos dele, e um projeto na IA que espelha os documentos desse repositório. Este repositório é só o template: público, sem nada de nenhum discípulo.
+- **Core:** invariantes pedagógicas, validação e progressão independentes de fornecedor.
+- **Contratos:** schemas versionados, envelopes de operação, eventos e continuidade.
+- **Serviços:** autorização, idempotência, validação, persistência e auditoria.
+- **Adaptadores:** MCP, REST, CLI e integrações específicas; sem autoridade pedagógica própria.
+- **Infraestrutura:** armazenamento, Git, execução, backup e agendamento.
 
-| | O que é | Onde fica |
-|---|---|---|
-| **Motor** | O que vale para qualquer curso: persona, método, comandos, níveis, modelos, versionamento, segurança | `motor/`, neste repositório (cópia na escola) |
-| **Escola** | O roteador (instruções fixas do projeto), o perfil do discípulo e o índice dos cursos | No projeto da IA e no repositório privado da escola |
-| **Cartucho** | O que é de um curso: regras, grade, fontes, práticas, critérios de nível e registros de progresso | Em `cursos/<slug>/`, no projeto e no repositório privado da escola |
+## Começar
 
-Um curso só é montado depois de uma entrevista com o discípulo. Roteiro em [criar-curso.md](criar-curso.md).
+A norma pedagógica existente continua em motor/ e a CLI histórica em ferramentas/escola.py. A nova interface de serviço pode ser executada com Python 3.10+:
 
-## Princípios
+- CLI: python -m cli.pai_mei status
+- API local: configure PAI_MEI_TOKENS e execute python -m services.api.server
+- MCP opcional: pip install '.[mcp]' e python -m services.mcp.server
 
-- **Evidência, não sensação.** Nível só sobe com evidência registrada; módulo concluído não basta.
-- **Do jeito que o discípulo precisa.** Iniciante ganha o "hello world turbinado": o Mestre faz o andaime pesado e o discípulo aprende o que importa para o objetivo dele. Intermediário e avançado ganham o método completo.
-- **Fontes com link.** Nada inventado; o que não foi verificado fica marcado "a verificar".
-- **Método com base em pesquisa.** Pré-teste, prática de recuperação, revisão espaçada, exemplos resolvidos com esvanecimento, avaliação pré-registrada. Referências em [motor/metodo.md](motor/metodo.md).
-- **Qualquer IA.** O motor é markdown puro. O que depende de uma capacidade extra tem alternativa em [motor/capacidades.md](motor/capacidades.md).
-- **Privacidade e segurança.** Nada de dados ou máquinas do trabalho, nada de dados pessoais reais, nenhuma senha fora do computador do discípulo, repositórios da escola sempre privados. Regras em [motor/seguranca.md](motor/seguranca.md).
+Consulte specs/PAI-MEI-SPEC.md, specs/openapi.yaml, docs/integrations/README.md e docs/administration/security.md. A API/MCP atuais são uma base funcional inicial, não uma certificação de prontidão para produção multiusuário.
 
-## Estrutura
+## Compatibilidade
 
-```text
-motor/                  regras genéricas (NORMA de todo curso)
-  persona.md            quem é o Mestre e como fala
-  metodo.md             perguntas, avaliação, certeza, carga, aula, roteiro do módulo, modo iniciante, práticas, gate, exame
-  comandos.md           comandos de sessão (/curso, /novo-curso, /aula…)
-  niveis.md             princípios e escada de níveis
-  versionamento.md      estrutura da escola, fonte da verdade, versões, mudanças, espelho, ferramentas
-  modelos.md            modelos de registro, mapa do módulo, tabela de papéis
-  capacidades.md        o que cada regra exige da IA e o que fazer sem isso
-  seguranca.md          dados, segredos e privacidade
-cartucho/               modelos com marcadores {{...}}
-  escola/               esqueleto da escola: roteador, perfil do discípulo, índice de cursos
-  curso/                regras do curso, grade, práticas, biblioteca, critérios de nível
-  registro/             sugestões abertas, diário de transferência (sob demanda); painel e nível são gerados
-  historico/            changelog do curso (vive no repositório da escola, fora do projeto)
-ferramentas/            escola.py (registros, avaliação, agenda, novo curso, atualizar), verificar.py, schemas, testes
-.claude/skills/         skills de manutenção do Mestre (novo curso, atualizar, voltar versão, sugestões) e de sessão
-texto-de-partida.txt    texto das instruções do projeto antes do primeiro curso, pronto para colar
-comece-aqui.md          guia de instalação para o discípulo novo, entregue a qualquer conversa com a Claude
-criar-curso.md          roteiro do /novo-curso
-adaptadores/            como instalar a escola em cada IA
-CHANGELOG.md            versões do motor
-```
+Uma IA não é simplesmente “compatível”. Deve declarar capacidades como available, unavailable, conditional ou unknown e comprovar o nível P0–P4 por testes. Sem ferramenta ou permissão, deve oferecer alternativa segura e nunca alegar persistência não confirmada.
 
-## Como usar
+## Preservação
 
-**Discípulo novo, que nunca usou GitHub:** abra uma conversa na Claude, anexe [comece-aqui.md](comece-aqui.md) (ou cole o link dele) e peça para preparar o Templo. A Claude guia a conta no GitHub, o repositório privado, a ligação com a Claude e o projeto, até o `/novo-curso`.
-
-
-1. Crie o repositório **privado** da escola com **Use this template** ([direto](https://github.com/joao-b-machado/pai-mei/generate); [guia oficial](https://docs.github.com/pt/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)), sempre com o nome `templo-de-treinamento-lotus-branco`. Ele nasce com uma cópia congelada do motor. Não faça fork: fork de repositório público é público. Depois, crie o projeto na sua IA e adicione o repositório da escola ao conhecimento.
-2. Conecte o repositório ao Mestre (seção abaixo).
-3. Siga [criar-curso.md](criar-curso.md): a IA conduz a entrevista, monta a grade e grava o primeiro curso.
-4. Para mais cursos, abra uma conversa no mesmo projeto com `/novo-curso`. Para estudar, `/curso <slug>` e `/aula`.
-5. Instale conforme o adaptador: [Claude](adaptadores/claude.md) ou [outras IAs](adaptadores/outras-ias.md).
-
-## Conectar o GitHub ao Mestre
-
-O Mestre usa o repositório privado da escola como fonte de tudo: estado dos cursos, documentos, avaliações pré-registradas e código das práticas. O acesso usa sempre os mecanismos oficiais da ferramenta; **nenhuma senha ou token vai para documento, chat ou repositório.**
-
-**No Claude (passo a passo testado em 12/2026; confira a documentação se a tela mudar):**
-
-1. **Crie o repositório** `templo-de-treinamento-lotus-branco` no GitHub como **Private**.
-2. **Sessões na nuvem do Claude Code** (pelo navegador ou pelo app de celular):
-   - entre em [claude.ai/code](https://claude.ai/code) com a sua conta do Claude e conecte a conta do GitHub;
-   - para o Mestre trabalhar num repositório privado, [instale o aplicativo Claude no GitHub](https://github.com/apps/claude/installations/new) e escolha **Only select repositories**, marcando só a escola e os laboratórios. Guia oficial: [Claude Code na web, início rápido](https://code.claude.com/docs/en/web-quickstart).
-3. **Claude Code no seu computador:** clone o repositório com o seu próprio login do Git (por exemplo, `gh auth login`, do GitHub CLI). O login fica no seu computador.
-4. **Conhecimento do Projeto:** na criação da escola, o repositório entra como contexto do Projeto ([comece-aqui.md](comece-aqui.md), passo 4) para o Mestre achar o motor. Depois, o Mestre mantém os documentos do Projeto como espelho do repositório ([motor/versionamento.md](motor/versionamento.md), seção 8.6). A integração do Projeto com o GitHub ([guia oficial](https://claude.com/docs/connectors/github)) também serve para outros repositórios que o curso queira ler.
-5. **Segurança:**
-   - dê ao aplicativo acesso só aos repositórios necessários;
-   - revise os acessos em [github.com/settings/installations](https://github.com/settings/installations);
-   - se um token vazar, revogue na hora.
-
-Em outra IA, procure o equivalente: um agente com acesso ao git e um login que fique na sua máquina ([adaptadores/outras-ias.md](adaptadores/outras-ias.md)).
-
-## Compartilhar o motor
-
-Para indicar o Mestre a alguém, passe o link **deste** repositório. A pessoa cria a própria escola privada. Nunca compartilhe o repositório da sua escola: ele tem os seus cursos, registros e avaliações, e no GitHub uma branch não isola nada, porque quem acessa um repositório lê todas as branches dele.
-
-## Mudar o motor
-
-O motor é a fonte da verdade das regras genéricas. Uma ideia que nasce num curso é registrada nas sugestões do curso e, se for genérica, vira mudança aqui, com versão nova no [CHANGELOG](CHANGELOG.md). A escola declara a versão do motor que usa, num lugar só (o cabeçalho de `escola/instrucoes.md`), e atualiza a sua cópia numa sessão de manutenção. Regras em [motor/versionamento.md](motor/versionamento.md).
-
-## Sobre o nome
-
-Mestre Pai Mei é um personagem fictício, inspirado no arquétipo do velho mestre exigente das artes marciais. O ensino é real.
-
-## Licença
-
-[MIT](LICENSE).
+A implementação nova não altera registros existentes em estado/, avaliações/ ou histórico/, nem substitui a CLI antiga. A migração do motor e a portabilidade completa dos cursos seguem etapas explícitas. Consulte docs/roadmap/implementation-status.md para limites conhecidos.
