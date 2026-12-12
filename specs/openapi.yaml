@@ -1,0 +1,41 @@
+openapi: 3.1.0
+info:
+  title: PAI-MEI API
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      security: []
+      responses:
+        '200': {description: Service health}
+  /v1/operations:
+    post:
+      security: [{bearerAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/OperationEnvelope'}
+      responses:
+        '200': {description: Operation confirmed}
+        '400': {description: Invalid request}
+        '401': {description: Authentication required}
+        '403': {description: Permission denied}
+        '409': {description: Conflict}
+        '501': {description: Operation unavailable}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer}
+  schemas:
+    OperationEnvelope:
+      type: object
+      required: [contract, contract_version, operation_id, idempotency_key, actor, source, occurred_at, payload]
+      properties:
+        contract: {const: pai-mei/operation}
+        contract_version: {const: '1.0.0'}
+        operation_id: {type: string}
+        idempotency_key: {type: string, minLength: 16}
+        actor: {type: string}
+        source: {type: string}
+        occurred_at: {type: string, format: date-time}
+        payload: {type: object}
