@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pai-mei.dev/schemas/course-manifest/1.0.0",
+  "title": "PAI-MEI Course Manifest",
+  "description": "Manifesto portátil para identificar e validar um pacote educacional PAI-MEI.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "id",
+    "title",
+    "language",
+    "version",
+    "objectives",
+    "modules",
+    "assessment",
+    "progression"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "pai-mei/course-manifest"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "objectives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "required"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "depends_on": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preregistration",
+        "passing_criteria"
+      ],
+      "properties": {
+        "preregistration": {
+          "enum": [
+            "required",
+            "optional",
+            "not_applicable"
+          ]
+        },
+        "passing_criteria": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rubric_uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "progression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gate",
+        "retention",
+        "transfer"
+      ],
+      "properties": {
+        "gate": {
+          "type": "boolean"
+        },
+        "retention": {
+          "type": "boolean"
+        },
+        "transfer": {
+          "type": "boolean"
+        }
+      }
+    },
+    "extensions": {
+      "type": "object"
+    }
+  }
+}
