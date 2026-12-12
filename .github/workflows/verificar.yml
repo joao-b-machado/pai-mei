@@ -1,5 +1,5 @@
 # Verificador da escola (motor/versionamento.md, seção 9.7).
-# Roda em todo push e PR. Só a biblioteca padrão do Python: segundos por execução.
+# Roda em todo push e PR.
 name: verificar
 
 on:
@@ -12,14 +12,18 @@ permissions:
 jobs:
   verificar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Verificador
+      - name: Verificador da escola
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: python3 ferramentas/verificar.py --base "$BASE"
-      - name: Testes das ferramentas
+      - name: Testes das ferramentas legadas
         run: python3 -m unittest discover -s ferramentas/testes
+      - name: Testes de conformidade e contratos interoperáveis
+        run: python3 -m unittest discover -s tests/conformance
+      - name: Compilar módulos Python novos
+        run: python3 -m compileall -q core services cli tests/conformance
