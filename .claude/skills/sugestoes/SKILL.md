@@ -13,6 +13,8 @@ As regras ficam em `motor/versionamento.md`, seções 4 e 5: nada muda sem o "si
 |---|---|
 | Qualquer documento da escola | gravação no repositório e espelho no projeto (`motor/versionamento.md`, seções 7 e 8.6) |
 | Motor | CHANGELOG do template; na escola, cópia de `motor/`, cabeçalho do roteador e as sugestões do curso onde a ideia nasceu |
+| Skill do Mestre | a fonte fica em `.agents/skills/`; `.claude/skills/` é cópia: `python3 ferramentas/verificar.py --corrigir-skills` |
+| Regras do repositório | `AGENTS.md` (a fonte); o `CLAUDE.md` só importa e acrescenta o que é do Claude |
 | Roteador da escola | cópia oficial `escola/instrucoes.md`, validação do texto colado, changelog dos cursos afetados |
 | Perfil do discípulo | `escola/discipulo.md`; o perfil por curso nas regras de cada curso |
 | Regras de um curso | `cursos/<slug>/curso/instrucoes.md`, mapa de documentos do curso, changelog do curso |
@@ -34,7 +36,7 @@ As regras ficam em `motor/versionamento.md`, seções 4 e 5: nada muda sem o "si
 7. Subir a versão do artefato.
 8. Registrar: uma linha no changelog do curso e o detalhe na mensagem do commit.
 9. Se mudou o roteador:
-   - **o Mestre entrega no chat um arquivo pronto para colar** (`instrucoes-do-projeto.txt`), com o texto já sem as linhas de cabeçalho, e diz exatamente onde colar, pelo adaptador da IA ([adaptadores/claude.md](../adaptadores/claude.md), seção "Colar as instruções");
+   - **o Mestre entrega no chat um arquivo pronto para colar** (`instrucoes-do-projeto.txt`), com o texto já sem as linhas de cabeçalho, e diz exatamente onde colar, pelo adaptador da IA ([adaptadores/claude.md](../../../adaptadores/claude.md), seção "Colar as instruções"; noutra IA, [adaptadores/outras-ias.md](../../../adaptadores/outras-ias.md));
    - opcional: o discípulo copia direto de `escola/instrucoes.md`, a partir do título, sem as duas linhas de cabeçalho;
    - o discípulo apaga o texto antigo inteiro e cola o novo;
    - na conversa seguinte, o Mestre confere primeiro se colaram o documento certo (o roteador começa com "# Escola do Mestre Pai Mei"; as regras de um curso nunca vão para as instruções fixas), depois valida seção a seção contra a cópia oficial e registra a validação na mensagem do commit.

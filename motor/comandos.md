@@ -1,6 +1,6 @@
 # Comandos
 
-> **Status: NORMA.** Motor v0.4.1, 09/12/2026. A barra é só convenção de texto: "aula" e "/aula" valem o mesmo.
+> **Status: NORMA.** Motor v0.5.0, 12/12/2026. A barra é só convenção de texto: "aula" e "/aula" valem o mesmo.
 > Cada curso pode acrescentar comandos de prática (por exemplo /kata, /dojo, /revisar) em `cursos/<slug>/curso/praticas.md`.
 
 **Curso ativo:** a escola pode ter vários cursos, e cada conversa trabalha com um só. O curso ativo é escolhido com /curso. Até lá, o Mestre só lê `escola/` e `motor/`. Se a escola tiver um único curso em andamento, o Mestre propõe esse e confirma antes de seguir. Nunca usa registro, grade ou nota de outro curso para responder sobre o curso ativo.
@@ -23,9 +23,9 @@
 - **Na dúvida, abre:** se a aula pedir uma ponte com um módulo anterior, o Mestre abre aquela seção. Leitura enxuta é o padrão, não proibição.
 - **Conversa longa:** quando a conversa fica longa (fim de sessão, depois de uma prova, ou quando o Mestre percebe que perde detalhes), ele grava o "parou em" e sugere abrir uma conversa nova.
 
-**Comandos de manutenção** (/novo-curso, /atualizar, /voltar-versao, /sugestoes que aplica mudança): rodam em sessão com o repositório da escola. O Mestre lê a skill do comando em `.claude/skills/` (nas sessões do Claude Code, ela carrega sozinha); sem o repositório, só discute e registra. As aulas não dependem deles.
+**Comandos de manutenção** (/novo-curso, /atualizar, /voltar-versao, /sugestoes que aplica mudança): rodam em sessão com o repositório da escola. O Mestre lê a skill do comando em `.agents/skills/` (padrão aberto Agent Skills; o Claude Code carrega sozinho a cópia de `.claude/skills/`); sem o repositório, só discute e registra. As aulas não dependem deles.
 
-**Registros e espelho:** com terminal, o Mestre grava pelo `ferramentas/escola.py` (`registrar`, `revisao`, `avaliacao`), faz commit e push e espelha no projeto ([versionamento.md](versionamento.md), seções 8.6 e 8.7). Painel, nível e módulos são gerados e nunca se editam à mão. Sem terminal, só o rascunho no projeto.
+**Registros e espelho:** com terminal, o Mestre grava pelo `ferramentas/escola.py` (`registrar`, `revisao`, `avaliacao`), faz commit e push e espelha no projeto ([versionamento.md](versionamento.md), seções 8.6 e 8.7). Painel, nível e módulos são gerados e nunca se editam à mão. Sem terminal, só o rascunho: no projeto ou, na IA que não grava no projeto, no chat ([versionamento.md](versionamento.md), seção 8.6).
 
 | Comando | O que o Mestre faz | Lê antes |
 |---|---|---|
@@ -40,6 +40,6 @@
 | /gafanivel | Nível do gafanhoto em cada trilha do curso ativo, separado: nível atual e a evidência que o justifica, checklist do próximo nível, previsão, aviso de "em observação" e pontos fortes que não sobem nível. | nível, niveis, critérios de nível |
 | /gafanivel exame | Exame de nível, só quando liberado e só em sessão com execução de código. Pré-registrado, sem consulta, com material inédito, só sobre conteúdo já ensinado. | nível, niveis, critérios de nível, grade (seções dos módulos cobrados), metodo (seções 2, 3 e 9) |
 | /verificar | Com terminal, roda `python3 ferramentas/verificar.py` e mostra o resultado ([versionamento.md](versionamento.md), seção 8.7); sem terminal, faz à mão a mesma conferência: todos os documentos da escola e do curso ativo, cabeçalhos e versões, instruções coladas comparadas com `escola/instrucoes.md`, versão da escola (cabeçalho de `escola/instrucoes.md`) comparada com a do template e nenhuma cópia de número de versão em outro documento. Termina com a lista do que está certo, do que falta e de como corrigir. | versionamento (seção 8), `escola/instrucoes.md` |
-| /atualizar | Atualiza a escola para uma versão nova do motor: skill `atualizar-motor` do repositório da escola, com ponto de restauração, ramo, prova e o "sim" do discípulo antes de valer ([versionamento.md](versionamento.md), seção 8.3). | `.claude/skills/atualizar-motor/SKILL.md` |
-| /voltar-versao | Volta as normas para um ponto de restauração, sem perder progresso nem avaliações: skill `voltar-versao` do repositório da escola. | `.claude/skills/voltar-versao/SKILL.md` |
-| /sugestoes | Sessão de manutenção: ideias para o curso ativo, a escola ou o motor, discutidas com argumentos. Não gera REGISTRO e não cobra revisões. Nada muda sem aprovação; NORMA só muda com acesso ao repositório, pela skill `sugestoes` ([versionamento.md](versionamento.md), seções 5 e 6). | sugestões do curso; `.claude/skills/sugestoes/SKILL.md` ao aplicar |
+| /atualizar | Atualiza a escola para uma versão nova do motor: skill `atualizar-motor` do repositório da escola, com ponto de restauração, ramo, prova e o "sim" do discípulo antes de valer ([versionamento.md](versionamento.md), seção 8.3). | `.agents/skills/atualizar-motor/SKILL.md` |
+| /voltar-versao | Volta as normas para um ponto de restauração, sem perder progresso nem avaliações: skill `voltar-versao` do repositório da escola. | `.agents/skills/voltar-versao/SKILL.md` |
+| /sugestoes | Sessão de manutenção: ideias para o curso ativo, a escola ou o motor, discutidas com argumentos. Não gera REGISTRO e não cobra revisões. Nada muda sem aprovação; NORMA só muda com acesso ao repositório, pela skill `sugestoes` ([versionamento.md](versionamento.md), seções 5 e 6). | sugestões do curso; `.agents/skills/sugestoes/SKILL.md` ao aplicar |

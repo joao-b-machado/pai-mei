@@ -9,6 +9,7 @@ Uso:
     python3 ferramentas/verificar.py               # confere o repositório
     python3 ferramentas/verificar.py --base <sha>  # também as regras de mudança (PR ou push)
     python3 ferramentas/verificar.py --instalar    # liga o hook de pre-push neste clone
+    python3 ferramentas/verificar.py --corrigir-skills  # refaz a cópia .claude/skills a partir de .agents/skills
 
 Saída: 0 se tudo passou, 1 se alguma checagem falhou.
 Exceção a uma checagem só com o "sim" do discípulo, no arquivo .verificar-excecoes
@@ -112,6 +113,9 @@ def dir_motor() -> Path:
     return RAIZ / "projeto" / "motor" if (RAIZ / "projeto" / "motor").is_dir() else RAIZ / "motor"
 
 
+FONTE_SKILLS = RAIZ / ".agents" / "skills"   # padrão aberto Agent Skills (Codex, Gemini CLI, Devin, Copilot)
+COPIA_SKILLS = RAIZ / ".claude" / "skills"   # o Claude Code só lê esta pasta
+
 SKILLS = ["conferir-escola", "registrar-sessao", "avaliacao-pre-registrada", "revisao-espacada",
           "novo-curso", "sugestoes", "atualizar-motor", "voltar-versao"]
 
@@ -204,8 +208,8 @@ def checar_estrutura(r: Resultado) -> None:
         if not (motor / a).exists():
             r.falha("estrutura", rel(motor / a), "arquivo do motor ausente")
     for s in SKILLS:
-        if not (RAIZ / ".claude" / "skills" / s / "SKILL.md").exists():
-            r.falha("estrutura", f".claude/skills/{s}/SKILL.md", "skill do Mestre ausente (motor/comandos.md)")
+        if not (FONTE_SKILLS / s / "SKILL.md").exists():
+            r.falha("estrutura", f".agents/skills/{s}/SKILL.md", "skill do Mestre ausente (motor/comandos.md)")
     if eh_template():
         for a in ("CHANGELOG.md", "VERSOES.md", "criar-curso.md", "cartucho/escola/instrucoes.md"):
             if not (RAIZ / a).exists():
@@ -264,6 +268,9 @@ RE_SEGREDOS = [
     ("token do Slack", re.compile(r"xox[abprs]-[A-Za-z0-9\-]{10,}")),
     ("chave privada", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
     ("ANTHROPIC_API_KEY com valor", re.compile(r"ANTHROPIC_API_KEY\s*=\s*['\"]?[A-Za-z0-9_\-]{8,}")),
+    ("chave da OpenAI", re.compile(r"sk-(?:proj|svcacct|admin)-[A-Za-z0-9_\-]{20,}")),
+    ("chave do Google", re.compile(r"AIza[0-9A-Za-z_\-]{35}")),
+    ("chave de API com valor", re.compile(r"(?:OPENAI|GEMINI|GOOGLE)_API_KEY\s*=\s*['\"]?[A-Za-z0-9_\-]{8,}")),
 ]
 
 
@@ -426,6 +433,136 @@ def checar_template(r: Resultado, base: str | None) -> None:
         )
 
 
+# ------------------------------------- 8. skills e regras do repositório (v0.5.0)
+
+RE_NOME_SKILL = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+
+def frontmatter(texto: str) -> dict[str, str] | None:
+    """Lê o frontmatter YAML simples de um SKILL.md (chave: valor numa linha)."""
+    linhas = texto.split("\n")
+    if not linhas or linhas[0].strip() != "---":
+        return None
+    campos: dict[str, str] = {}
+    for linha in linhas[1:]:
+        if linha.strip() == "---":
+            return campos
+        m = re.match(r"^([a-z][a-z-]*):\s*(.*)$", linha)
+        if m:
+            campos[m.group(1)] = m.group(2).strip().strip('"').strip("'")
+    return None
+
+
+def arquivos_de(pasta: Path) -> dict[str, bytes]:
+    if not pasta.is_dir():
+        return {}
+    return {p.relative_to(pasta).as_posix(): p.read_bytes() for p in sorted(pasta.rglob("*"))
+            if p.is_file() and "__pycache__" not in p.parts}
+
+
+def checar_skills(r: Resultado) -> None:
+    """Skills seguem a especificação Agent Skills, e .claude/skills é cópia fiel de .agents/skills."""
+    r.feitas.append("skills")
+    for pasta in (FONTE_SKILLS, COPIA_SKILLS):
+        for sk in sorted(pasta.glob("*/SKILL.md")):
+            c = rel(sk)
+            fm = frontmatter(ler(sk))
+            if fm is None:
+                r.falha("skills", c, "sem frontmatter (--- name/description ---) da especificação Agent Skills")
+                continue
+            nome, desc = fm.get("name", ""), fm.get("description", "")
+            if nome != sk.parent.name:
+                r.falha("skills", c, f"name \"{nome}\" diferente da pasta \"{sk.parent.name}\" (agentskills.io/specification)")
+            elif not RE_NOME_SKILL.match(nome) or len(nome) > 64:
+                r.falha("skills", c, "name só com minúsculas, números e hífen simples, até 64 caracteres")
+            if not 1 <= len(desc) <= 1024:
+                r.falha("skills", c, f"description com {len(desc)} caracteres (de 1 a 1024)")
+    fonte, copia = arquivos_de(FONTE_SKILLS), arquivos_de(COPIA_SKILLS)
+    for nome, dados in fonte.items():
+        if nome not in copia:
+            r.falha("skills", f".claude/skills/{nome}", "falta na cópia: rode verificar.py --corrigir-skills")
+        elif copia[nome] != dados:
+            r.falha("skills", f".claude/skills/{nome}", "difere de .agents/skills (a fonte): rode verificar.py --corrigir-skills")
+    for d in sorted({n.split("/", 1)[0] for n in copia} - {n.split("/", 1)[0] for n in fonte}):
+        r.aviso("skills", f".claude/skills/{d}", "skill só no Claude: mova para .agents/skills para valer em qualquer agente")
+
+
+def corrigir_skills() -> int:
+    if not FONTE_SKILLS.is_dir():
+        print("Não há .agents/skills/ neste repositório.")
+        return 1
+    n = 0
+    for nome, dados in arquivos_de(FONTE_SKILLS).items():
+        destino = COPIA_SKILLS / nome
+        if not destino.exists() or destino.read_bytes() != dados:
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_bytes(dados)
+            n += 1
+    print(f"Cópia .claude/skills atualizada a partir de .agents/skills: {n} arquivo(s).")
+    return 0
+
+
+def checar_agentes(r: Resultado) -> None:
+    """AGENTS.md é a regra do repositório para qualquer agente; o CLAUDE.md só importa."""
+    r.feitas.append("agentes")
+    agents, claude = RAIZ / "AGENTS.md", RAIZ / "CLAUDE.md"
+    if not agents.exists():
+        r.falha("agentes", "AGENTS.md", "regras do repositório ausentes: AGENTS.md é o arquivo que qualquer agente lê (cartucho/escola/AGENTS.md)")
+    elif "{{" in re.sub(r"`[^`]*`", "", ler(agents)):
+        r.falha("agentes", "AGENTS.md", "marcador {{...}} sobrando")
+    if claude.exists() and "@AGENTS.md" not in [l.strip() for l in ler(claude).splitlines()]:
+        r.falha("agentes", "CLAUDE.md", "sem a linha \"@AGENTS.md\": as regras ficam no AGENTS.md, e o CLAUDE.md só importa e acrescenta o que é do Claude")
+
+
+# ------------------------------------------- 9. links relativos e âncoras (v0.5.0)
+
+RE_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+# Documentos do template; os do projeto (projeto/) usam caminhos a partir da raiz do projeto.
+COM_LINK = ("motor/*", "adaptadores/*", "cartucho/*", ".agents/skills/*", ".claude/skills/*",
+            "criar-curso.md", "comece-aqui.md", "README.md", "AGENTS.md", "CLAUDE.md")
+
+
+def ancoras(p: Path, cache: dict[Path, set[str]]) -> set[str]:
+    """Âncoras no formato do GitHub: minúsculas, sem pontuação, espaço vira hífen."""
+    if p not in cache:
+        vistas: dict[str, int] = {}
+        saida = set()
+        for m in re.finditer(r"^#{1,6}\s+(.+?)\s*#*\s*$", ler(p), re.M):
+            texto = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", m.group(1)).replace("`", "").lower()
+            slug = re.sub(r"[^\w\- ]", "", texto).replace(" ", "-")
+            n = vistas.get(slug, 0)
+            vistas[slug] = n + 1
+            saida.add(slug if n == 0 else f"{slug}-{n}")
+        cache[p] = saida
+    return cache[p]
+
+
+def checar_links(r: Resultado) -> None:
+    """Link relativo aponta para arquivo que existe e, com #, para um título que existe.
+
+    Só no template: na escola, esses documentos são cópias, e o motor pode morar em projeto/motor/.
+    """
+    if not eh_template():
+        return
+    r.feitas.append("link")
+    cache: dict[Path, set[str]] = {}
+    for p in arquivos_versionados():
+        c = rel(p)
+        if p.suffix != ".md" or not any(fnmatch.fnmatch(c, g) for g in COM_LINK):
+            continue
+        for n, linha in enumerate(ler(p).splitlines(), 1):
+            for m in RE_LINK.finditer(linha):
+                alvo = m.group(1)
+                if alvo.startswith(("http://", "https://", "mailto:", "<")) or "{{" in alvo:
+                    continue
+                caminho, _, ancora = alvo.partition("#")
+                destino = (p.parent / caminho).resolve() if caminho else p.resolve()
+                if not destino.exists():
+                    r.falha("link", f"{c}:{n}", f"link para {caminho}, que não existe")
+                elif ancora and destino.suffix == ".md" and ancora not in ancoras(destino, cache):
+                    r.falha("link", f"{c}:{n}", f"âncora #{ancora} não existe em {rel(destino)}")
+
+
 # ------------------------------------------------------------------ main
 
 
@@ -441,9 +578,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--base", help="commit de base para as regras de mudança (PR ou push)")
     ap.add_argument("--instalar", action="store_true", help="liga o hook de pre-push neste clone")
+    ap.add_argument("--corrigir-skills", action="store_true", help="refaz .claude/skills a partir de .agents/skills")
     args = ap.parse_args()
     if args.instalar:
         return instalar()
+    if args.corrigir_skills:
+        return corrigir_skills()
 
     r = Resultado()
     checar_estrutura(r)
@@ -453,6 +593,9 @@ def main() -> int:
     checar_segredos(r)
     checar_referencias(r)
     checar_avaliacoes(r)
+    checar_skills(r)
+    checar_agentes(r)
+    checar_links(r)
     checar_template(r, args.base)
 
     tipo = "template" if eh_template() else "escola"

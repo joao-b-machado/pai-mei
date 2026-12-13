@@ -22,7 +22,7 @@ Um curso só é montado depois de uma entrevista com o discípulo. Roteiro em [c
 - **Do jeito que o discípulo precisa.** Iniciante ganha o "hello world turbinado": o Mestre faz o andaime pesado e o discípulo aprende o que importa para o objetivo dele. Intermediário e avançado ganham o método completo.
 - **Fontes com link.** Nada inventado; o que não foi verificado fica marcado "a verificar".
 - **Método com base em pesquisa.** Pré-teste, prática de recuperação, revisão espaçada, exemplos resolvidos com esvanecimento, avaliação pré-registrada. Referências em [motor/metodo.md](motor/metodo.md).
-- **Qualquer IA.** O motor é markdown puro. O que depende de uma capacidade extra tem alternativa em [motor/capacidades.md](motor/capacidades.md).
+- **Qualquer IA, por padrões abertos.** O motor é Markdown, JSON e Python só com a biblioteca padrão. As regras do repositório ficam em `AGENTS.md` e os procedimentos em Agent Skills (`.agents/skills/`), formatos que Claude Code, Codex, Gemini CLI e Devin leem. Cada sessão roda num de três modos (conversa, execução, repositório), e o que depende de uma capacidade extra tem alternativa em [motor/capacidades.md](motor/capacidades.md). Uma IA nova passa pela [prova de compatibilidade](adaptadores/prova-de-compatibilidade.md) antes de dar aula.
 - **Privacidade e segurança.** Nada de dados ou máquinas do trabalho, nada de dados pessoais reais, nenhuma senha fora do computador do discípulo, repositórios da escola sempre privados. Regras em [motor/seguranca.md](motor/seguranca.md).
 
 ## Estrutura
@@ -38,16 +38,18 @@ motor/                  regras genéricas (NORMA de todo curso)
   capacidades.md        o que cada regra exige da IA e o que fazer sem isso
   seguranca.md          dados, segredos e privacidade
 cartucho/               modelos com marcadores {{...}}
-  escola/               esqueleto da escola: roteador, perfil do discípulo, índice de cursos
+  escola/               esqueleto da escola: roteador, perfil do discípulo, índice de cursos, AGENTS.md e CLAUDE.md da escola
   curso/                regras do curso, grade, práticas, biblioteca, critérios de nível
   registro/             sugestões abertas, diário de transferência (sob demanda); painel e nível são gerados
   historico/            changelog do curso (vive no repositório da escola, fora do projeto)
-ferramentas/            escola.py (registros, avaliação, agenda, novo curso, atualizar), verificar.py, schemas, testes
-.claude/skills/         skills de manutenção do Mestre (novo curso, atualizar, voltar versão, sugestões) e de sessão
+ferramentas/            escola.py (registros, avaliação, agenda, novo curso, atualizar), verificar.py, mcp_escola.py (MCP local), schemas, testes
+.agents/skills/         skills do Mestre no padrão aberto Agent Skills: manutenção (novo curso, atualizar, voltar versão, sugestões) e sessão
+.claude/skills/         cópia de .agents/skills (o Claude Code só lê esta pasta); o verificador confere
+AGENTS.md, CLAUDE.md    regras para agentes que mexem no template (o CLAUDE.md só importa o AGENTS.md)
 texto-de-partida.txt    texto das instruções do projeto antes do primeiro curso, pronto para colar
 comece-aqui.md          guia de instalação para o discípulo novo, entregue a qualquer conversa com a Claude
 criar-curso.md          roteiro do /novo-curso
-adaptadores/            como instalar a escola em cada IA
+adaptadores/            como instalar a escola em cada IA e a prova de compatibilidade
 CHANGELOG.md            versões do motor
 ```
 
@@ -60,7 +62,7 @@ CHANGELOG.md            versões do motor
 2. Conecte o repositório ao Mestre (seção abaixo).
 3. Siga [criar-curso.md](criar-curso.md): a IA conduz a entrevista, monta a grade e grava o primeiro curso.
 4. Para mais cursos, abra uma conversa no mesmo projeto com `/novo-curso`. Para estudar, `/curso <slug>` e `/aula`.
-5. Instale conforme o adaptador: [Claude](adaptadores/claude.md) ou [outras IAs](adaptadores/outras-ias.md).
+5. Instale conforme o adaptador: [Claude](adaptadores/claude.md) ou [outras IAs](adaptadores/outras-ias.md) (Codex, ChatGPT, Gemini, Devin numa conta pessoal), depois da [prova de compatibilidade](adaptadores/prova-de-compatibilidade.md).
 
 ## Conectar o GitHub ao Mestre
 

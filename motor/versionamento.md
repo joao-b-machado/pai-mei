@@ -1,6 +1,6 @@
 # Versionamento e mudanças
 
-> **Status: NORMA.** Motor v0.4.1, 09/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
+> **Status: NORMA.** Motor v0.5.0, 12/12/2026. Ler em toda sessão /sugestoes e antes de qualquer mudança no motor, na escola ou num curso.
 
 ## 1. Status dos documentos
 
@@ -37,7 +37,7 @@ cursos/<slug>/
   registro/             painel, módulos, nível, sugestões abertas e os registros próprios do curso
 ```
 
-No repositório da escola: `estado/<slug>/` (o estado de cada curso em JSON, fonte do painel, do nível e dos módulos), `projeto/` (os documentos do projeto, com os mesmos caminhos), `projeto/instrucoes-coladas.md`, `avaliacoes/<slug>/…`, `historico/<slug>/` (changelog do curso e sugestões fechadas, que não ficam no projeto) e o arquivo de regras do agente de terminal na raiz. Escolas anteriores à v0.2.24 podem manter o changelog em `cursos/<slug>/historico/`. Repositórios de laboratório de cada curso ficam à parte, também privados.
+No repositório da escola: `estado/<slug>/` (o estado de cada curso em JSON, fonte do painel, do nível e dos módulos), `projeto/` (os documentos do projeto, com os mesmos caminhos), `projeto/instrucoes-coladas.md`, `avaliacoes/<slug>/…`, `historico/<slug>/` (changelog do curso e sugestões fechadas, que não ficam no projeto), `rascunhos/` (rascunho de sessão sem terminal vindo de outra IA, até ser aplicado; seção 8.6) e, na raiz, as regras do repositório para qualquer agente: `AGENTS.md`, padrão aberto lido pelo Codex, pelo Gemini CLI, pelo Devin e pelo Claude Code; o `CLAUDE.md` só importa o `AGENTS.md` e acrescenta o que é do Claude. As skills do Mestre ficam em `.agents/skills/` (padrão aberto Agent Skills), com cópia em `.claude/skills/`, porque o Claude Code só lê essa pasta. Escolas anteriores à v0.2.24 podem manter o changelog em `cursos/<slug>/historico/`. Repositórios de laboratório de cada curso ficam à parte, também privados.
 
 **Motor congelado (escolas criadas a partir da v0.2.8):** o repositório da escola nasce do template com **Use this template**, privado. Na raiz ficam a cópia do template na versão do dia (`motor/`, `cartucho/`, `criar-curso.md`, `escola/` com os modelos, `adaptadores/`, `CHANGELOG.md`). Essa cópia é NORMA: ninguém edita, e a versão dela é a primeira linha da tabela (a mais recente) do `CHANGELOG.md` da raiz. O conhecimento do projeto lê esse repositório, e não o template público.
 - Os arquivos de `cartucho/`, inclusive os modelos da escola em `cartucho/escola/`, são **modelos** (têm `{{...}}`); a partir da v0.2.24, nenhum modelo ocupa o caminho de um documento real. Os documentos reais da escola e dos cursos ficam em `projeto/` e, os registros, em `estado/`; o projeto da IA os espelha.
@@ -62,7 +62,7 @@ No repositório da escola: `estado/<slug>/` (o estado de cada curso em JSON, fon
 | Regras do curso | Cabeçalho de `cursos/<slug>/curso/instrucoes.md` |
 | Grade do curso | Cabeçalho de `cursos/<slug>/curso/grade.md` |
 
-**Versão num lugar só.** Cada número de versão vive só no lugar desta tabela. Nenhum outro documento o copia: painel, regras do curso, arquivos de módulo e o `CLAUDE.md` da escola apontam para a fonte, não repetem o número. Cópia que não existe não envelhece. A exceção é o histórico (changelog do curso, mensagens de commit), que registra a versão aplicada em cada data e não muda depois.
+**Versão num lugar só.** Cada número de versão vive só no lugar desta tabela. Nenhum outro documento o copia: painel, regras do curso, arquivos de módulo e o `AGENTS.md` da escola apontam para a fonte, não repetem o número. Cópia que não existe não envelhece. A exceção é o histórico (changelog do curso, mensagens de commit), que registra a versão aplicada em cada data e não muda depois.
 
 **Motor (0.y.z, antes da v1.0):** o número do meio sobe com funcionalidade nova ou migração; o último, só com correção sem migração. Junte as mudanças: uma versão por sessão de manutenção, não por PR, porque cada versão custa um `/atualizar` em cada escola. O verificador recusa migração que só sobe o último número. Nos artefatos de cada curso (regras, grade):
 
@@ -75,7 +75,7 @@ No repositório da escola: `estado/<slug>/` (o estado de cada curso em JSON, fon
 - **Nada muda sem o "sim" do discípulo.** O Mestre argumenta, inclusive contra, e explica o custo; quem decide é o discípulo.
 - **Ideia nova** vai para as sugestões do curso ativo como **aberta**; ideia da escola ou do motor vai para as sugestões do curso em que nasceu, marcada "escola" ou "template". Antes de aceitar, o Mestre confere se ela já existe (motor, grade, práticas, sugestões recusadas).
 - **Mudança de NORMA só em sessão com acesso ao repositório.** Sem acesso, a ideia é discutida e registrada como aberta.
-- **Como aplicar** (matriz de impacto, passo a passo, formatos de changelog, commit e item de sugestão): skill `sugestoes` do repositório da escola (`.claude/skills/sugestoes/SKILL.md`). Mudança genérica vai para o motor, no template, e a escola atualiza a sua cópia.
+- **Como aplicar** (matriz de impacto, passo a passo, formatos de changelog, commit e item de sugestão): skill `sugestoes` do repositório da escola (`.agents/skills/sugestoes/SKILL.md`). Mudança genérica vai para o motor, no template, e a escola atualiza a sua cópia.
 - **Roteador mudou:** o Mestre entrega no chat o `instrucoes-do-projeto.txt`, pronto para colar, e valida seção a seção na conversa seguinte.
 
 ## 6. Sessão /sugestoes
@@ -115,7 +115,7 @@ Rápida e leve, antes do curso ativo, em toda sessão: confere a presença dos a
    - **Versão diferente:** avisa e indica o `/verificar`.
    - **Texto de partida numa escola que já tem curso:** para e entrega o roteador.
    - **Verificador:** se a sessão tem o repositório, olha o resultado do último CI do ramo principal (seção 8.7). Vermelho: avisa numa linha e corrige antes de gravar qualquer coisa nova. A aula segue; o verificador nunca trava a aula, só a gravação.
-   - **Cópia de versão:** se o painel, as regras do curso ativo ou o `CLAUDE.md` da escola citam um número de versão do motor ou do roteador (documento anterior à v0.2.29), o Mestre não usa esse número: a versão é a da fonte (seção 8.1). No painel, que é registro do Mestre, tira o número na hora; nas regras e no `CLAUDE.md`, deixa a limpeza para o próximo `/atualizar` e avisa numa linha se o número diverge da fonte.
+   - **Cópia de versão:** se o painel, as regras do curso ativo ou o `AGENTS.md` da escola (o `CLAUDE.md`, antes da v0.5.0) citam um número de versão do motor ou do roteador (documento anterior à v0.2.29), o Mestre não usa esse número: a versão é a da fonte (seção 8.1). No painel, que é registro do Mestre, tira o número na hora; nas regras do curso e do repositório, deixa a limpeza para o próximo `/atualizar` e avisa numa linha se o número diverge da fonte.
 3. **Espelho:** se a sessão tem o repositório da escola ligado (ou consegue ligá-lo), confere a base e um rascunho pendente (seção 8.6). Sem o repositório, segue só com o projeto e grava o rascunho no fim.
 4. **Versão nova:** no máximo uma vez por semana (a data da última consulta fica no painel, na linha "Template consultado em", só com a data), se conseguir ler o `CHANGELOG.md` do template, compara a primeira linha dele com a versão da escola (seção 8.1). Havendo versão nova, só **avisa numa linha**, com a compatibilidade, e pergunta se o discípulo quer atualizar agora, no fim do módulo ou depois. Não insiste: o aviso volta no máximo uma vez por semana. Sem acesso à web, pula este item em silêncio.
 
@@ -123,7 +123,7 @@ Tudo certo, a conferência não gera mensagem: a sessão segue.
 
 ### 8.3 Atualizar (`/atualizar`) e voltar de versão (`/voltar-versao`)
 - **Princípio:** sempre com ponto de restauração, num ramo, com prova (verificador e testes verdes) e só depois do "sim" do discípulo. No meio de um módulo, só compatibilidade **total**; migração ou quebra espera o fim do módulo, salvo pedido expresso. Voltar de versão nunca apaga o que o discípulo fez depois, nem reescreve o histórico.
-- **Como:** skills `atualizar-motor` e `voltar-versao` do repositório da escola (`.claude/skills/`), que usam o `escola.py atualizar`.
+- **Como:** skills `atualizar-motor` e `voltar-versao` do repositório da escola (`.agents/skills/`), que usam o `escola.py atualizar`.
 - **Sem acesso de escrita** (plano Free ou sessão sem repositório): a conferência e o aviso de versão funcionam; atualizar e voltar viram passo a passo guiado ([capacidades.md](capacidades.md)). Sem ponto de restauração confirmado, o Mestre não atualiza.
 
 ### 8.6 Espelho do projeto (repositório → projeto)
@@ -134,6 +134,8 @@ O repositório é a fonte; o projeto da IA, espelho de mão única. Vale onde a 
 **Depois de cada push que muda `projeto/`:** o Mestre leva ao projeto os documentos cujo hash difere da base, confere o hash devolvido e grava a base `sincronizada`. Se não der para espelhar agora, a base fica `pendente-projeto`, e a próxima conversa no projeto faz isso no início.
 
 **Sessão sem terminal** (sem rodar o `escola.py`): o Mestre ensina normalmente, mas não altera documento nenhum do projeto. No fim, grava no projeto `cursos/<slug>/registro/rascunho.md`, com a entrada do `registrar` num bloco `json`. A próxima sessão com terminal lê o rascunho, roda `escola.py registrar`, espelha e apaga o rascunho. A conferência de início sempre procura um rascunho pendente.
+
+**Rascunho portátil** (IA que não grava documentos no projeto, como a maioria fora do Claude): o Mestre entrega no chat a entrada do `registrar`, num bloco `json`, e diz o nome do arquivo: `rascunhos/<slug>-<aaaa-mm-dd>.json`. O discípulo grava esse arquivo no repositório pela página do GitHub (**Add file → Create new file**) ou cola o bloco na próxima sessão com terminal. O `escola.py conferir` lista os rascunhos de `rascunhos/`; a sessão com terminal aplica cada um pelo `registrar` e o apaga no mesmo commit.
 
 **Na CLI do discípulo** (Claude Code no computador, com a escola clonada), sem acesso ao projeto: grava pelo `escola.py`, faz commit e push, e deixa a base `pendente-projeto`. A próxima conversa no projeto espelha.
 
@@ -153,18 +155,23 @@ O que é mecânico não depende da memória do Mestre. O Mestre decide; o script
 | `migrar` | converte registros em Markdown (motor anterior à v0.3.0) para o estado, com prova de identidade |
 | `atualizar` | aplica uma versão nova do motor (seção 8.3) |
 
-Os schemas do estado e da entrada do `registrar` ficam em `ferramentas/schemas/`. Nas sessões do Claude Code, cada comando tem uma skill em `.claude/skills/`, que o agente carrega quando precisa.
+Os schemas do estado e da entrada do `registrar` ficam em `ferramentas/schemas/`. Cada comando tem uma skill em `.agents/skills/` (padrão aberto Agent Skills), com cópia em `.claude/skills/` para o Claude Code; o agente carrega a skill quando precisa. Toda gravação do estado é atômica: arquivo temporário, `fsync` e troca de nome, para uma queda no meio nunca deixar JSON pela metade.
+
+**Servidor MCP local** (`ferramentas/mcp_escola.py`): as operações de sessão (`conferir`, `verificar`, revisões, `registrar`, `avaliacao abrir · revelar`) como ferramentas MCP, para clientes que aceitam servidor local por stdio. Sem rede, porta ou token, sem estado próprio (chama o `escola.py`) e sem commit: quem grava no git é o agente, depois do verificador. Manutenção (`novo-curso`, `atualizar`, `migrar`) fica de fora, com as skills. Servidor remoto, exposto na internet, não existe: a escola é privada ([seguranca.md](seguranca.md)).
 
 **Verificador:** `ferramentas/verificar.py` confere o repositório e diz "tudo certo" ou lista as falhas.
 
 | Checagem | O que barra |
 |---|---|
-| `estrutura` | arquivo do motor, da escola ou do curso ausente; roteador sem "Motor vX.Y.Z" no cabeçalho |
+| `estrutura` | arquivo do motor, da escola ou do curso ausente; skill do Mestre ausente em `.agents/skills/`; roteador sem "Motor vX.Y.Z" no cabeçalho |
 | `versao-copiada` | número de versão do motor ou do roteador fora da fonte única (seção 4) |
 | `estado` | estado do curso fora dos schemas de `ferramentas/schemas/` (campo faltando, formato errado, mais de 3 REGISTROs, linha obrigatória do painel ausente); curso sem `estado/` |
 | `gerado` | painel, nível ou módulo diferente do que o estado gera: edição à mão ou `escola.py gerar` esquecido |
 | `sincronia` | base `sincronizada` com hash que não bate, ou documento que a base não conhece |
-| `segredo` | token, chave ou `ANTHROPIC_API_KEY` com valor em qualquer arquivo |
+| `segredo` | token, chave (GitHub, Anthropic, OpenAI, Google, AWS, Slack) ou variável de chave de API com valor em qualquer arquivo |
+| `skills` | skill fora da especificação Agent Skills (`name` igual à pasta, minúsculas e hífen, até 64 caracteres; `description` de 1 a 1024); `.claude/skills/` diferente de `.agents/skills/` (corrige-se com `verificar.py --corrigir-skills`) |
+| `agentes` | `AGENTS.md` ausente ou com marcador sobrando; `CLAUDE.md` sem a linha `@AGENTS.md` |
+| `link` | no template: link relativo para arquivo que não existe ou para âncora (`#título`) que não existe |
 | `referencia` | citação de seção que não existe mais, como as que sobram quando um documento renumera as seções; vale para documentos, skills e ferramentas (registros, histórico e testes ficam de fora) |
 | `avaliacao` | gabarito sem respostas ou correção, hash que não bate, gabarito ou respostas reescritos |
 | `changelog`, `cabecalho`, `compatibilidade`, `semver` | no template: versão fora de ordem, arquivo do motor mudado sem cabeçalho novo, versão "total" que mexe em modelo de registro, migração que só sobe o último número |
@@ -172,7 +179,7 @@ Os schemas do estado e da entrada do `registrar` ficam em `ferramentas/schemas/`
 **Onde roda:**
 - **CI** (`.github/workflows/verificar.yml`): em todo push e PR, no GitHub Actions, com os testes de `ferramentas/testes/`. Falhou, o commit fica vermelho e o dono recebe e-mail.
 - **Hook de pre-push** (`.githooks/pre-push`): antes de cada push, no clone. Liga-se uma vez por clone com `python3 ferramentas/verificar.py --instalar`.
-- **Hook do Claude Code** (`.claude/settings.json` → `ferramentas/hook_claude.py`): antes de um `git push` do agente, roda o verificador; bloqueia `ANTHROPIC_API_KEY` e `claude --bare`; na escola, bloqueia edição à mão em `motor/` e nos registros gerados.
+- **Hook do Claude Code** (`.claude/settings.json` → `ferramentas/hook_claude.py`): antes de um `git push` do agente, roda o verificador; bloqueia `ANTHROPIC_API_KEY` e `claude --bare`; bloqueia edição à mão na cópia `.claude/skills/`; na escola, também em `motor/`, nos registros gerados e nas skills do Mestre. É camada extra do Claude: em qualquer agente, valem o hook de pre-push e o CI.
 
 **Bloqueio no servidor:** onde o plano do GitHub permite proteção de ramo (repositório público, ou privado com plano pago), o ramo principal exige PR e o CI verde, **sem exceção para administradores**: o Mestre age com as credenciais do discípulo, e uma proteção que o administrador atravessa não prende o Mestre. Sem proteção de ramo, valem os hooks e o aviso do CI, e a conferência 9.2 olha o status.
 

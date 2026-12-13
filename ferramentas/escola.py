@@ -89,6 +89,9 @@ def cmd_conferir(args, raiz: Path) -> int:
     if base.exists():
         m = re.search(r"^estado:\s*(.+)$", base.read_text(encoding="utf-8"), re.M)
         print(f"Espelho do projeto: {m.group(1) if m else '?'}")
+    rascunhos = sorted((raiz / "rascunhos").glob("*.json")) if (raiz / "rascunhos").is_dir() else []
+    for r_ in rascunhos:
+        print(f"Rascunho pendente (sessão sem terminal): {r_.relative_to(raiz)}; aplique com registrar --entrada e apague no mesmo commit")
     hoje = args.hoje or E.hoje_iso()
     for slug in E.cursos_com_estado(raiz):
         est = E.carregar(slug, raiz)
@@ -415,6 +418,16 @@ def cmd_novo_curso(args, raiz: Path) -> int:
         saida = raiz / ".saida" / "instrucoes-do-projeto.txt"
         saida.parent.mkdir(exist_ok=True)
         saida.write_text(colar, encoding="utf-8")
+        modelo_agentes = cart / "escola" / "AGENTS.md"
+        if modelo_agentes.exists() and not (raiz / "AGENTS.md").exists():
+            ag = modelo_agentes.read_text(encoding="utf-8").replace("{{idioma}}", esc["idioma"])
+            proprias = "".join(f"- {x}\n" for x in esc.get("regras_globais", []))
+            ag = ag.replace("{{regras próprias da escola ou de um curso}}\n", proprias)
+            if "{{" in re.sub(r"`[^`]*`", "", ag):
+                falhar("o AGENTS.md do cartucho tem marcador que o script não conhece")
+            gravar(raiz / "AGENTS.md", ag)
+        if (cart / "escola" / "CLAUDE.md").exists() and not (raiz / "CLAUDE.md").exists():
+            gravar(raiz / "CLAUDE.md", (cart / "escola" / "CLAUDE.md").read_text(encoding="utf-8"))
     else:
         p = base / "escola" / "cursos.md"
         linhas = p.read_text(encoding="utf-8").split("\n")
@@ -632,7 +645,8 @@ def cmd_avaliacao(args, raiz: Path) -> int:
 
 # -------------------------------------------------------------- atualizar
 
-COPIAS_FERRAMENTAS = ["ferramentas", ".githooks", ".github/workflows/verificar.yml", ".claude/settings.json", ".claude/skills"]
+COPIAS_FERRAMENTAS = ["ferramentas", ".githooks", ".github/workflows/verificar.yml", ".claude/settings.json",
+                      ".agents/skills", ".claude/skills"]
 
 
 def versao_template(tpl: Path) -> str:
@@ -662,6 +676,72 @@ def plano_atualizacao(tpl: Path, raiz: Path) -> list[tuple[Path, Path]]:
     return [(o, d) for o, d in pares if not d.exists() or d.read_bytes() != o.read_bytes()]
 
 
+TITULO_CLAUDE = "# Regras para o Claude neste repositório"
+TITULO_AGENTES = "# Regras para agentes de IA neste repositório"
+VALE_PARA = "Estas regras valem para qualquer agente que leia este arquivo: Claude Code, Codex, Gemini CLI, Devin ou outro."
+LINHA_TRABALHO = ("  - este repositório nunca se liga a conta, organização ou agente do trabalho: "
+                  "qualquer agente que o enxergue passa a seguir estas regras.")
+
+
+def agentes_de_claude(texto: str) -> str:
+    """Converte o CLAUDE.md de uma escola (até a v0.4.1) no AGENTS.md da v0.5.0, sem perder regra própria."""
+    t = texto.replace(TITULO_CLAUDE, TITULO_AGENTES, 1)
+    t = re.sub(r"seguem as skills de `\.claude/skills/`", "seguem as skills de `.agents/skills/` (cópia em `.claude/skills/`, para o Claude Code)", t)
+    t = t.replace("Numa conversa do projeto com este repositório ligado", "Numa conversa do projeto da IA com este repositório ligado")
+    linhas = t.split("\n")
+    if VALE_PARA not in t:
+        # fim do primeiro parágrafo depois do título
+        i = 1
+        while i < len(linhas) and not linhas[i].strip():
+            i += 1
+        while i < len(linhas) and linhas[i].strip():
+            i += 1
+        if i > 1 and not linhas[i - 1].startswith(("-", "#")):
+            linhas[i - 1] = linhas[i - 1].rstrip() + " " + VALE_PARA
+        else:
+            linhas.insert(i, VALE_PARA)
+    if "nunca se liga a conta" not in t:
+        k = next((j for j, l in enumerate(linhas) if l.startswith("- **Segurança**")), None)
+        if k is not None:
+            fim = k + 1
+            while fim < len(linhas) and linhas[fim].startswith("  - "):
+                fim += 1
+            if fim > k + 1 and linhas[fim - 1].endswith("."):
+                linhas[fim - 1] = linhas[fim - 1][:-1] + ";"
+            linhas.insert(fim, LINHA_TRABALHO)
+        else:
+            linhas.append("- **Segurança:**\n" + LINHA_TRABALHO)
+    return "\n".join(linhas)
+
+
+def migrar_regras_repositorio(tpl: Path, raiz: Path, aplicar: bool) -> list[str]:
+    """v0.5.0: AGENTS.md vira a regra do repositório; o CLAUDE.md só importa (padrão aberto AGENTS.md)."""
+    agents, claude = raiz / "AGENTS.md", raiz / "CLAUDE.md"
+    modelo = tpl / "cartucho" / "escola" / "CLAUDE.md"
+    if not modelo.exists():
+        return []
+    texto_claude = claude.read_text(encoding="utf-8") if claude.exists() else ""
+    tem_import = "@AGENTS.md" in [l.strip() for l in texto_claude.splitlines()]
+    acoes = []
+    if not agents.exists():
+        if not texto_claude:
+            return ["aviso: sem AGENTS.md nem CLAUDE.md; crie o AGENTS.md a partir de cartucho/escola/AGENTS.md"]
+        acoes.append("novo: AGENTS.md (convertido do CLAUDE.md da escola: regras próprias preservadas)")
+        if aplicar:
+            agents.write_text(agentes_de_claude(texto_claude), encoding="utf-8")
+        acoes.append("troca: CLAUDE.md (só o import @AGENTS.md e o que é do Claude)")
+        if aplicar:
+            claude.write_text(modelo.read_text(encoding="utf-8"), encoding="utf-8")
+    elif claude.exists() and not tem_import:
+        acoes.append("aviso: AGENTS.md e CLAUDE.md já existem e o CLAUDE.md não importa o AGENTS.md; junte à mão "
+                     "e deixe no CLAUDE.md a linha @AGENTS.md")
+    elif not claude.exists():
+        acoes.append("novo: CLAUDE.md (só o import @AGENTS.md)")
+        if aplicar:
+            claude.write_text(modelo.read_text(encoding="utf-8"), encoding="utf-8")
+    return acoes
+
+
 def cmd_atualizar(args, raiz: Path) -> int:
     tpl = Path(args.template).resolve()
     nova, atual = versao_template(tpl), versao_escola(raiz)
@@ -677,6 +757,8 @@ def cmd_atualizar(args, raiz: Path) -> int:
     migrar = [s for s in cursos_md if not (E.dir_estado(s, raiz) / "curso.json").exists()]
     for s in migrar:
         print(f"  migra: cursos/{s} para estado/{s}/ (registros em JSON)")
+    for a in migrar_regras_repositorio(tpl, raiz, aplicar=False):
+        print(f"  {a}")
     if not args.aplicar:
         print("Simulação. Rode com --aplicar num ramo atualizacao/<versão> (motor/versionamento.md, seção 8.3).")
         return 0
@@ -688,6 +770,7 @@ def cmd_atualizar(args, raiz: Path) -> int:
     for p in obsoletos:
         p.unlink()
     garantir_gitignore(raiz)
+    migrar_regras_repositorio(tpl, raiz, aplicar=True)
     instr = raiz / "projeto" / "escola" / "instrucoes.md"
     if instr.exists() and atual:
         t = instr.read_text(encoding="utf-8")
