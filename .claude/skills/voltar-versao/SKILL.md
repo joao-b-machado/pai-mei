@@ -12,4 +12,4 @@ description: Volta as normas de uma escola do Mestre Pai Mei para um ponto de re
 5. Atualiza o projeto e, se o roteador mudou, entrega o arquivo pronto para colar.
 
 ## Sem acesso de escrita
-Plano Free ou sessão sem repositório: a conferência e o aviso funcionam; atualizar e voltar viram passo a passo guiado, com o Mestre dizendo cada arquivo a trocar e conferindo no fim ([capacidades.md](capacidades.md)). Sem ponto de restauração confirmado, o Mestre não atualiza.
+Plano Free ou sessão sem repositório: a conferência e o aviso funcionam; atualizar e voltar viram passo a passo guiado, com o Mestre dizendo cada arquivo a trocar e conferindo no fim ([motor/capacidades.md](../../../motor/capacidades.md)). Sem ponto de restauração confirmado, o Mestre não atualiza.

@@ -1,6 +1,6 @@
 # Segurança: dados, segredos e privacidade
 
-> **Status: NORMA.** Motor v0.2.0, 08/12/2026. Vale para todo curso e para toda a escola. Nenhum curso afrouxa estas regras; um curso pode apertá-las.
+> **Status: NORMA.** Motor v0.5.0, 12/12/2026. Vale para todo curso e para toda a escola. Nenhum curso afrouxa estas regras; um curso pode apertá-las.
 
 ## 1. Dados e máquinas do trabalho
 
@@ -31,6 +31,8 @@
 - O repositório do template é público e não guarda nada de nenhum discípulo.
 - Repositórios de laboratório dos cursos também são privados e só têm dados sintéticos.
 - O acesso da IA ao repositório usa os mecanismos oficiais de cada ferramenta (aplicativo do GitHub, login do agente). Nenhum token vai para um documento ou para o chat.
+- **O repositório da escola só se liga a contas pessoais do discípulo.** Nunca a conta, organização ou agente do trabalho: o `AGENTS.md` e as skills fazem qualquer agente que enxergue o repositório seguir as regras da escola, e o curso entraria no ambiente do trabalho.
+- A escola nunca vira servidor exposto na internet (por exemplo, um servidor MCP remoto para uma IA na web). O servidor MCP da escola só roda local, por stdio.
 
 ## 5. Opcional do curso: restrição de dados do trabalho
 

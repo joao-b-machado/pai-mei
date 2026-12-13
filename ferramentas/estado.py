@@ -14,7 +14,9 @@ gerados daqui e nunca se editam à mão. Só biblioteca padrão do Python.
 from __future__ import annotations
 
 import json
+import os
 import re
+import tempfile
 from datetime import date, datetime
 from pathlib import Path
 
@@ -63,8 +65,21 @@ def ler_json(p: Path) -> dict:
 
 
 def gravar_json(p: Path, dados: dict) -> None:
+    """Gravação atômica: arquivo temporário na mesma pasta, fsync e troca de nome.
+
+    Uma queda no meio deixa o arquivo antigo inteiro, nunca um JSON pela metade (v0.5.0).
+    """
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    fd, tmp = tempfile.mkstemp(prefix=f".{p.name}.", suffix=".tmp", dir=p.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(dados, ensure_ascii=False, indent=2) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, p)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
 
 
 def cursos_com_estado(raiz: Path = RAIZ) -> list[str]:

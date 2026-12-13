@@ -1,4 +1,4 @@
-# Verificador da escola (motor/versionamento.md, seção 9.7).
+# Verificador da escola (motor/versionamento.md, seção 8.7).
 # Roda em todo push e PR. Só a biblioteca padrão do Python: segundos por execução.
 name: verificar
 

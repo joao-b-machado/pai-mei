@@ -24,13 +24,30 @@ def rodar(escola: Path, *args: str, entrada: str | None = None) -> subprocess.Co
                           input=entrada, capture_output=True, text=True)
 
 
+def copiar_casca(e: Path) -> None:
+    """Skills (fonte e cópia) e as regras do repositório para qualquer agente (v0.5.0)."""
+    shutil.copytree(TEMPLATE / ".claude", e / ".claude")
+    if (TEMPLATE / ".agents").is_dir():
+        shutil.copytree(TEMPLATE / ".agents", e / ".agents")
+    else:  # escola anterior à v0.5.0 rodando estes testes: a fonte nasce da cópia
+        shutil.copytree(TEMPLATE / ".claude" / "skills", e / ".agents" / "skills")
+
+
+def mcp(escola: Path, *mensagens: dict) -> list[dict]:
+    linhas = "".join(json.dumps(m) + "\n" for m in mensagens)
+    r = rodar(escola, "mcp_escola.py", entrada=linhas)
+    return [json.loads(l) for l in r.stdout.splitlines() if l.strip()]
+
+
 class EscolaSintetica(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = Path(tempfile.mkdtemp())
         self.escola = self.tmp / "templo-de-treinamento-lotus-branco"
         e = self.escola
         shutil.copytree(FERRAMENTAS, e / "ferramentas", ignore=shutil.ignore_patterns("__pycache__"))
-        shutil.copytree(TEMPLATE / ".claude", e / ".claude")
+        copiar_casca(e)
+        (e / "AGENTS.md").write_text("# Regras para agentes de IA neste repositório\n\nEscola de teste.\n", encoding="utf-8")
+        (e / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
         motor = TEMPLATE / "motor" if (TEMPLATE / "motor").is_dir() else TEMPLATE / "projeto" / "motor"
         shutil.copytree(motor, e / "projeto" / "motor")
         (e / "projeto" / "escola").mkdir(parents=True)
@@ -205,6 +222,94 @@ class EscolaSintetica(unittest.TestCase):
         for p, t in originais.items():
             self.assertEqual(p.read_text(encoding="utf-8"), t, p.name)
 
+    # ------------------------------------------------------------ v0.5.0
+
+    def test_gravacao_atomica_nao_deixa_temporario(self) -> None:
+        rodar(self.escola, "escola.py", "registrar", "--entrada", "-", entrada=json.dumps(self.registro()))
+        self.assertEqual([p.name for p in (self.escola / "estado").rglob("*.tmp")], [])
+
+    def test_skills_copia_divergente_e_barrada_e_corrigida(self) -> None:
+        copia = self.escola / ".claude/skills/conferir-escola/SKILL.md"
+        copia.write_text(copia.read_text(encoding="utf-8") + "\nlinha só no Claude\n", encoding="utf-8")
+        r = rodar(self.escola, "verificar.py")
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("[skills]", r.stdout)
+        self.assertEqual(rodar(self.escola, "verificar.py", "--corrigir-skills").returncode, 0)
+        self.assertEqual(rodar(self.escola, "verificar.py").returncode, 0)
+
+    def test_skill_fora_da_especificacao_e_barrada(self) -> None:
+        sk = self.escola / ".agents/skills/minha-skill/SKILL.md"
+        sk.parent.mkdir(parents=True)
+        sk.write_text("---\nname: Minha_Skill\ndescription: Teste.\n---\n\nCorpo.\n", encoding="utf-8")
+        rodar(self.escola, "verificar.py", "--corrigir-skills")
+        r = rodar(self.escola, "verificar.py")
+        self.assertIn("diferente da pasta", r.stdout)
+
+    def test_claude_md_sem_import_e_barrado(self) -> None:
+        (self.escola / "CLAUDE.md").write_text("# Regras do Claude\n\nTudo aqui.\n", encoding="utf-8")
+        r = rodar(self.escola, "verificar.py")
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("[agentes] CLAUDE.md", r.stdout)
+        (self.escola / "AGENTS.md").unlink()
+        self.assertIn("[agentes] AGENTS.md", rodar(self.escola, "verificar.py").stdout)
+
+    def test_conferir_lista_rascunho_de_outra_ia(self) -> None:
+        (self.escola / "rascunhos").mkdir()
+        (self.escola / "rascunhos" / "violao-2030-01-02.json").write_text(json.dumps(self.registro()), encoding="utf-8")
+        r = rodar(self.escola, "escola.py", "conferir", "--hoje", "2030-01-02")
+        self.assertIn("Rascunho pendente (sessão sem terminal): rascunhos/violao-2030-01-02.json", r.stdout)
+
+    def test_mcp_lista_registra_e_recusa_parametro_fora_do_formato(self) -> None:
+        resp = mcp(self.escola,
+                   {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}}},
+                   {"jsonrpc": "2.0", "method": "notifications/initialized"},
+                   {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+                   {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "registrar", "arguments": {"entrada": self.registro()}}},
+                   {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "revisoes_vencidas", "arguments": {"curso": "../violao"}}},
+                   {"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "novo-curso", "arguments": {}}})
+        self.assertEqual([m["id"] for m in resp], [1, 2, 3, 4, 5])  # notificação não tem resposta
+        self.assertEqual(resp[0]["result"]["protocolVersion"], "2025-06-18")
+        nomes = [f["name"] for f in resp[1]["result"]["tools"]]
+        self.assertIn("registrar", nomes)
+        self.assertNotIn("atualizar", nomes)  # manutenção fica com as skills
+        self.assertFalse(resp[2]["result"]["isError"], resp[2]["result"]["content"][0]["text"])
+        painel = (self.escola / "projeto/cursos/violao/registro/progresso.md").read_text(encoding="utf-8")
+        self.assertIn("**Palavra do Mestre:** Corda frouxa, som torto.", painel)
+        self.assertEqual(resp[3]["error"]["code"], -32602)
+        self.assertEqual(resp[4]["error"]["code"], -32602)
+
+    def test_mcp_avaliacao_abre_e_revela_com_hash(self) -> None:
+        rodar(self.escola, "escola.py", "registrar", "--entrada", "-", entrada=json.dumps(self.registro()))
+        abrir = {"curso": "violao", "modulo": "M1", "tipo": "verificacao", "data": "2030-01-02",
+                 "gabarito": "# Gabarito\n\n## Q1\nResposta esperada: a sexta\n"}
+        r1 = mcp(self.escola, {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "avaliacao_abrir", "arguments": abrir}})
+        self.assertIn("SHA-256 do gabarito:", r1[0]["result"]["content"][0]["text"])
+        revelar = {"curso": "violao", "id": "m1-2030-01-02-verificacao", "respostas": "## Q1\nCerteza: 4\nResposta: a sexta\n",
+                   "correcao": "| Item | Nota |\n|---|---|\n| Q1 | 1 |\n"}
+        r2 = mcp(self.escola, {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "avaliacao_revelar", "arguments": revelar}})
+        self.assertFalse(r2[0]["result"]["isError"], r2[0]["result"]["content"][0]["text"])
+        self.assertTrue((self.escola / "avaliacoes/violao/m1/2030-01-02-verificacao/gabarito.md").exists())
+
+    def test_atualizar_converte_claude_md_em_agents_md(self) -> None:
+        e = self.escola
+        (e / "AGENTS.md").unlink()
+        (e / "CLAUDE.md").write_text(
+            "# Regras para o Claude neste repositório\n\nRepositório privado da escola de teste.\n\n"
+            "- Comandos de manutenção seguem as skills de `.claude/skills/`.\n"
+            "- **Segurança** (motor/seguranca.md):\n  - nada de dados do trabalho;\n  - nada de dados pessoais reais.\n"
+            "- Regra própria: aulas curtas.\n", encoding="utf-8")
+        r = rodar(e, "escola.py", "atualizar", "--template", str(TEMPLATE))
+        self.assertIn("novo: AGENTS.md", r.stdout)
+        self.assertFalse((e / "AGENTS.md").exists())  # simulação não grava
+        r = rodar(e, "escola.py", "atualizar", "--template", str(TEMPLATE), "--aplicar")
+        ag = (e / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertTrue(ag.startswith("# Regras para agentes de IA neste repositório"))
+        self.assertIn("valem para qualquer agente", ag)
+        self.assertIn("`.agents/skills/` (cópia em `.claude/skills/`", ag)
+        self.assertIn("Regra própria: aulas curtas.", ag)
+        self.assertIn("nunca se liga a conta, organização ou agente do trabalho", ag)
+        self.assertIn("@AGENTS.md", (e / "CLAUDE.md").read_text(encoding="utf-8").splitlines())
+
 
 def plano(slug: str = "xadrez", **extra) -> dict:
     """Plano de curso fictício, com o conteúdo que o Mestre escreveria seguindo o cartucho."""
@@ -236,7 +341,7 @@ class NovoCurso(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         e = self.escola = self.tmp / "templo-de-treinamento-lotus-branco"
         shutil.copytree(FERRAMENTAS, e / "ferramentas", ignore=shutil.ignore_patterns("__pycache__"))
-        shutil.copytree(TEMPLATE / ".claude", e / ".claude")
+        copiar_casca(e)
         # roda tanto no template quanto numa escola antiga (motor em projeto/motor, sem CHANGELOG na raiz)
         motor = TEMPLATE / "motor" if (TEMPLATE / "motor").is_dir() else TEMPLATE / "projeto" / "motor"
         shutil.copytree(motor, e / "motor")
@@ -255,7 +360,8 @@ class NovoCurso(unittest.TestCase):
         return rodar(self.escola, "escola.py", "novo-curso", "--plano", str(arq))
 
     def test_primeira_vez_cria_escola_curso_e_instrucoes_para_colar(self) -> None:
-        r = self.novo(plano(escola={"discipulo": DISCIPULO, "idioma": "português do Brasil"}))
+        r = self.novo(plano(escola={"discipulo": DISCIPULO, "idioma": "português do Brasil",
+                                    "regras_globais": ["Nunca usar a conta do trabalho."]}))
         self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
         e = self.escola
         roteador = (e / "projeto/escola/instrucoes.md").read_text(encoding="utf-8")
@@ -269,6 +375,12 @@ class NovoCurso(unittest.TestCase):
         self.assertIn("Versao: xadrez-grade-v1.0", (e / "historico/xadrez/mudancas.md").read_text(encoding="utf-8"))
         painel = (e / "projeto/cursos/xadrez/registro/progresso.md").read_text(encoding="utf-8")
         self.assertIn("- **Módulo atual:** M1 — Movimentos", painel)
+        if (TEMPLATE / "cartucho" / "escola" / "AGENTS.md").exists():  # v0.5.0
+            ag = (e / "AGENTS.md").read_text(encoding="utf-8")
+            self.assertNotIn("{{idioma}}", ag)
+            self.assertIn("- Responda em português do Brasil.", ag)
+            self.assertIn("- Nunca usar a conta do trabalho.", ag)
+            self.assertIn("@AGENTS.md", (e / "CLAUDE.md").read_text(encoding="utf-8").splitlines())
         self.assertEqual(rodar(e, "verificar.py").returncode, 0, rodar(e, "verificar.py").stdout)
 
     def test_segundo_curso_acrescenta_linha_e_slug_repetido_e_recusado(self) -> None:

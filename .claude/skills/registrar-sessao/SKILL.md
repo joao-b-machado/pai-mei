@@ -16,4 +16,6 @@ O painel, o nível e os arquivos de módulo são **gerados** de `estado/<slug>/`
 2. `python3 ferramentas/escola.py registrar --entrada <arquivo.json> --commit`
 3. `git push` (o hook roda o verificador) e espelhe no projeto os documentos de `projeto/` que mudaram, atualizando `historico/sincronia.md` (`motor/versionamento.md`, seção 8.6).
 
+**Rascunho de sessão sem terminal:** no projeto (`cursos/<slug>/registro/rascunho.md`) ou, vindo de outra IA, em `rascunhos/<slug>-<aaaa-mm-dd>.json` no repositório (`motor/versionamento.md`, seção 8.6). Rode o `registrar` com a entrada do rascunho e apague o rascunho no mesmo commit.
+
 Recusas esperadas: Palavra do Mestre repetida, linha derivada escrita à mão (Nível, Módulo atual, Mapa), entrada fora do schema. Corrija a entrada; não contorne.

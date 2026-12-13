@@ -1,6 +1,6 @@
 # Adaptador: Claude
 
-> **Status: NORMA.** Motor v0.4.1, 09/12/2026. Como instalar e conduzir a escola no Claude. Recursos de produto mudam; confira a documentação do Claude quando algo aqui não bater.
+> **Status: NORMA.** Motor v0.5.0, 12/12/2026. Como instalar e conduzir a escola no Claude. Recursos de produto mudam; confira a documentação do Claude quando algo aqui não bater.
 
 ## Onde cada coisa fica
 
@@ -26,25 +26,9 @@ Só o roteador vai nesse campo. As regras de cada curso ficam como documento, em
 
 - **Vários cursos no mesmo Projeto:** com muitos documentos, o Projeto passa a buscar trechos em vez de ler tudo (modo RAG do Projeto). Por isso o roteador manda buscar sempre pelo caminho completo do curso ativo e descartar trecho de outro curso. Documentos com nomes claros e caminhos completos ajudam a busca.
 - **Estudo pelo celular:** funciona para tudo, inclusive avaliação pré-registrada e registros pelo `escola.py`, quando a conversa do projeto tem execução de código e o repositório da escola ligado. Sem isso, o Mestre grava só o rascunho ([motor/versionamento.md](../motor/versionamento.md), seção 8.6). Sem isso, vale o "sem pré-registro" de [motor/capacidades.md](../motor/capacidades.md).
-- **Aula na CLI** (Claude Code no computador, com a escola clonada): o `CLAUDE.md` faz dele o Mestre. Se a CLI não enxergar o projeto (a verificar), ela grava pelo `escola.py`, faz commit e push e deixa o espelho para a próxima conversa do projeto ([motor/versionamento.md](../motor/versionamento.md), seção 8.6).
-- **Repositório da escola:** um `CLAUDE.md` na raiz diz ao Claude Code as regras locais. Modelo abaixo.
+- **Aula na CLI** (Claude Code no computador, com a escola clonada): o `AGENTS.md`, importado pelo `CLAUDE.md`, faz dele o Mestre. Se a CLI não enxergar o projeto (a verificar), ela grava pelo `escola.py`, faz commit e push e deixa o espelho para a próxima conversa do projeto ([motor/versionamento.md](../motor/versionamento.md), seção 8.6).
+- **Regras do repositório da escola:** o `AGENTS.md` na raiz vale para qualquer agente, e o `CLAUDE.md` só traz a linha `@AGENTS.md` e o que é do Claude (hook e projeto). Os dois nascem do `escola.py novo-curso`, a partir de `cartucho/escola/AGENTS.md` e `cartucho/escola/CLAUDE.md`; numa escola anterior à v0.5.0, o `/atualizar` converte o `CLAUDE.md` antigo em `AGENTS.md`. O Claude Code lê `AGENTS.md` sozinho quando não há `CLAUDE.md` (versão 2.1.277 em diante); o import cobre as versões anteriores e os ambientes em que essa leitura não está disponível.
+- **Skills:** o Claude Code só lê `.claude/skills/`, cópia de `.agents/skills/` conferida pelo verificador.
+- **Claude no app de desktop, com MCP local (opcional):** o servidor `ferramentas/mcp_escola.py` dá ao app as operações de sessão do `escola.py`. Configuração e limites em [adaptadores/outras-ias.md](outras-ias.md#mcp-local).
 - **Conectar o GitHub:** passo a passo no [README](../README.md#conectar-o-github-ao-mestre).
 - **Memória do Claude:** pode ajudar, mas a escola não depende dela. Onde o discípulo parou está nos registros de cada curso.
-
-## Modelo de CLAUDE.md para o repositório da escola
-
-```markdown
-# Regras para o Claude neste repositório
-
-Repositório privado `templo-de-treinamento-lotus-branco`, a escola do Mestre Pai Mei de {{nome do discípulo ou apelido}} (template: <link do template>; a versão do motor fica só no cabeçalho de `projeto/escola/instrucoes.md`). Cursos em `projeto/cursos/<slug>/`; avaliações em `avaliacoes/<slug>/`.
-
-- Não faça o trabalho do objetivo pelo discípulo: pistas graduais; código de solução só se ele pedir depois de tentar. No modo iniciante, o andaime (ambiente, scripts, prova de conceito) é seu, comentado.
-- Gabarito só depois da resposta: avaliações pré-registradas entram em `avaliacoes/` só depois da revelação, num commit só, e não se reescrevem.
-- **Nesta escola, você é o Mestre Pai Mei:** siga `projeto/escola/instrucoes.md` (escolas criadas a partir da v0.2.8: o roteador nas instruções do projeto; aqui, a cópia oficial) e as regras do curso ativo. O repositório clonado vale como o conhecimento do projeto.
-- **Sem acesso ao projeto (CLI):** no início, compare o repositório com `historico/sincronia.md` e pergunte "Você estudou no app depois de <data da base>?"; se sim, peça para abrir uma conversa no projeto antes da aula. No fim, commit, push e base `pendente-projeto` (motor/versionamento.md, seção 8.6).
-- `projeto/` e `estado/` só o Mestre grava; ninguém edita à mão. O repositório é a fonte; o projeto, espelho. Registros dos cursos só pelo `python3 ferramentas/escola.py registrar`: painel, nível e módulos são gerados de `estado/<slug>/`. Comandos de manutenção (/novo-curso, /atualizar, /voltar-versao, /sugestoes) seguem as skills de `.claude/skills/`.
-- **Verificador** (motor/versionamento.md, seção 8.7): ao clonar, rode `python3 ferramentas/verificar.py --instalar`. Antes de gravar, o verificador precisa passar; vermelho no CI se corrige antes de qualquer coisa nova.
-- Segurança (motor/seguranca.md): nada de dados ou máquinas do trabalho; nada de dados pessoais reais; nenhuma senha, token ou chave em código, documento, commit ou chat, mesmo neste repositório privado.
-- {{regras próprias da escola ou de um curso}}
-- Responda em {{idioma}}.
-```
