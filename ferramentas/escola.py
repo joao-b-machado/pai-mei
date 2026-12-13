@@ -706,6 +706,8 @@ def agentes_de_claude(texto: str) -> str:
             fim = k + 1
             while fim < len(linhas) and linhas[fim].startswith("  - "):
                 fim += 1
+            if fim > k + 1 and linhas[fim - 1].endswith("."):
+                linhas[fim - 1] = linhas[fim - 1][:-1] + ";"
             linhas.insert(fim, LINHA_TRABALHO)
         else:
             linhas.append("- **Segurança:**\n" + LINHA_TRABALHO)

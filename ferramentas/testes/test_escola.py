@@ -291,6 +291,8 @@ class EscolaSintetica(unittest.TestCase):
         self.assertTrue((self.escola / "avaliacoes/violao/m1/2030-01-02-verificacao/gabarito.md").exists())
 
     def test_atualizar_converte_claude_md_em_agents_md(self) -> None:
+        if not ((TEMPLATE / "CHANGELOG.md").exists() and (TEMPLATE / "cartucho" / "escola" / "CLAUDE.md").exists()):
+            self.skipTest("só no template: a escola não é template de si mesma")
         e = self.escola
         (e / "AGENTS.md").unlink()
         (e / "CLAUDE.md").write_text(
